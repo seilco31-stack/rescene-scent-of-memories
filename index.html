@@ -1,0 +1,1120 @@
+<title>리센느 스토리</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one game screen — scene stage with SD characters, a dialogue box docked at the bottom, a small HUD on top. Deliberately single-theme (a lit stage). */
+:root{
+  color-scheme:light;
+  --page:#2b2236; --ink:#2a2233; --paper:#fffaf3; --muted:#7a6f86; --accent:#8a5cd6; --accent2:#e86f95;
+  --box:rgba(255,250,243,.96); --line:#e6dcef; --good:#2f9e86; --bad:#d2475d;
+  --display:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+html,body{height:100%}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;box-sizing:border-box;display:grid;place-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+[hidden]{display:none!important}
+.game{position:relative;width:100%;max-width:900px;height:min(640px,calc(100% - 0px));min-height:520px;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#ddd}
+.bg{position:absolute;inset:0;transition:background .6s}
+.bg svg,.bg img{position:absolute;inset:0;width:100%;height:100%}.bg img{object-fit:cover}
+.cg{position:absolute;inset:0;z-index:3;background:#000;animation:cgin .6s ease}.cg[hidden]{display:none}.cg img{width:100%;height:100%;object-fit:cover;display:block}@keyframes cgin{from{opacity:0}to{opacity:1}}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;z-index:5;pointer-events:none}
+.hud .grp{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(255,250,243,.9);border-radius:999px;padding:4px 10px;font-size:13px;display:flex;gap:5px;align-items:baseline;pointer-events:auto;border:0}
+.pill b{font-family:var(--mono);font-weight:500}
+.pill.day{font-family:var(--display);font-size:15px;background:var(--accent);color:var(--paper)}
+.stage{position:absolute;left:0;right:0;bottom:178px;top:56px;display:flex;justify-content:center;align-items:flex-end;gap:0;padding:0 8px}
+.ch{flex:0 1 230px;min-width:0;height:100%;margin:0 -4px;transition:transform .35s,filter .35s,opacity .35s;transform-origin:bottom center;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.ch svg{width:100%;height:auto;display:block;overflow:visible}
+.ch img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.artrow{display:grid;grid-template-columns:56px 64px 1fr;gap:10px;align-items:center}
+.artrow .pv{width:64px;height:80px;border-radius:10px;background:#f3ebff;overflow:hidden;display:grid;place-items:end center}
+.artrow .pv>*{width:100%;height:100%;object-fit:contain}
+.artrow label{font-size:13px}
+.artbtns{display:flex;gap:6px;flex-wrap:wrap}
+.mini{border:1.5px solid var(--accent);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px}
+.ghost{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:12px;padding:10px;font-family:var(--display);font-size:16px}
+.ch.dim{filter:brightness(.72) saturate(.8);transform:scale(.94)}
+.ch.talk{transform:translateY(-6px) scale(1.03);z-index:2}
+.ch.enter{animation:pop .4s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
+.box{position:absolute;left:10px;right:10px;bottom:10px;min-height:128px;background:var(--box);border-radius:16px;padding:22px 18px 14px;border:2px solid var(--line);z-index:4;cursor:pointer}
+.name{position:absolute;top:-16px;left:16px;font-family:var(--display);font-size:18px;padding:3px 16px;border-radius:10px;color:#fff;background:var(--accent)}
+.text{font-size:17px;line-height:1.65;min-height:56px;white-space:pre-wrap}
+.text.narr{color:var(--muted);font-style:normal}
+.next{position:absolute;right:16px;bottom:8px;font-size:12px;color:var(--muted);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.choices{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;gap:10px;width:min(460px,calc(100% - 32px));z-index:6}
+.choice{background:var(--paper);border:2px solid var(--accent);border-radius:14px;padding:12px 16px;text-align:left;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.choice:hover{background:#f3ebff}
+.choice small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.panel{position:absolute;inset:0;z-index:8;background:rgba(32,24,42,.6);display:grid;place-items:center;padding:16px}
+.sheet{background:var(--paper);border-radius:18px;padding:20px;width:min(560px,100%);max-height:100%;overflow:auto;display:grid;gap:12px}
+.sheet h2{font-family:var(--display);font-weight:400;margin:0;font-size:24px;text-wrap:balance}
+.sheet p{margin:0;line-height:1.6}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:left;display:grid;gap:2px}
+.card.on{border-color:var(--accent);background:#f3ebff}
+.card b{font-family:var(--display);font-weight:400;font-size:17px}
+.card span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.go{border:0;border-radius:12px;padding:12px;background:var(--accent);color:var(--paper);font-family:var(--display);font-size:18px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.clues{display:grid;gap:8px}
+.clue{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;text-align:left;display:flex;gap:10px;align-items:center}
+.clue:hover{border-color:var(--accent2)}
+.clue i{font-style:normal;font-size:24px}
+.clue small{display:block;color:var(--muted);font-size:12.5px}
+.trust{display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:56px 1fr 34px;gap:8px;align-items:center;font-size:14px}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:var(--accent2);border-radius:4px;transition:width .4s}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.toast{position:absolute;top:52px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:999px;font-size:14px;z-index:9;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.res div{background:#f6f0fb;border-radius:10px;padding:10px}
+.res b{display:block;font-family:var(--mono);font-size:20px;font-weight:500}
+.label{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px}
+.seg button.on{border-color:var(--accent);background:#f3ebff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.fine{font-size:12px;color:var(--muted)}
+.live{position:absolute;top:52px;right:10px;width:270px;height:300px;z-index:5;background:rgba(18,14,26,.82);color:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(6px)}
+.lhead{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px}
+.lhead .dot{background:#e8344e;color:#fff;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11px;letter-spacing:.04em}
+.lhead b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.lhead span.v{font-family:var(--mono);font-size:12px;color:#ffd1dc}
+.lchat{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:8px 10px;font-size:13px;line-height:1.35}
+.lchat p{margin:0;animation:pop .25s ease-out}
+.lchat p b{color:#c9b4ff;font-weight:500;margin-right:6px}
+.lchat p.me b{color:#ffd36e}
+.game.is-live .choices{left:16px;transform:translateY(-50%);width:calc(100% - 320px)}
+.game.is-live .stage{right:280px}
+.chap{text-align:center;display:grid;gap:10px;padding:10px 0}
+.chap h2{font-size:30px}
+.chap .sub{color:var(--muted)}
+.bottle{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#f3ebff}
+.bottle i{font-style:normal;font-size:22px}
+.bottle small{display:block;color:var(--muted)}
+@media (max-width:560px){
+  .game{height:calc(100% - 0px);min-height:560px;border-radius:14px}
+  .stage{bottom:162px;top:96px;padding:0}
+  .ch{margin:0 -10px}
+  .toast{top:96px}
+  .ch.dim{display:none}
+  .ch.talk{flex-basis:92%;max-width:380px;margin:0}
+  .box{min-height:118px}
+  .text{font-size:15.5px}
+  .cards{grid-template-columns:1fr}
+  .live{left:10px;right:10px;width:auto;top:96px;height:150px}
+  .game.is-live .choices{left:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);top:58%}
+  .game.is-live .stage{right:0;top:250px}
+  .live .lchat{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.ch,.fill,.bg{transition:none}.ch.enter,.next{animation:none}}
+</style>
+
+<div class="game" id="game">
+  <div class="bg" id="bg"></div>
+  <div class="hud">
+    <div class="grp"><span class="pill day" id="day">프롤로그</span><span class="pill"><span>팬</span><b id="fans">12,000</b></span><span class="pill"><span>컨디션</span><b id="cond">80</b></span></div>
+    <div class="grp"><button class="pill" id="sndBtn" aria-label="소리 설정">🔊 소리</button><button class="pill" id="trustBtn" aria-label="멤버 신뢰도 보기">신뢰도 보기</button></div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="cg" id="cg" hidden></div>
+  <div class="choices" id="choices" hidden></div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="다음 대사">
+    <div class="name" id="name" hidden></div>
+    <div class="text" id="text"></div>
+    <span class="next" id="nextMark">▼ 눌러서 계속</span>
+  </div>
+  <div class="panel" id="panel" hidden><div class="sheet" id="sheet"></div></div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="live" id="live" hidden><div class="lhead"><span class="dot">LIVE</span><b id="ltitle"></b><span class="v" id="lview"></span></div><div class="lchat" id="lchat"></div></div>
+  <audio id="bgmAudio" loop preload="auto"></audio>
+</div>
+
+<script src="data/game-data.js"></script>
+<script>
+/* ---------- characters: SD fan-art looks based on the autumn cafe ad styling (hair + outfit only) ---------- */
+const LOOKS={
+  L1:{label:'갈색 단발·앞머리',eye:'round',face:'round',hair:'#6a4330',hl:'#9a6a4e',back:'bob',bangs:'full',top:'blouse',topC:'#fbf8f2',inner:'#fbf8f2'},
+  L2:{label:'검은 머리 한 갈래 땋기',eye:'cat',face:'v',hair:'#1d181c',hl:'#4a3f48',back:'braid',bangs:'swept',top:'cardigan',topC:'#cdb48c',inner:'#f6efe2'},
+  L3:{label:'검은 긴 생머리·시스루뱅',eye:'droop',face:'oval',hair:'#1b1619',hl:'#463b44',back:'long',bangs:'see',top:'cardigan',topC:'#d9c39e',inner:'#f6efe2'},
+  L4:{label:'붉은 갈색 긴 머리',eye:'doe',face:'oval',hair:'#8e3f26',hl:'#c16a45',back:'long',bangs:'center',top:'knit',topC:'#f7f1e6',inner:'#f7f1e6'},
+  L5:{label:'검은 긴 머리·흰 블라우스',eye:'sharp',face:'v',hair:'#191418',hl:'#433840',back:'long',bangs:'side',top:'blouse',topC:'#ffffff',inner:'#ffffff'},
+};
+// 사진 속 위치 ↔ 멤버 연결. 호호님 답을 받으면 여기만 바꾸면 됨.
+const ASSIGN={may:'L1',minami:'L2',liv:'L3',zena:'L4',woni:'L5'};
+const CH={
+  woni:{name:'원이',color:'#e07a9b'},
+  liv:{name:'리브',color:'#e4a23c'},
+  minami:{name:'미나미',color:'#5b8def'},
+  may:{name:'메이',color:'#2fae95'},
+  zena:{name:'제나',color:'#9b6ad6'},
+  ceo:{name:'한 대표',color:'#4b5566'},
+};
+const MEM=['woni','liv','minami','may','zena'];
+
+const EYE={
+  round:{w:13,h:15,tilt:-4,iris:'#8a5a42',lid:false,under:false,wing:false,brow:'arch'},
+  cat:{w:15,h:11,tilt:12,iris:'#5a3a2c',lid:true,under:false,wing:true,brow:'straightUp'},
+  droop:{w:14,h:12,tilt:-10,iris:'#7a4f3a',lid:false,under:true,wing:false,brow:'soft'},
+  doe:{w:14,h:15,tilt:2,iris:'#9a6a4c',lid:true,under:true,wing:false,brow:'arch'},
+  sharp:{w:16,h:10,tilt:9,iris:'#4a2f26',lid:true,under:false,wing:true,brow:'straight'},
+};
+function eyesSvg(e,lash,type){
+  const T=EYE[type||'round'],ey=130;
+  const one=(cx,side)=>{ // side -1 = left eye(outer is left), 1 = right
+    const rot=T.tilt*(side<0?1:-1), w=T.w, h=T.h;
+    let g;
+    if(e==='smile'){
+      g=`<path d="M${cx-w} ${ey+2} Q${cx} ${ey-h} ${cx+w} ${ey+2}" stroke="${lash}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+    }else{
+      const hh=e==='surprise'?h+3:h;
+      g=`<ellipse cx="${cx}" cy="${ey+1}" rx="${w}" ry="${hh}" fill="#fff"/>
+        <ellipse cx="${cx}" cy="${ey+2}" rx="${w*0.68}" ry="${hh*0.95}" fill="#2e1c18"/>
+        <ellipse cx="${cx}" cy="${ey+hh*0.35}" rx="${w*0.5}" ry="${hh*0.5}" fill="${T.iris}"/>
+        <circle cx="${cx+w*0.22}" cy="${ey-hh*0.35}" r="${Math.max(3,w*0.25)}" fill="#fff"/>
+        <circle cx="${cx-w*0.3}" cy="${ey+hh*0.45}" r="1.8" fill="#fff" opacity=".85"/>
+        <path d="M${cx-w-2} ${ey-hh*0.35} Q${cx} ${ey-hh-6} ${cx+w+2} ${ey-hh*0.35}" stroke="${lash}" stroke-width="${T.wing?5:4}" fill="none" stroke-linecap="round"/>
+        ${T.wing?`<path d="M${cx+side*(w+1)} ${ey-hh*0.4} l${side*6} -5" stroke="${lash}" stroke-width="3.5" stroke-linecap="round"/>`:''}
+        ${T.lid?`<path d="M${cx-w+2} ${ey-hh-3} Q${cx} ${ey-hh-11} ${cx+w-2} ${ey-hh-3}" stroke="#d9a493" stroke-width="1.8" fill="none"/>`:''}
+        `;
+    }
+    if(false)g+=`<path d="M${cx-w*0.8} ${ey+h+6} Q${cx} ${ey+h+11} ${cx+w*0.8} ${ey+h+6}" stroke="#f0b9b0" stroke-width="2" fill="none"/>`;
+    return `<g transform="rotate(${rot} ${cx} ${ey})">${g}</g>`;
+  };
+  return one(75,-1)+one(125,1);
+}
+function mouthSvg(e){
+  if(e==='smile')return `<path d="M88 160 Q100 174 112 160 Z" fill="#d9606f"/><path d="M92 161 Q100 166 108 161" stroke="#fff" stroke-width="2" fill="none"/>`;
+  if(e==='surprise')return `<ellipse cx="100" cy="164" rx="6" ry="8" fill="#c8505f"/>`;
+  if(e==='sad')return `<path d="M91 166 Q100 159 109 166" stroke="#c8505f" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  if(e==='think')return `<path d="M93 164 Q101 161 108 163" stroke="#c8505f" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M91 161 Q100 168 109 161" stroke="#c8505f" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+}
+function browSvg(e,c,type){
+  const T=EYE[type||'round'];let L,R;
+  if(e==='sad'){L='M62 104 L88 110';R='M138 104 L112 110'}
+  else if(e==='think'){L='M62 106 L88 104';R='M112 101 L138 108'}
+  else if(e==='surprise'){L='M62 100 Q75 92 88 100';R='M112 100 Q125 92 138 100'}
+  else if(T.brow==='arch'){L='M62 108 Q75 100 88 106';R='M112 106 Q125 100 138 108'}
+  else if(T.brow==='straightUp'){L='M62 108 L88 104';R='M112 104 L138 108'}
+  else if(T.brow==='soft'){L='M62 104 Q75 102 88 108';R='M112 108 Q125 102 138 104'}
+  else {L='M62 106 L88 106';R='M112 106 L138 106'}
+  return `<path d="${L} M${R.slice(1)}" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".75"/>`;
+}
+function backHair(L){
+  const H=L.hair;
+  if(L.back==='bob')return `<path d="M30 124 Q28 36 100 34 Q172 36 170 124 Q172 160 164 188 Q132 198 100 196 Q68 198 36 188 Q28 160 30 124Z" fill="${H}"/>`;
+  if(L.back==='braid')return `<path d="M36 118 Q34 38 100 36 Q166 38 164 118 L160 160 Q100 170 40 160Z" fill="${H}"/>`;
+  return `<path d="M32 116 Q30 34 100 32 Q170 34 168 116 L174 268 Q140 280 100 278 Q60 280 26 268Z" fill="${H}"/>`;
+}
+function frontHair(L){
+  const H=L.hair,hl=L.hl;let p='';
+  const sideStrands=`<path d="M36 112 Q30 170 42 226 L54 222 Q44 168 50 110Z" fill="${H}"/><path d="M164 112 Q170 170 158 226 L146 222 Q156 168 150 110Z" fill="${H}"/>`;
+  switch(L.bangs){
+    case 'full':p=`<path d="M34 120 Q36 42 100 40 Q164 42 166 120 L164 106 Q150 100 138 108 Q126 98 112 106 Q100 98 88 106 Q74 98 62 108 Q50 100 36 106Z" fill="${H}"/>
+      <path d="M34 112 Q30 150 40 186 L50 184 Q42 150 46 112Z M166 112 Q170 150 160 186 L150 184 Q158 150 154 112Z" fill="${H}"/>`;break;
+    case 'swept':p=`<path d="M38 116 Q40 46 100 42 Q160 46 162 116 Q150 70 104 60 L96 60 Q50 70 38 116Z" fill="${H}"/>
+      <path d="M40 112 Q36 142 46 168 L54 164 Q46 140 50 112Z M160 112 Q164 142 154 168 L146 164 Q154 140 150 112Z" fill="${H}"/>`;break;
+    case 'see':p=`<path d="M36 118 Q38 44 100 42 Q162 44 164 118 Q152 74 100 66 Q48 74 36 118Z" fill="${H}"/>
+      <path d="M58 78 Q100 58 142 78 L144 102 Q136 94 128 101 Q120 92 112 100 Q104 91 96 100 Q88 91 80 100 Q72 93 64 101 Q60 96 56 102Z" fill="${H}" opacity=".88"/>${sideStrands}`;break;
+    case 'center':p=`<path d="M36 120 Q38 44 100 42 Q162 44 164 120 Q154 70 102 56 L98 56 Q46 70 36 120Z" fill="${H}"/>${sideStrands}`;break;
+    case 'side':p=`<path d="M36 122 Q38 44 100 42 Q162 44 164 122 Q156 78 128 60 Q92 70 60 96 Q46 106 36 122Z" fill="${H}"/>${sideStrands}`;break;
+  }
+  return p+`<path d="M62 56 Q100 40 140 56" stroke="${hl}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>`;
+}
+function braidSvg(L){
+  const H=L.hair,hl=L.hl;let s='';
+  for(let i=0;i<6;i++){const cx=148-i*3,cy=170+i*20;s+=`<ellipse cx="${cx}" cy="${cy}" rx="14" ry="12" fill="${H}"/><path d="M${cx-10} ${cy-4} Q${cx} ${cy+6} ${cx+10} ${cy-4}" stroke="${hl}" stroke-width="2.5" fill="none"/>`}
+  return s+`<path d="M126 282 Q131 298 140 290 Q134 300 128 300" fill="${H}"/><rect x="124" y="272" width="16" height="8" rx="3" fill="#e9dcc4"/>`;
+}
+function bodySvg(L){
+  const base=`<path d="M26 300 Q30 222 100 212 Q170 222 174 300Z" fill="${L.inner}" stroke="#e7dccb" stroke-width="1.5"/>`;
+  if(L.top==='cardigan')return base+`<path d="M26 300 Q30 222 82 213 L92 300Z" fill="${L.topC}"/><path d="M174 300 Q170 222 118 213 L108 300Z" fill="${L.topC}"/>
+    <path d="M82 214 Q100 238 118 214" stroke="#e7dccb" stroke-width="3" fill="none"/><circle cx="92" cy="258" r="3" fill="#a88f68"/><circle cx="92" cy="282" r="3" fill="#a88f68"/>`;
+  if(L.top==='knit')return base+`<g stroke="#e6dcc8" stroke-width="2" fill="none"><path d="M60 240 v60 M74 232 v68 M126 232 v68 M140 240 v60"/></g><path d="M82 214 Q100 236 118 214" stroke="#e0d3bb" stroke-width="5" fill="none"/>`;
+  // blouse with ruffled collar
+  let r='';for(let i=0;i<7;i++){const a=Math.PI*(0.15+i*0.7/6);r+=`<circle cx="${100-Math.cos(a)*26}" cy="${214+Math.sin(a)*14}" r="7" fill="#fff" stroke="#e7e1d8" stroke-width="1.2"/>`}
+  return base+r+`<path d="M100 236 V300" stroke="#ece6dc" stroke-width="2"/>`;
+}
+function ceoSvg(e){
+  const ey={normal:'',smile:'',sad:'',surprise:'',think:''};
+  return `<svg viewBox="0 0 200 300" role="img" aria-label="한 대표">
+   <defs>
+    <linearGradient id="ceoHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4038"/><stop offset="1" stop-color="#2e211d"/></linearGradient>
+    <linearGradient id="ceoSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9dc"/><stop offset="1" stop-color="#f6d3c0"/></linearGradient>
+    <linearGradient id="ceoCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6b8c"/><stop offset="1" stop-color="#3a4663"/></linearGradient>
+   </defs>
+   <path d="M36 128 Q30 40 102 36 Q172 40 166 128 Q168 168 156 190 L46 190 Q34 168 36 128Z" fill="url(#ceoHair)"/>
+   <path d="M24 300 Q30 220 100 210 Q170 220 176 300Z" fill="url(#ceoCoat)"/>
+   <path d="M78 212 L100 262 L122 212 Q100 222 78 212Z" fill="#fbf7f2"/>
+   <path d="M78 212 L66 238 L92 250Z M122 212 L134 238 L108 250Z" fill="#4a587a"/>
+   <circle cx="134" cy="262" r="5" fill="#d8b46a"/>
+   <rect x="88" y="180" width="24" height="36" rx="9" fill="#f3cdb8"/>
+   <path d="M40 126 Q40 62 100 62 Q160 62 160 126 Q158 170 128 186 Q100 198 72 186 Q42 170 40 126Z" fill="url(#ceoSkin)"/>
+   <path d="M38 126 Q36 50 104 44 Q168 48 164 126 Q156 84 128 70 Q120 92 86 96 Q60 100 42 126Z" fill="url(#ceoHair)"/>
+   <path d="M70 58 Q104 44 140 60" stroke="#8a6a5c" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+   ${browSvg(e,'#4a352e','doe')}${eyesSvg(e,'#2a1c1c','doe')}
+   <g stroke="#b8925a" stroke-width="2.6" fill="rgba(255,255,255,.08)"><rect x="56" y="114" width="38" height="30" rx="12"/><rect x="106" y="114" width="38" height="30" rx="12"/><path d="M94 126 Q100 122 106 126" fill="none"/></g>
+   <ellipse cx="62" cy="156" rx="10" ry="5" fill="#f2a3a8" opacity=".45"/><ellipse cx="138" cy="156" rx="10" ry="5" fill="#f2a3a8" opacity=".45"/>
+   ${mouthSvg(e)}</svg>`;
+}
+const PORTRAIT=new Set(['may','minami','zena','liv','woni']);
+let ART={};try{ART=JSON.parse(localStorage.getItem('rescene-art')||'{}')}catch(_){ART={}}
+function saveArt(){try{localStorage.setItem('rescene-art',JSON.stringify(ART))}catch(_){toast('브라우저 저장 공간이 부족해서 이번 접속에서만 보여요')}}
+function sd(id,e){
+  if(ART[id])return `<img src="${ART[id]}" alt="${CH[id].name}">`;
+  if(PORTRAIT.has(id)){const ex={normal:'normal',smile:'smile',sad:'sad',surprise:'surprise',think:'normal'}[e]||'normal';const o=S&&S.outfit;return imgTag([...(o?[`art/${id}_${o}_${ex}.webp`,`art/${id}_${o}_${ex}.png`]:[]),`art/${id}_${ex}.webp`,`art/${id}_${ex}.png`],CH[id].name)}
+  if(id==='ceo'){const ex={normal:'normal',smile:'smile',sad:'sad',surprise:'surprise',think:'think'}[e]||'normal';return `<img src="art/ceo_${ex}.webp" alt="한 대표">`}
+  const L=LOOKS[ASSIGN[id]], skin='#ffe6d8';
+  return `<svg viewBox="0 0 200 300" role="img" aria-label="${CH[id].name}">
+    ${backHair(L)}${bodySvg(L)}
+    <rect x="88" y="180" width="24" height="36" rx="9" fill="#f6d6c4"/>
+    <path d="${L.face==='round'?'M36 124 Q36 60 100 60 Q164 60 164 124 Q164 176 130 188 Q100 198 70 188 Q36 176 36 124Z':L.face==='v'?'M40 122 Q40 60 100 60 Q160 60 160 122 Q158 162 126 186 Q100 202 74 186 Q42 162 40 122Z':'M38 124 Q38 60 100 60 Q162 60 162 124 Q160 172 128 186 Q100 197 72 186 Q40 172 38 124Z'}" fill="${skin}"/>
+    ${L.back==='braid'?braidSvg(L):''}
+    ${frontHair(L)}${browSvg(e,L.hair,L.eye)}${eyesSvg(e,'#2a1c1c',L.eye)}
+    <ellipse cx="62" cy="152" rx="11" ry="6" fill="#f7a3b0" opacity=".55"/><ellipse cx="138" cy="152" rx="11" ry="6" fill="#f7a3b0" opacity=".55"/>
+    ${mouthSvg(e)}</svg>`;
+}
+
+/* ---------- backgrounds ---------- */
+const BG={
+  office:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#efe6dc"/><rect x="0" y="430" width="900" height="210" fill="#c9b49b"/><rect x="560" y="70" width="260" height="200" rx="6" fill="#bfe0f2"/><path d="M690 70v200M560 170h260" stroke="#fff" stroke-width="8"/><rect x="80" y="120" width="180" height="250" fill="#d8c7b4"/><rect x="96" y="140" width="148" height="20" fill="#a68a6b"/><rect x="96" y="200" width="148" height="20" fill="#a68a6b"/><rect x="96" y="260" width="148" height="20" fill="#a68a6b"/></svg>`,
+  practice:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#dfe7ef"/><rect x="40" y="60" width="820" height="360" fill="#c9d9e8"/><path d="M245 60v360M450 60v360M655 60v360" stroke="#eef4fa" stroke-width="6"/><rect x="0" y="420" width="900" height="220" fill="#d9b98f"/><path d="M0 470h900M0 530h900M0 590h900" stroke="#c8a77c" stroke-width="3"/><rect x="0" y="410" width="900" height="12" fill="#5c6b7d"/></svg>`,
+  night:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#2d3550"/><rect x="40" y="60" width="820" height="360" fill="#3d4868"/><path d="M245 60v360M450 60v360M655 60v360" stroke="#55628a" stroke-width="6"/><rect x="0" y="420" width="900" height="220" fill="#6b5a4a"/><ellipse cx="450" cy="40" rx="260" ry="40" fill="#fff6c8" opacity=".35"/></svg>`,
+  dorm:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#f6e3d6"/><rect x="0" y="440" width="900" height="200" fill="#d9b8a0"/><rect x="600" y="80" width="200" height="220" rx="10" fill="#ffd9a8"/><path d="M700 80v220M600 190h200" stroke="#fff3e6" stroke-width="8"/><rect x="60" y="330" width="360" height="120" rx="30" fill="#c98f9c"/><rect x="80" y="300" width="320" height="60" rx="26" fill="#d9a3ae"/><circle cx="160" cy="160" r="40" fill="#fff" opacity=".5"/></svg>`,
+  studio:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#f3e9dc"/><path d="M200 0 Q450 120 700 0 L760 640 L140 640Z" fill="#e8d4bd"/><rect x="0" y="470" width="900" height="170" fill="#cdb497"/><circle cx="90" cy="130" r="40" fill="#fff8e0"/><path d="M90 170 L90 470" stroke="#666" stroke-width="6"/><circle cx="810" cy="130" r="40" fill="#fff8e0"/><path d="M810 170 L810 470" stroke="#666" stroke-width="6"/></svg>`,
+  backstage:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#e8dff0"/><rect x="60" y="80" width="320" height="230" rx="8" fill="#fff"/><g fill="#ffe9a8">${[0,1,2,3,4,5].map(i=>`<circle cx="${80+i*56}" cy="72" r="10"/><circle cx="${80+i*56}" cy="318" r="10"/>`).join('')}</g><rect x="0" y="430" width="900" height="210" fill="#b7a8c4"/><rect x="560" y="120" width="260" height="310" fill="#d3c4e0"/></svg>`,
+  stage:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#1e1530"/><path d="M150 0 L300 640 L0 640 L0 0Z" fill="#8a5cd6" opacity=".25"/><path d="M750 0 L600 640 L900 640 L900 0Z" fill="#e86f95" opacity=".25"/><path d="M380 0 L330 640 L570 640 L520 0Z" fill="#fff6c8" opacity=".18"/><rect x="0" y="470" width="900" height="170" fill="#2e2346"/></svg>`,
+  geoje:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#cfe8f5"/><rect y="300" width="900" height="200" fill="#5fa9d1"/><path d="M0 330 Q120 318 240 330 T480 330 T720 330 T900 330" stroke="#bfe3f3" stroke-width="4" fill="none"/><path d="M0 260 L180 200 L320 250 L460 190 L620 245 L900 210 L900 300 L0 300Z" fill="#7fa889"/><rect y="460" width="900" height="180" fill="#b9b4ab"/><g fill="#a39d93">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*120}" y="470" width="110" height="22" rx="4"/>`).join('')}</g><circle cx="760" cy="90" r="46" fill="#fff6c8"/></svg>`,
+  cafe:`<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice"><rect width="900" height="640" fill="#fbe9ee"/><rect x="0" y="450" width="900" height="190" fill="#e2c3a8"/><rect x="0" y="390" width="900" height="70" fill="#c89a7c"/><rect x="250" y="70" width="400" height="200" rx="14" fill="#fff"/><rect x="270" y="90" width="360" height="160" rx="10" fill="#f6cfdc"/><text x="450" y="165" text-anchor="middle" font-size="34" font-weight="700" fill="#c2577f" font-family="sans-serif">HAPPY BIRTHDAY</text><text x="450" y="215" text-anchor="middle" font-size="40">🎂</text><g opacity=".9"><circle cx="110" cy="120" r="34" fill="#f7a8c0"/><circle cx="170" cy="170" r="30" fill="#c9b3f2"/><circle cx="790" cy="120" r="34" fill="#a8d8f7"/><circle cx="730" cy="170" r="30" fill="#fbe39a"/></g><path d="M110 154v120M170 200v90M790 154v120M730 200v90" stroke="#c8a0b0" stroke-width="2"/><g fill="#fff"><rect x="90" y="330" width="36" height="52" rx="6"/><rect x="140" y="330" width="36" height="52" rx="6"/><rect x="724" y="330" width="36" height="52" rx="6"/><rect x="774" y="330" width="36" height="52" rx="6"/></g></svg>`,
+};
+const BGCOL={cafe:'#fbe9ee',geoje:'#cfe8f5',office:'#efe6dc',practice:'#dfe7ef',night:'#2d3550',dorm:'#f6e3d6',studio:'#f3e9dc',backstage:'#e8dff0',stage:'#1e1530'};
+
+/* ---------- clues ---------- */
+const CLUES={
+  diary:{i:'📓',n:'연습 일지',d:'같은 8카운트 옆에 바를 정(正) 자가 빼곡한 일지.'},
+  sheet:{i:'📄',n:'안무 시안',d:'새 곡 안무표. 2절 킬링 파트 담당 칸에 "미나미"라고 적혀 있다.'},
+  honey:{i:'🍯',n:'꿀물 텀블러',d:'리브가 챙겨 다니는 따뜻한 꿀물.'},
+  photo:{i:'📸',n:'연습생 시절 단체 사진',d:'트레이닝복 차림의 다섯 명이 어색하게 웃고 있다.'},
+  letter:{i:'💌',n:'리브에게 온 팬레터',d:'"리브 언니가 웃으면 저도 하루 종일 웃게 돼요."'},
+  chart:{i:'📈',n:'음원 차트 캡처',d:'발매 직후보다 지금 순위가 더 높다. 역주행 중이다.'},
+  ticket:{i:'🎫',n:'데뷔 쇼케이스 입장권',d:'첫 쇼케이스 날 남은 입장권 한 장.'},
+};
+
+/* ---------- random comment pool for live broadcasts ---------- */
+const NICKS=['리마인_03','귤좋아','거제사람','야호요정','신라팬','갸루입문','메이바라기','리브웃음','새벽세시','오이쉬에','파이리편','꼬부기단','민트초코','첫눈','향기수집가'];
+const CHAT={
+  base:['안녕하세요!!','리마인 출석🙋','오늘 다 예쁘다ㅠㅠ','목소리 너무 좋아','다들 밥 먹었어요?','화질 무슨 일','방금 들어왔어요!','최애가 다섯 명임','웃음소리 ASMR로 내주세요','오늘 머리 누가 했어요?'],
+  trainee:['연습생 때 영상 보물이다','데뷔해줘서 고마워','이때부터 응원했어요'],
+  geoje:['거제! 야호~','거제 또 가줘ㅠ','방파제 컵라면 먹고 싶다','갸루 미나미 레전드','거제 시민입니다 환영해요ㅋㅋ','야호 떼창 준비 완료'],
+  dialect:['제나 사투리 한 번만!!','신라공주님 등장','경상도 억양 귀여워','"머라카노" 해줘ㅋㅋ'],
+  gyaru:['갸루귀신 등판','당당함이 갸루 마인드!','미나미 메이크업 알려줘'],
+  chart:['Love Attack 역주행 실화냐','차트 보고 소리 질렀어','1위 가자!!!','스밍 돌리는 중🔥'],
+  worldcup:['너도? 나도! 무조건','오이쉬에 가즈아','기회는 그립감이 좋다 명언임','PD니무ㅋㅋㅋㅋ','결승 대진 미쳤다'],
+  pokemon:['원이 파이리 인정','제나 꼬부기 찰떡','미나미 이상해씨ㅋㅋㅋ','뮤 자청하는 거 귀여워'],
+};
+CHAT.bday=['생일 축하해!!🎂','HBD🎉🎉','태어나줘서 고마워','케이크 불어 줘!','소원 빌었어요?','오늘 주인공 제일 예뻐','생일카페 다녀왔어요!','컵홀더 다 모음ㅠㅠ','0시 땡 하자마자 들어옴','멤버들 몰래 오는 거 아님?ㅋㅋ'];
+let chatTopic='base';
+
+/* ---------- schedule cards (each draws a random scene from its pool) ---------- */
+const ACTS={
+  practice:{n:'연습실',d:'실력↑ · 컨디션 −8',f(){S.skill=clamp(S.skill+6);S.cond=clamp(S.cond-8)}},
+  eval:{n:'월말평가 준비',d:'실력↑↑ · 컨디션 −12',f(){S.skill=clamp(S.skill+9);S.cond=clamp(S.cond-12)}},
+  show:{n:'음악방송',d:'팬↑ · 컨디션 −10 · 대기실 대화',f(){S.fans+=1200+S.skill*30;S.cond=clamp(S.cond-10)}},
+  sign:{n:'팬사인회',d:'팬↑ · 멘탈 회복',f(){S.fans+=900;S.cond=clamp(S.cond+3)}},
+  cf:{n:'광고 촬영',d:'자금↑ · 컨디션 −6 · 촬영장 대화',f(){S.money+=300;S.cond=clamp(S.cond-6)}},
+  vlog:{n:'안원잘부 촬영',d:'팬↑↑ · 원이 신뢰↑',f(){S.fans+=2500;S.cond=clamp(S.cond-5);tr({woni:3})}},
+  live:{n:'팬 소통 라이브',d:'팬↑ · 신뢰↑ · 댓글 읽기',f(){S.fans+=1500;S.cond=clamp(S.cond-3)}},
+  rest:{n:'숙소에서 쉬기',d:'컨디션 +15 · 숙소 대화',f(){S.cond=clamp(S.cond+15)}},
+  meal:{n:'다 같이 밥',d:'팀워크↑ · 컨디션 +6',f(){S.cond=clamp(S.cond+6);S.team=clamp(S.team+5)}},
+};
+const POOL_OF={practice:'practice',eval:'practice',show:'waiting',sign:'sign',cf:'cf',vlog:'vlog',live:'live',rest:'dorm',meal:'dorm'};
+
+/* ---------- random scene pools ---------- */
+const POOLS={
+ practice:[
+  [{bg:'practice',on:['may','minami']},{s:'may',e:'normal',t:'매니저님, 여기 동선이 자꾸 엉켜요. 미나미 언니랑 제가 부딪혀요.'},{s:'minami',e:'sad',t:'제가 반 박자 늦게 들어가서 그래요…'},
+   {c:[{t:'"카운트를 소리 내서 같이 세 보자."',fx:{trust:{may:3,minami:3}},then:[{s:'may',e:'smile',t:'오, 원, 투, 쓰리… 맞았다!'}]},
+       {t:'"미나미 자리를 한 칸 옮겨 보자."',fx:{trust:{minami:4}},then:[{s:'minami',e:'smile',t:'아, 이러니까 훨씬 편해요!'}]}]}],
+  [{bg:'practice',on:['zena','woni']},{s:'zena',e:'think',t:'거울 볼 때마다 표정이 너무 딱딱해 보여요.'},{s:'woni',e:'smile',t:'제나야, 경주 생각해 봐. 첨성대 앞이라고 생각하고!'},{s:'zena',e:'smile',t:'아 진짜, 그게 뭐야. 근데 웃기긴 하네.'},
+   {c:[{t:'"방금 그 표정 그대로 무대에서 하면 돼."',fx:{trust:{zena:4,woni:2}},then:[{s:'zena',e:'surprise',t:'이게요? 그럼 원이 언니가 매번 웃겨 줘야겠네.'}]},
+       {t:'"표정 연습 영상을 같이 찍어 보자."',fx:{trust:{zena:3},fans:300},then:[{s:'woni',e:'smile',t:'이거 나중에 안원잘부에 올려도 돼요?'}]}]}],
+  [{bg:'practice',on:['liv']},{t:'연습이 끝난 밤, 리브 혼자 노래를 부르고 있다.'},{s:'liv',e:'surprise',t:'헉, 매니저님! 언제부터 계셨어요?'},
+   {c:[{t:'"처음부터. 목소리 진짜 좋더라."',fx:{trust:{liv:5}},then:[{s:'liv',e:'smile',t:'너도? 나도! …아니 이건 아닌가. 헤헤, 고마워요.'}]},
+       {t:'"목 아끼자. 꿀물 마시고 들어가."',fx:{trust:{liv:3},cond:4},then:[{s:'liv',e:'smile',t:'꿀물은 제가 원조인데! 그래도 고마워요.'}]}]}],
+  [{bg:'practice',on:['may']},{s:'may',e:'smile',t:'매니저님, 저 요즘 좌우명 생겼어요. 기회는 그립감이 좋다!'},{s:'manager',t:'"그게 무슨 뜻이야?"'},{s:'may',e:'normal',t:'기회가 오면 꽉 잡아야 한다는 거죠. 손에 딱 감기게!'},
+   {c:[{t:'"명언이다. 연습실 벽에 붙여 두자."',fx:{trust:{may:5},team:3}},{t:'"그럼 오늘 연습도 꽉 잡아 보자."',fx:{trust:{may:3},skill:3}}]}],
+  [{bg:'practice',on:['woni','liv','minami','may','zena']},{t:'안무 선생님이 갑자기 프리스타일 배틀을 제안했다.'},{s:'minami',e:'smile',t:'갸루 마인드로 가겠습니다! 당당하게!'},
+   {c:[{t:'미나미를 응원한다',fx:{trust:{minami:4},team:2},then:[{s:'minami',e:'smile',t:'봤죠? 갸루는 쫄지 않아요!'}]},
+       {t:'메이를 응원한다',fx:{trust:{may:4},team:2},then:[{s:'may',e:'smile',t:'기회는 그립감이 좋다! 잡았다!'}]},
+       {t:'다 같이 추자고 한다',fx:{trustAll:2,team:5},then:[{all:true,e:'smile',t:'"이게 뭐야ㅋㅋㅋ 그래도 재밌다!"'}]}]}],
+ ],
+ waiting:[
+  [{bg:'backstage',on:['woni','minami']},{t:'방송국 대기실. 리허설까지 30분.'},{s:'woni',e:'normal',t:'매니저님, 선배님들 대기실에 인사 가야 하죠? 앨범도 챙겼어요.'},
+   {c:[{t:'"다 같이 가서 정중하게 인사하자."',fx:{trustAll:2},then:[{s:'minami',e:'smile',t:'선배님들이 "노래 좋더라" 해 주셨어요! 기분 최고예요.'}]},
+       {t:'"원이가 대표로 다녀와 줘."',fx:{trust:{woni:4}},then:[{s:'woni',e:'smile',t:'리더니까요! 다녀왔습니다. 사인 앨범도 받아 왔어요!'}]}]}],
+  [{bg:'backstage',on:['zena','liv']},{s:'zena',e:'sad',t:'인이어가 계속 지직거려요… 리허설 때 박자 놓칠 것 같아요.'},
+   {c:[{t:'음향 감독님께 바로 달려간다',fx:{trust:{zena:5},cond:-2},then:[{t:'교체한 인이어는 깨끗하게 들렸다.'},{s:'zena',e:'smile',t:'매니저님 진짜 빠르다. 살았어요.'}]},
+       {t:'리브에게 예비 인이어를 빌린다',fx:{trust:{zena:3,liv:3}},then:[{s:'liv',e:'smile',t:'내 거 써! 나는 예비 있어. 너도? 나도!'}]}]}],
+  [{bg:'backstage',on:['may','minami','liv']},{t:'대기실 모니터에 다른 그룹 무대가 나오고 있다.'},{s:'may',e:'normal',t:'저 팀 무대 진짜 멋있다… 우리도 저렇게 할 수 있을까요?'},
+   {c:[{t:'"우리 무대엔 우리만의 향기가 있어."',fx:{trustAll:2,cond:3},then:[{s:'may',e:'smile',t:'향기! 맞아요, 우리 콘셉트!'}]},
+       {t:'"오늘 무대 끝나고 같이 모니터링하자."',fx:{skill:3,trust:{may:3}},then:[{s:'minami',e:'smile',t:'좋아요. 저 메모장 준비할게요.'}]}]}],
+  [{bg:'backstage',on:['woni','zena']},{t:'헤어 메이크업이 끝나갈 무렵.'},{s:'woni',e:'smile',t:'제나야, 오늘 사투리 쓰지 마. 생방송이야.'},{s:'zena',e:'surprise',t:'내가 언제! …아 진짜, 방금 쓴 거 아니제?'},
+   {c:[{t:'"방금 그거 완전 귀여웠어."',fx:{trust:{zena:4},fans:200},then:[{s:'zena',e:'smile',t:'매니저님까지 왜 그래요~'}]},
+       {t:'"엔딩 인사 때 한 마디만 해 볼까?"',fx:{fans:800,trust:{zena:2,woni:2}},then:[{t:'엔딩 인사에서 제나가 사투리로 "고맙데이~"를 외쳤다. 댓글창이 난리가 났다.'}]}]}],
+  [{bg:'backstage',on:['liv','may']},{s:'liv',e:'sad',t:'매니저님… 저 배고파요. 리허설 끝나면 밥 먹을 수 있어요?'},{s:'may',e:'smile',t:'ㅋㅋㅋ 언니 표정이 너무 진지해.'},
+   {c:[{t:'도시락을 바로 꺼내 준다',fx:{trust:{liv:4},cond:5},then:[{s:'liv',e:'smile',t:'매니저님은 천사예요. 진짜로.'}]},
+       {t:'"무대 끝나고 다 같이 고기 먹자!"',fx:{trustAll:2,team:3},then:[{all:true,e:'smile',t:'"고기!!!"'}]}]}],
+ ],
+ cf:[
+  [{bg:'studio',on:['zena','woni','liv']},{t:'가상 브랜드 "할리데이 커피"의 가을 디저트 광고 촬영장.'},{s:'zena',e:'think',t:'감독님이 "따뜻하게"라고 하셨는데 표정이 너무 딱딱한 것 같아요.'},
+   {c:[{t:'"멤버들이랑 장난치면서 찍어 봐."',fx:{trust:{zena:4},team:3,fans:600},then:[{s:'woni',e:'smile',t:'제나야, 롤케이크 한 입만! 진짜 한 입만!'},{s:'zena',e:'smile',t:'푸핫, 하지 마~!'},{t:'감독: "그거예요! 지금 그 표정!"'}]},
+       {t:'"모니터 같이 보면서 각도를 찾자."',fx:{trust:{zena:6}},then:[{s:'zena',e:'smile',t:'이쪽이 훨씬 자연스럽네요. 같이 보니까 달라요.'}]}]}],
+  [{bg:'studio',on:['minami','may']},{t:'피자 광고 촬영. 치즈가 길게 늘어나는 컷을 찍어야 한다.'},{s:'minami',e:'surprise',t:'치즈가 자꾸 끊어져요! 벌써 열두 번째예요!'},
+   {c:[{t:'"천천히, 메이랑 같이 당겨 봐."',fx:{trust:{minami:3,may:3}},then:[{s:'may',e:'smile',t:'기회는 그립감이 좋다! 꽉 잡았다!'},{t:'치즈가 1미터 넘게 늘어났다. 스태프들이 박수를 쳤다.'}]},
+       {t:'"끊어지는 컷도 귀엽다. NG 영상으로 쓰자."',fx:{fans:900,trust:{minami:4}},then:[{s:'minami',e:'smile',t:'NG도 갸루답게 당당하게!'}]}]}],
+  [{bg:'studio',on:['woni']},{t:'은행 광고 CM송 녹음 부스.'},{s:'woni',e:'sad',t:'가사가 은행 용어라 자꾸 혀가 꼬여요…'},
+   {c:[{t:'"사투리 버전으로 한 번 불러 봐."',fx:{trust:{woni:4},cond:3},then:[{s:'woni',e:'smile',t:'ㅋㅋㅋ 긴장이 풀렸어요. 이제 될 것 같아요!'}]},
+       {t:'"한 줄씩 끊어서 녹음하자."',fx:{trust:{woni:3},skill:2},then:[{s:'woni',e:'smile',t:'오, 훨씬 쉬워요. 역시 매니저님!'}]}]}],
+  [{bg:'studio',on:['liv','zena','minami']},{t:'사이다 광고. 캔을 따는 소리를 동시에 맞춰야 한다.'},{s:'liv',e:'smile',t:'하나, 둘, 셋 하면 따는 거야! 너도? 나도!'},
+   {c:[{t:'리브에게 신호를 맡긴다',fx:{trust:{liv:5},team:3},then:[{t:'"치익!" 세 캔이 완벽하게 동시에 열렸다.'}]},
+       {t:'직접 손으로 신호를 준다',fx:{trustAll:1},then:[{t:'두 번 만에 성공. 감독님이 엄지를 들었다.'}]}]}],
+ ],
+ vlog:[
+  [{bg:'geoje',on:['woni','minami'],outfit:'casual'},{t:'안원잘부 촬영. 바닷바람이 부는 방파제.'},{s:'woni',e:'smile',t:'여러분, 여기가 제 고향 거제예요! 오늘은 방파제에서 컵라면 먹을 거예요.'},{s:'minami',e:'surprise',t:'바다 보면서 라면이라니, 사치다!'},
+   {c:[{t:'"신발 벗고 방파제 걸어 볼래?"',fx:{trust:{woni:3,minami:3},fans:800},then:[{t:'두 사람은 신발을 한 짝씩 바꿔 신고 손을 잡고 걸었다.',cg:'geoje'},{s:'minami',e:'smile',t:'이 장면 평생 기억할 것 같아요.'}]},
+       {t:'"동네 어르신께 인사드리는 장면 찍자."',fx:{fans:1200,trust:{woni:4}},then:[{t:'어르신: "아이고, TV 나오는 아가씨네! 밥은 묵었나?"'},{s:'woni',e:'smile',t:'네! 라면 먹었어요! 거제 최고예요!'}]}]}],
+  [{bg:'dorm',on:['zena','woni']},{t:'안원잘부 기획: 사투리 봉인해제 편.'},{s:'woni',e:'smile',t:'제나야, 오늘은 사투리 마음껏 써도 돼. 봉인해제!'},{s:'zena',e:'think',t:'갑자기 쓰라니까 오히려 안 나오는데…'},
+   {c:[{t:'"경주 친구랑 통화한다고 생각해 봐."',fx:{trust:{zena:5},fans:1500},then:[{s:'zena',e:'smile',t:'…니 밥 뭇나? 아 진짜 나와 버렸다!'},{t:'이 영상은 나중에 조회수 200만을 넘었다.'}]},
+       {t:'"원이가 먼저 거제 사투리로 시작해."',fx:{trust:{woni:3,zena:3},fans:1000},then:[{s:'woni',e:'smile',t:'마, 제나야~ 이리 와 봐라~'},{s:'zena',e:'surprise',t:'그건 사투리가 아니고 그냥 웃긴 거잖아!'}]}]}],
+  [{bg:'dorm',on:['minami','woni']},{t:'안원잘부 기획: 갸루 특강.'},{s:'minami',e:'smile',t:'갸루의 핵심은요, 당당함이에요! 메이크업은 그다음!'},{s:'woni',e:'surprise',t:'너 지금 이렇게 하고 거제 가잖아? 거제 시민들한테 혼나!'},
+   {c:[{t:'미나미에게 받아쳐 보라고 눈짓한다',fx:{trust:{minami:5},fans:2000,flag:'yaho'},then:[{s:'minami',e:'smile',t:'거제! 야호~!'},{t:'이 한 마디가 나중에 전국적인 밈이 될 줄은 아무도 몰랐다.',sfx:'trust'}]},
+       {t:'"원이도 갸루 해 보자."',fx:{trust:{woni:3,minami:3},fans:900},then:[{s:'woni',e:'smile',t:'어때요? 저 갸루 원이예요!'},{s:'minami',e:'smile',t:'합격! 갸루 원이 언니 탄생!'}]}]}],
+  [{bg:'office',on:['woni']},{t:'안원잘부 편집 회의. 다음 영상 주제를 정해야 한다.'},{s:'woni',e:'normal',t:'멤버 포켓몬 닮은꼴 Q&A 어때요? 저는 파이리, 제나는 꼬부기!'},
+   {c:[{t:'"미나미는 이상해씨 아니야?"',fx:{trust:{woni:3},fans:700},then:[{s:'woni',e:'smile',t:'ㅋㅋㅋ 미나미가 질색하면서 자기는 뮤래요!'}]},
+       {t:'"팬들 투표로 정하자."',fx:{fans:1100,trustAll:1},then:[{s:'woni',e:'smile',t:'좋아요! 댓글로 받아 볼게요.'}]}]}],
+ ],
+ live:[
+  [{liveOn:{title:'리센느 소통 라이브',viewers:3200,topic:'base'},on:['woni','liv','may']},{s:'woni',e:'smile',t:'리마인 여러분 안녕~! 오늘은 매니저님이 댓글 골라 주신대요!'},
+   {chat:['귤좋아: 매니저님 안녕하세요ㅋㅋ','메이바라기: 메이 오늘 머리 너무 예뻐','리브웃음: 리브 너도? 나도! 해줘']},
+   {c:[{t:'💬 "메이 오늘 머리 너무 예뻐"',fx:{trust:{may:4},fans:500},then:[{s:'may',e:'smile',t:'헤헤, 오늘 제가 직접 했어요! 고마워요!'}]},
+       {t:'💬 "리브 너도? 나도! 해줘"',fx:{trust:{liv:4},fans:700},then:[{s:'liv',e:'smile',t:'너도? 나도! …이거 이제 인사가 됐어요ㅋㅋ'}]},
+       {t:'💬 "매니저님 안녕하세요ㅋㅋ"',fx:{trustAll:1,fans:300},then:[{s:'woni',e:'smile',t:'매니저님 수줍어하시네요! 손 한번 흔들어 주세요!'}]}]},
+   {liveOff:true,t:'라이브가 끝났다. 시청자 수가 지난번보다 늘었다.'}],
+  [{liveOn:{title:'갸루 라이브',viewers:5400,topic:'gyaru'},on:['minami','zena']},{s:'minami',e:'smile',t:'오늘은 갸루 라이브! 제나도 갸루 도전해요!'},{s:'zena',e:'surprise',t:'나 진짜 이런 거 처음인데…'},
+   {chat:['갸루입문: 제나 갸루 대박','신라팬: 신라공주가 갸루라니','야호요정: 거제! 야호~']},
+   {c:[{t:'💬 "신라공주가 갸루라니"',fx:{trust:{zena:4},fans:900},then:[{s:'zena',e:'smile',t:'신라 갸루, 오늘부터 시작입니더!'}]},
+       {t:'💬 "거제! 야호~"',fx:{trust:{minami:4},fans:1100},then:[{s:'minami',e:'smile',t:'거제! 야호~! 이거 하면 다들 따라 해요!'}]}]},
+   {liveOff:true,t:'라이브 종료. "갸루 제나"가 실시간 검색어에 올랐다.'}],
+  [{liveOn:{title:'새벽 기습 라이브',viewers:2100,topic:'base'},bg:'night',on:['liv','may']},{s:'liv',e:'smile',t:'쉿, 다들 자요. 저희만 몰래 켰어요.'},
+   {chat:['새벽세시: 이 시간에 라이브라니ㅠ','리마인_03: 자라 얘들아ㅋㅋ','민트초코: 무슨 노래 듣고 있어요?']},
+   {c:[{t:'💬 "자라 얘들아ㅋㅋ"',fx:{cond:5,trust:{liv:2,may:2}},then:[{s:'may',e:'smile',t:'네~ 10분만 하고 잘게요! 약속!'}]},
+       {t:'💬 "무슨 노래 듣고 있어요?"',fx:{fans:800,trust:{may:4}},then:[{s:'may',e:'smile',t:'요즘 우리 수록곡 다시 듣고 있어요. 좋은 노래 진짜 많아요.'}]}]},
+   {liveOff:true,t:'새벽 라이브는 짧았지만 따뜻했다.'}],
+ ],
+ dorm:[
+  [{bg:'dorm',on:['woni','zena','liv']},{t:'숙소 거실. 귤 한 상자가 도착했다.'},{s:'woni',e:'smile',t:'거제에서 귤 한 상자가 왔어요! 다 같이 까 먹어요!'},
+   {c:[{t:'귤까기 대결을 연다',fx:{team:4,trustAll:1,cond:4},then:[{s:'liv',e:'smile',t:'제가 1등! 껍질 한 번에 깠어요!'}]},
+       {t:'"보내 주신 분께 감사 영상 찍어 드리자."',fx:{trust:{woni:5},team:2},then:[{all:true,e:'smile',t:'"귤 감사합니다~!"'}]}]}],
+  [{bg:'dorm',on:['minami','may']},{t:'빨래를 개던 미나미와 메이.'},{s:'minami',e:'normal',t:'매니저님, 일본 가족들한테 영상 편지 보내고 싶은데 같이 찍어 주실래요?'},
+   {c:[{t:'"당연하지. 한국어 버전, 일본어 버전 둘 다 찍자."',fx:{trust:{minami:6},cond:3},then:[{s:'minami',e:'smile',t:'엄마가 좋아하실 거예요. 고마워요!'}]},
+       {t:'"메이도 같이 인사해."',fx:{trust:{minami:3,may:3}},then:[{s:'may',e:'smile',t:'곤니치와! 미나미 언니 잘 챙기고 있어요!'}]}]}],
+  [{bg:'dorm',on:['zena']},{t:'제나가 소파에서 졸고 있다.'},
+   {c:[{t:'담요를 덮어 준다',fx:{trust:{zena:4},cond:5},then:[{s:'zena',e:'smile',t:'…음, 매니저님? 고마워요. 5분만 더…'}]},
+       {t:'"방에 들어가서 제대로 자."',fx:{trust:{zena:2},cond:8},then:[{s:'zena',e:'normal',t:'네에… 잘 자요, 매니저님.'}]}]}],
+  [{bg:'dorm',on:['woni','liv','minami','may','zena']},{t:'다 같이 영화를 보기로 했다. 무슨 영화를 볼지 정해야 한다.'},
+   {c:[{t:'공포 영화',fx:{team:5},then:[{s:'liv',e:'surprise',t:'으아악! 왜 하필 공포 영화예요!'},{s:'minami',e:'smile',t:'갸루는 무서워도 당당하게… 아니 무서워요!'}]},
+       {t:'애니메이션',fx:{cond:6,trustAll:1},then:[{s:'may',e:'sad',t:'왜 애니메이션 보고 우는 거죠 저…'}]},
+       {t:'우리 데뷔 무대 다시 보기',fx:{trustAll:2},then:[{s:'woni',e:'surprise',t:'으악, 저 때 표정 뭐야!'},{s:'zena',e:'smile',t:'그래도 귀엽다, 우리.'}]}]}],
+ ],
+ sign:[
+  [{bg:'studio',on:['woni','may']},{t:'팬사인회. 한 팬이 손편지를 건넸다.'},{s:'may',e:'surprise',t:'매니저님, 이 팬분이 연습생 때부터 응원하셨대요!'},
+   {c:[{t:'"사진 같이 찍어 드리자."',fx:{trust:{may:4},fans:400},then:[{s:'may',e:'smile',t:'오래 기다려 주셔서 고마워요!'}]},
+       {t:'"원이가 리더로 대표 인사해 줘."',fx:{trust:{woni:4},fans:400},then:[{s:'woni',e:'smile',t:'앞으로 더 오래 함께해요. 약속!'}]}]}],
+  [{bg:'studio',on:['liv','minami']},{t:'팬사인회 미션 카드: "멤버에게 애교 부탁하기".'},{s:'minami',e:'surprise',t:'애교요? 저 갸루인데요?'},
+   {c:[{t:'"갸루 애교로 가자!"',fx:{trust:{minami:4},fans:600},then:[{s:'minami',e:'smile',t:'갸루 애교, 당당하게! 뿌잉 아니고 야호!'}]},
+       {t:'리브에게 도움을 요청한다',fx:{trust:{liv:4},fans:500},then:[{s:'liv',e:'smile',t:'같이 하자! 너도? 나도!'}]}]}],
+ ],
+};
+
+/* ---------- main story ---------- */
+const SCRIPT={
+ prologue:[
+  {chapter:'1장 · 연습생 시절',sub:'데뷔 전, 작은 연습실에서'},
+  {day:'연습생 시절',bg:'office',on:['ceo'],outfit:'trainee'},
+  {t:'작은 기획사의 신입 매니저. 오늘 처음으로 연습생들을 맡게 됐다.'},
+  {s:'ceo',e:'smile',t:'어서 와요. 우리 회사에 아주 특별한 연습생 다섯 명이 있어요.'},
+  {s:'ceo',e:'think',t:'다음 달 월말평가에서 데뷔조가 정해져요. 아이들 곁에서 많이 도와줘요.'},
+  {c:[{t:'"열심히 하겠습니다!"',then:[{s:'ceo',e:'smile',t:'좋아요. 그런데 기억해요. 성과보다 사람이 먼저예요.'}]},
+      {t:'"아이들이 편하게 기댈 수 있는 매니저가 될게요."',fx:{trustAll:3},then:[{s:'ceo',e:'smile',t:'바로 그 마음이에요.'}]}]},
+  {bg:'practice',on:MEM,t:'연습실 문을 열자 트레이닝복 차림의 다섯 명이 고개를 돌렸다.'},
+  {s:'woni',e:'smile',t:'안녕하세요! 원이입니다, 잘 부탁드립니다!'},
+  {s:'minami',e:'smile',t:'미나미예요! 일본에서 왔어요. 당당하게 열심히 하겠습니다!'},
+  {s:'zena',e:'normal',t:'제나입니다. 경주에서 왔어요. …사투리는 최대한 참아 볼게요.'},
+  {s:'liv',e:'smile',t:'리브예요! 분위기 담당이에요. 노래도 담당하고 싶어요!'},
+  {s:'may',e:'smile',t:'메이입니다. 제 좌우명은요, 기회는 그립감이 좋다!'},
+  {clue:'photo'},
+  {go:'trainee'}],
+ trainee:[
+  {day:'월말평가까지 2주',bg:'office',on:['ceo']},
+  {s:'ceo',e:'normal',t:'평가까지 두 번의 스케줄이 남았어요. 어떻게 보낼지 정해 봐요.'},
+  {pick:{label:'연습생 1주차',options:['eval','practice','meal','rest']}},
+  {pick:{label:'연습생 2주차',options:['eval','practice','meal','rest']}},
+  {go:'evaluation'}],
+ evaluation:[
+  {day:'월말평가 날',bg:'practice',on:MEM},
+  {t:'심사위원석에 대표님과 트레이너들이 앉았다. 다섯 명이 숨을 고른다.'},
+  {s:'woni',e:'normal',t:'다들… 우리 연습한 대로만 하자.'},
+  {c:[{t:'"끝나면 다 같이 떡볶이 먹으러 가자."',fx:{cond:5,trustAll:2},then:[{all:true,e:'smile',t:'"떡볶이!!"'}]},
+      {t:'"실수해도 괜찮아. 끝까지만 가."',fx:{trustAll:3},then:[{s:'minami',e:'smile',t:'네. 끝까지, 당당하게!'}]}]},
+  {evalcalc:true},
+  {bg:'office',on:['ceo']},
+  {s:'ceo',e:'smile',t:'결과 발표할게요. 이 다섯 명으로 데뷔합니다.'},
+  {s:'ceo',e:'normal',t:'그룹 이름은 리센느. Re, Scene, Scent. 향기로 장면을 다시 떠올리게 하는 팀이에요.'},
+  {bg:'practice',on:MEM},
+  {all:true,e:'surprise',t:'"…진짜요?!"'},
+  {s:'ceo',e:'think',t:'그리고 리더는… 멤버들끼리 정해 보세요.'},
+  {s:'liv',e:'smile',t:'저는 원이 언니요! 원이 언니가 제일 넉살 좋고, 제일 먼저 챙겨 줘요.'},
+  {s:'minami',e:'smile',t:'저도 원이 언니요!'},
+  {s:'woni',e:'surprise',t:'네? 저요? 저는 그냥 맏이라서 그런 건데…'},
+  {c:[{t:'"원이라면 잘할 거야. 우리가 같이 도울게."',fx:{trust:{woni:8},team:5},then:[{s:'woni',e:'smile',t:'…알겠어요. 맏이지만 막내처럼 굴 때도 있을 거예요. 잘 부탁드려요!'}]},
+      {t:'"원이 생각은 어때? 부담되면 말해도 돼."',fx:{trust:{woni:10}},then:[{s:'woni',e:'sad',t:'솔직히 떨려요. 근데… 해 볼게요. 다들 있으니까.'}]}]},
+  {go:'debut'}],
+ debut:[
+  {chapter:'2장 · 데뷔',sub:'선공개 Yoyo, 그리고 데뷔곡 UhUh'},
+  {day:'데뷔 쇼케이스',bg:'backstage',on:MEM,outfit:'stage'},
+  {t:'데뷔 쇼케이스 대기실. 선공개곡 Yoyo가 나간 지 한 달, 드디어 오늘이다.'},
+  {s:'may',e:'sad',t:'손이 떨려요. 무대에서 넘어지면 어떡하죠?'},
+  {s:'zena',e:'normal',t:'메이야, 숨 크게 쉬어. 나도 떨려.'},
+  {c:[{t:'다 같이 손을 모으고 구호를 외치자고 한다',fx:{team:6,trustAll:2},then:[{s:'woni',e:'smile',t:'하나, 둘, 셋! 리센느!'},{all:true,e:'smile',t:'"향기로 기억될 리센느!"'}]},
+      {t:'메이 손을 잡아 준다',fx:{trust:{may:7}},then:[{s:'may',e:'smile',t:'…조금 나아졌어요. 기회는 그립감이 좋다. 꽉 잡을게요.'}]}]},
+  {clue:'ticket'},
+  {bg:'stage',on:MEM,t:'조명이 켜지고, 데뷔곡 UhUh의 전주가 흐른다.'},
+  {stagecalc:'debut'},
+  {go:'debut_week'}],
+ debut_week:[
+  {day:'데뷔 활동',bg:'office',on:['ceo']},
+  {s:'ceo',e:'smile',t:'데뷔 활동 기간이에요. 세 번의 스케줄을 정해 봐요.'},
+  {pick:{label:'데뷔 1주차',options:['show','sign','practice','rest']}},
+  {pick:{label:'데뷔 2주차',options:['show','sign','practice','live']}},
+  {pick:{label:'데뷔 3주차',options:['show','sign','rest','meal']}},
+  {go:'loveattack'}],
+ loveattack:[
+  {chapter:'3장 · Love Attack',sub:'노래는 좋은데, 아직 아무도 모른다'},
+  {day:'Love Attack 활동',bg:'practice',on:['minami','may','zena'],outfit:'practice'},
+  {t:'새 앨범 Scenedrome. 타이틀곡 Love Attack 안무 연습이 한창이다.'},
+  {t:'새벽 2시. 미나미가 혼자 같은 구간만 반복하고 있다.',on:['minami'],bg:'night'},
+  {s:'minami',e:'surprise',t:'앗, 매니저님! 저는 괜찮아요. 조금만 더 맞춰 보고 싶어서요.'},
+  {clue:'diary'},{clue:'sheet'},
+  {present:{ask:'미나미가 이 구간만 계속 연습하는 진짜 이유는? 단서를 골라 보여 주자.',answer:'sheet',
+    ok:[{s:'manager',t:'"이번에 킬링 파트 처음 맡았지? 부담됐겠다."'},{s:'minami',e:'sad',t:'…네. 갸루는 당당해야 하는데, 이번엔 좀 무서웠어요.'},{s:'minami',e:'smile',t:'근데 알아봐 주시니까 가벼워졌어요. 내일은 진짜 당당하게 할게요!'},{fx:{trust:{minami:12},team:4}}],
+    ng:[{s:'minami',e:'normal',t:'아… 그건 상관없어요. 그냥 제 욕심이에요.'},{t:'미나미는 웃었지만 진짜 이유는 말하지 않았다.'}]}},
+  {bg:'office',on:['ceo']},
+  {s:'ceo',e:'sad',t:'음원 성적이 기대만큼은 아니네요. 그래도 이 노래, 언젠가 사람들이 알아줄 거예요.'},
+  {pick:{label:'Love Attack 1주차',options:['show','practice','live','rest']}},
+  {pick:{label:'Love Attack 2주차',options:['show','sign','cf','meal']}},
+  {bg:'dorm',on:MEM,t:'활동 마지막 날 밤, 숙소.'},
+  {s:'liv',e:'sad',t:'우리 노래 좋은데… 왜 사람들이 몰라 줄까요.'},
+  {c:[{t:'"좋은 노래는 결국 돌아와. 기다려 보자."',fx:{trustAll:3,flag:'believe'},then:[{s:'woni',e:'smile',t:'맞아요. 우리끼리라도 계속 좋아하자.'}]},
+      {t:'"다음엔 우리가 먼저 사람들 곁으로 가 보자."',fx:{trust:{woni:5},flag:'reach'},then:[{s:'woni',e:'think',t:'먼저 다가간다… 저 뭔가 해 보고 싶은 게 생겼어요.'}]}]},
+  {go:'anwon'}],
+ anwon:[
+  {chapter:'4장 · 안원잘부',sub:'안녕하세요원이입니다잘부탁드립니다'},
+  {day:'몇 달 뒤 · 기획 회의',bg:'office',on:['woni','ceo'],outfit:'casual'},
+  {s:'woni',e:'smile',t:'대표님, 매니저님! 저 개인 유튜브 채널 해 보고 싶어요.'},
+  {s:'ceo',e:'surprise',t:'개인 채널이요? 채널 이름은 생각해 봤어요?'},
+  {c:[{t:'"원이의 향기 일기"',then:[{s:'woni',e:'think',t:'음… 너무 예쁜 척 같아요. 저는 좀 더 눈에 띄는 거!'}]},
+      {t:'"리센느 맏내 원이"',then:[{s:'woni',e:'think',t:'나쁘진 않은데, 검색하면 안 나올 것 같아요.'}]},
+      {t:'"원이 마음대로 지어 봐."',fx:{trust:{woni:4}},then:[]}]},
+  {s:'woni',e:'smile',t:'안녕하세요원이입니다잘부탁드립니다! 줄여서 안원잘부! 어때요?'},
+  {s:'ceo',e:'smile',t:'…길다. 근데 한 번 들으면 절대 안 잊겠네요.'},
+  {pick:{label:'채널 첫 촬영',options:['vlog']}},
+  {pick:{label:'채널 두 번째 촬영',options:['vlog','live']}},
+  {bg:'office',on:['ceo','woni']},
+  {s:'ceo',e:'surprise',t:'매니저님!! 안원잘부 영상 조회수가 계속 올라가요. 구독자도 매일 늘고 있어요!'},
+  {s:'woni',e:'surprise',t:'진짜요? 저 그냥 재밌게 찍은 건데…'},
+  {s:'ceo',e:'surprise',t:'그리고 이거 봐요. Love Attack이… 차트에 다시 올라왔어요.'},
+  {clue:'chart'},
+  {day:'역주행 긴급 라이브',liveOn:{title:'🔥 역주행 기념 긴급 라이브',viewers:18000,topic:'chart'},bg:'dorm',on:MEM},
+  {s:'woni',e:'surprise',t:'여러분… 이게 무슨 일이에요? 2년 전 노래가 차트에 있어요!'},
+  {chat:['거제사람: 거제! 야호~','리마인_03: 우리가 처음부터 말했잖아 명곡이라고','스밍요정: 스밍 돌리는 중🔥','향기수집가: Love Attack 역주행 실화냐']},
+  {s:'liv',e:'sad',t:'울 것 같아요… 우리 노래를 이제라도 들어 주셔서 고마워요.'},
+  {c:[{t:'💬 "우리가 처음부터 말했잖아 명곡이라고"',fx:{trustAll:3,fans:3000},then:[{s:'may',e:'smile',t:'처음부터 있어 준 리마인, 진짜 고마워요.'}]},
+      {t:'💬 "거제! 야호~"',fx:{fans:4000,trust:{minami:3,woni:3}},then:[{all:true,e:'smile',t:'"거제! 야호~!!"'},{t:'시청자 수가 순식간에 2만 명을 넘었다.'}]}]},
+  {liveOff:true,t:'라이브가 끝났다. 휴대폰 알림이 멈추지 않는다.'},
+  {fx:{fans:20000,flag:'reverse'}},
+  {go:'pretty'}],
+ pretty:[
+  {chapter:'5장 · Pretty Girl',sub:'그리고, 첫 1위'},
+  {day:'컴백 준비',bg:'office',on:['ceo'],outfit:'stage'},
+  {s:'ceo',e:'smile',t:'이번 컴백곡은 Pretty Girl이에요. 지금 우리 기세면… 1위도 꿈이 아니에요.'},
+  {day:'컴백 기념 라이브',liveOn:{title:'컴백 기념 라이브 · 명대사 월드컵',viewers:30000,topic:'worldcup'},bg:'dorm',on:MEM},
+  {s:'woni',e:'smile',t:'컴백 기념 라이브! 오늘은 우리 명대사 월드컵을 할 거예요!'},
+  {s:'minami',e:'smile',t:'4강은 PD니무, 오이쉬에, 너도? 나도!, 기회는 그립감이 좋다!'},
+  {chat:['오이쉬에: 오이쉬에 가즈아','리브웃음: 너도? 나도! 무조건','메이바라기: 기회는 그립감이 좋다 명언임','민트초코: PD니무ㅋㅋㅋㅋ']},
+  {s:'may',e:'smile',t:'매니저님도 한 표 주세요! 결승에 누가 올라갈까요?'},
+  {c:[{t:'🏆 리브 "너도? 나도!"',fx:{trust:{liv:5},flag:'wcLiv'},then:[{s:'liv',e:'surprise',t:'헐, 저요? 너도? 나도! 우승!'},{t:'최종 멤버 투표 결과도 "너도? 나도!" 우승이었다.'}]},
+      {t:'🏆 원이 "오이쉬에"',fx:{trust:{woni:5}},then:[{s:'woni',e:'smile',t:'오이쉬에~! 매니저님 최고!'},{t:'하지만 최종 멤버 투표 우승은 리브의 "너도? 나도!"였다.'}]},
+      {t:'🏆 메이 "기회는 그립감이 좋다"',fx:{trust:{may:5}},then:[{s:'may',e:'smile',t:'역시 매니저님은 뭘 좀 아셔!'},{t:'최종 멤버 투표 우승은 리브의 "너도? 나도!"였다.'}]},
+      {t:'🏆 미나미 "PD니무"',fx:{trust:{minami:5}},then:[{s:'minami',e:'smile',t:'PD니무~! 감사합니다!'},{t:'최종 멤버 투표 우승은 리브의 "너도? 나도!"였다.'}]}]},
+  {s:'liv',e:'smile',t:'멤버들이랑 케미가 잘 맞아서 뽑힌 것 같아요. 너도? 나도!'},
+  {liveOff:true,t:'3만 명이 함께한 라이브가 끝났다.'},
+  {pick:{label:'컴백 1주차',options:['show','cf','live','rest']}},
+  {pick:{label:'컴백 2주차',options:['show','cf','sign','meal']}},
+  {day:'금요일 밤',bg:'night',on:['liv']},
+  {t:'내일은 음악방송 1위 후보 무대. 숙소 옥상에 리브가 혼자 앉아 있다.'},
+  {s:'liv',e:'sad',t:'저는 늘 분위기 띄우는 역할인데, 무대에서도 보탬이 되고 있는지 모르겠어요.'},
+  {clue:'letter'},
+  {present:{ask:'리브에게 힘이 될 단서를 보여 주자.',answer:'letter',
+    ok:[{s:'manager',t:'"이거 봐. 리브 덕분에 하루 종일 웃는다는 팬이 있어."'},{s:'liv',e:'surprise',t:'…이거 저한테 온 거예요?'},{s:'liv',e:'smile',t:'헤헤, 눈물 날 것 같아요. 내일 진짜 잘하고 싶어졌어요.'},{fx:{trust:{liv:12},cond:5,flag:'letterOk'}}],
+    ng:[{s:'liv',e:'normal',t:'고마워요, 매니저님. 근데 지금은 크게 와닿진 않아요.'}]}},
+  {go:'firstwin'}],
+ firstwin:[
+  {day:'1위 후보 무대',bg:'backstage',on:MEM},
+  {t:'음악방송 대기실. 1위 발표까지 한 시간.'},
+  {cond:true,ifLow:[{s:'minami',e:'sad',t:'다들 조금 지쳤어요… 그래도 끝까지 해 볼게요.'}]},
+  {s:'may',e:'normal',t:'매니저님, 올라가기 전에 한마디만 해 주세요.'},
+  {c:[{t:'"결과보다 오늘 무대를 즐기자."',fx:{cond:6,trustAll:2},then:[{s:'may',e:'smile',t:'네! 즐기자!'}]},
+      {t:'"연습생 때부터 여기까지 온 거, 그거면 충분해."',fx:{trustAll:3},then:[{s:'woni',e:'sad',t:'…매니저님, 그런 말 하면 벌써 울 것 같잖아요.'}]}]},
+  {bg:'stage',on:MEM,t:'무대 위. Pretty Girl 전주가 흐른다.'},
+  {final:true}],
+};
+
+const $=id=>document.getElementById(id);
+/* ---------- sound: original synth BGM + SFX, optional user music file ---------- */
+const SND={ctx:null,on:true,voice:true,mood:null,timer:null,step:0,custom:false,vol:0.6,
+  init(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=this.on?this.vol:0;this.master.connect(this.ctx.destination);
+    this.music=this.ctx.createGain();this.music.gain.value=0.22;this.music.connect(this.master);this.loop();if(this.custom)this.playCustom()}catch(_){this.ctx=null}},
+  hz(n){return 440*Math.pow(2,(n-69)/12)},
+  tone(f,t,d,type,v,dest){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(dest||this.master);o.start(t);o.stop(t+d+0.05)},
+  noise(t,d,v,freq,dest){const c=this.ctx,len=Math.max(1,Math.floor(c.sampleRate*d)),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+    const src=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;fl.type='bandpass';fl.frequency.value=freq;fl.Q.value=0.8;g.gain.value=v;src.connect(fl);fl.connect(g);g.connect(dest||this.master);src.start(t)},
+  kick(t){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(this.music);o.start(t);o.stop(t+.25)},
+  voices:{woni:[880,'sine'],liv:[784,'triangle'],minami:[988,'sine'],may:[698,'triangle'],zena:[622,'sine'],ceo:[262,'triangle'],me:[523,'square'],all:[740,'triangle']},
+  blip(who){if(!this.on||!this.ctx||!this.voice||!who)return;const v=this.voices[who];if(!v)return;const t=this.ctx.currentTime;const f=v[0]*(1+(Math.random()-.5)*.12);this.tone(f,t,.06,v[1],v[1]==='square'?.025:.06)},
+  sfx(name){if(!this.on||!this.ctx)return;const t=this.ctx.currentTime;
+    switch(name){
+      case 'tick':this.tone(1046,t,.05,'triangle',.04);break;
+      case 'choice':this.tone(784,t,.14,'triangle',.12);this.tone(1175,t+.07,.2,'triangle',.1);break;
+      case 'trust':[784,988,1175,1568].forEach((f,i)=>this.tone(f,t+i*.06,.3,'sine',.09));break;
+      case 'clue':this.tone(1318,t,.7,'sine',.12);this.tone(1976,t+.02,.5,'sine',.05);this.tone(2637,t+.05,.4,'sine',.03);break;
+      case 'ok':[523,659,784,1046].forEach((f,i)=>this.tone(f,t+i*.08,.35,'triangle',.12));break;
+      case 'ng':this.tone(392,t,.18,'square',.04);this.tone(311,t+.14,.3,'square',.04);break;
+      case 'page':this.noise(t,.18,.12,2500);break;
+      case 'cheer':this.noise(t,2.2,.35,1400);this.noise(t+.1,2,.2,3200);[523,659,784,1046].forEach((f,i)=>this.tone(f,t+i*.1,.9,'triangle',.08));break;
+    }},
+  moods:{
+    warm:{bpm:84,prog:[[53,57,60,64],[55,59,62,65],[52,55,59,62],[57,60,64,67]]},
+    bright:{bpm:100,prog:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]]},
+    night:{bpm:66,prog:[[57,60,64,67],[53,57,60,64],[50,53,57,60],[52,56,59,62]]},
+    stage:{bpm:124,prog:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],drums:true},
+  },
+  setMood(m){this.mood=m},
+  loop(){if(this.timer||!this.ctx)return;let next=this.ctx.currentTime+.1;
+    this.timer=setInterval(()=>{const M=this.moods[this.mood]||this.moods.warm;while(next<this.ctx.currentTime+.3){this.beat(next,M);next+=60/M.bpm/2}},90)},
+  beat(t,M){const s=this.step++;if(!this.on||this.custom||!this.mood)return;
+    const ch=M.prog[Math.floor(s/8)%M.prog.length],i=s%8;
+    const pat=[0,1,2,3,2,1,2,3];this.tone(this.hz(ch[pat[i]%ch.length]+12),t,.4,'triangle',.08,this.music);
+    if(i===0||i===4)this.tone(this.hz(ch[0]-12),t,.55,'sine',.2,this.music);
+    if(i===0)ch.forEach(n=>this.tone(this.hz(n),t,1.8,'sine',.025,this.music));
+    if(M.drums){if(i%4===0)this.kick(t);if(i%4===2)this.noise(t,.07,.12,7000,this.music)}},
+  playCustom(){const a=$('bgmAudio');if(!a.src)return;a.volume=this.vol*0.7;if(this.on)a.play().catch(()=>{})},
+  setOn(v){this.on=v;if(this.master)this.master.gain.value=v?this.vol:0;const a=$('bgmAudio');if(this.custom){v?this.playCustom():a.pause()}$('sndBtn').textContent=v?'🔊 소리':'🔇 소리'},
+  setVol(v){this.vol=v;if(this.master&&this.on)this.master.gain.value=v;$('bgmAudio').volume=v*0.7},
+};
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('rescene-game',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function idbSet(k,v){try{const db=await idb();await new Promise(r=>{const tx=db.transaction('kv','readwrite');v==null?tx.objectStore('kv').delete(k):tx.objectStore('kv').put(v,k);tx.oncomplete=r;tx.onerror=r})}catch(_){}}
+async function idbGet(k){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(_){return null}}
+let customName='';
+function useCustom(blob,name){const a=$('bgmAudio');try{if(a.src)URL.revokeObjectURL(a.src)}catch(_){}a.src=URL.createObjectURL(blob);customName=name||'내 음악';SND.custom=true;SND.playCustom()}
+idbGet('bgm').then(v=>{if(v&&v.blob)useCustom(v.blob,v.name)});
+function soundPanel(back){
+  $('sheet').innerHTML=`<div class="eyebrow">소리 설정</div><h2>배경음악과 효과음</h2>
+   <div class="seg"><button id="sOn" class="${SND.on?'on':''}">🔊 켜기</button><button id="sOff" class="${SND.on?'':'on'}">🔇 끄기</button></div>
+   <div class="label">말소리 효과</div><div class="seg"><button id="vOn" class="${SND.voice?'on':''}">뾰로롱 말소리 켜기</button><button id="vOff" class="${SND.voice?'':'on'}">끄기</button></div>
+   <label class="label" for="vol">음량</label><input type="range" id="vol" min="0" max="1" step="0.05" value="${SND.vol}">
+   <div class="label">배경음악</div>
+   <div class="seg"><button id="mBase" class="${SND.custom?'':'on'}">게임 기본 음악</button><button id="mMine" class="${SND.custom?'on':''}">내 음악 파일${customName?' · '+customName.slice(0,18):''}</button></div>
+   <label class="mini" for="musicFile" style="justify-self:start">🎵 음악 파일 고르기</label><input type="file" id="musicFile" accept="audio/*" hidden>
+   <p class="fine">리센느 음원은 저작권 때문에 게임에 직접 넣을 수 없어요. 갖고 계신 음원 파일(MP3 등)을 고르면 이 브라우저에서만 배경음악으로 반복 재생돼요. 파일은 어디에도 올라가지 않아요.</p>
+   <button class="go" id="sDone">닫기</button>`;
+  $('sOn').onclick=()=>{SND.init();SND.setOn(true);SND.sfx('choice');soundPanel(back)};
+  $('sOff').onclick=()=>{SND.setOn(false);soundPanel(back)};
+  $('vOn').onclick=()=>{SND.voice=true;SND.init();SND.blip('woni');soundPanel(back)};
+  $('vOff').onclick=()=>{SND.voice=false;soundPanel(back)};
+  $('vol').oninput=e=>SND.setVol(+e.target.value);
+  $('mBase').onclick=()=>{SND.custom=false;$('bgmAudio').pause();idbSet('bgm',null);customName='';soundPanel(back)};
+  $('mMine').onclick=()=>{if($('bgmAudio').src){SND.custom=true;SND.playCustom();soundPanel(back)}else $('musicFile').click()};
+  $('musicFile').onchange=e=>{const f=e.target.files[0];if(!f)return;SND.init();useCustom(f,f.name);idbSet('bgm',{blob:f,name:f.name});toast('🎵 배경음악을 바꿨어요');soundPanel(back)};
+  $('sDone').onclick=()=>{if(back)back();else $('panel').hidden=true};
+  $('panel').hidden=false;
+}
+$('sndBtn').onclick=()=>{SND.init();soundPanel(null)};
+
+/* ---------- state & engine ---------- */
+let S;
+function fresh(){return{outfit:null,used:{},live:false,stageScore2:0,scene:'prologue',idx:0,queue:null,trust:{woni:30,liv:30,minami:30,may:30,zena:30},fans:300,cond:80,skill:40,money:500,team:50,clues:[],flags:{},stageScore:0,day:'프롤로그',bg:'office',on:['ceo'],started:false,pickN:0,bdDone:[]}}
+const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
+function tr(o){for(const k in o)S.trust[k]=clamp(S.trust[k]+o[k])}
+function fx(f){if(!f)return;
+  if(f.trust)tr(f.trust);
+  if(f.trustAll)MEM.forEach(m=>S.trust[m]=clamp(S.trust[m]+f.trustAll));
+  if(f.fans)S.fans+=f.fans; if(f.skill)S.skill=clamp(S.skill+f.skill); if(f.cond)S.cond=clamp(S.cond+f.cond); if(f.team)S.team=clamp(S.team+f.team);
+  if(f.flag)S.flags[f.flag]=true;
+  const up=[];if(f.trust)for(const k in f.trust)if(f.trust[k]>0)up.push(`${CH[k].name} 신뢰 +${f.trust[k]}`);
+  if(f.trustAll)up.push(`모두 신뢰 +${f.trustAll}`);
+  if(up.length){toast('💗 '+up.join(' · '));SND.sfx('trust')}
+}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,1800)}
+
+function hud(){$('day').textContent=S.day;$('fans').textContent=S.fans.toLocaleString('ko-KR');$('cond').textContent=S.cond}
+function imgNext(el){const a=(el.dataset.alts||'').split('|').filter(Boolean);if(!a.length){el.onerror=null;if(el.dataset.cg){$('cg').hidden=true}el.remove();return}el.dataset.alts=a.slice(1).join('|');el.src=a[0]}
+function imgTag(list,alt,extra){return `<img src="${list[0]}" data-alts="${list.slice(1).join('|')}" onerror="imgNext(this)" alt="${alt||''}" ${extra||''}>`}
+function showCg(names){const list=[];String(names).split('|').forEach(n=>list.push(`art/cg_${n}.webp`,`art/cg_${n}.png`));$('cg').innerHTML=imgTag(list,'이벤트 그림','data-cg="1"');$('cg').hidden=false}
+function drawBg(){$('bg').innerHTML=BG[S.bg]+imgTag([`art/bg_${S.bg}.webp`,`art/bg_${S.bg}.png`],'');$('bg').style.background=BGCOL[S.bg];SND.setMood({geoje:'warm',office:'warm',dorm:'warm',practice:'bright',studio:'bright',backstage:'bright',night:'night',stage:'stage'}[S.bg]||'warm')}
+function drawStage(speaker,expr,all){
+  const st=$('stage');const prev=st.dataset.ids||'';const ids=S.on.join(',');
+  st.innerHTML=S.on.map(id=>{
+    let e='normal';if(all)e=expr||'smile';else if(id===speaker)e=expr||'normal';else if(S.exprs&&S.exprs[id])e=S.exprs[id];
+    const cls=all?'':(speaker&&CH[speaker]?(id===speaker?'talk':'dim'):'');
+    return `<div class="ch ${cls} ${prev!==ids?'enter':''}">${sd(id,e)}</div>`}).join('');
+  st.dataset.ids=ids;
+}
+
+let typing=null,full='',who=null;
+function say(name,text,color,narr){
+  const n=$('name');if(name){n.hidden=false;n.textContent=name;n.style.background=color||'var(--accent)'}else n.hidden=true;
+  const el=$('text');el.className='text'+(narr?' narr':'');full=text;let i=0;el.textContent='';
+  clearInterval(typing);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){el.textContent=text;typing=null;return}
+  let k=0;typing=setInterval(()=>{i+=2;el.textContent=text.slice(0,i);if(k++%2===0&&/[가-힣A-Za-z]/.test(text.charAt(i)))SND.blip(who);if(i>=text.length){clearInterval(typing);typing=null}},22);
+}
+function load(scene){S.scene=scene;S.queue=SCRIPT[scene].slice();step()}
+function step(){
+  $('choices').hidden=true;$('nextMark').hidden=false;
+  const n=S.queue.shift();if(!n)return;
+  if(n.day){S.day=n.day}
+  if(n.bg){S.bg=n.bg;drawBg();if(!n.cg)$('cg').hidden=true}
+  if(n.cg)showCg(n.cg);if(n.cg===false)$('cg').hidden=true;
+  if(n.on){S.on=n.on}
+  if(n.fx)fx(n.fx);
+  if('outfit' in n)S.outfit=n.outfit;
+  if(n.liveOn)liveOn(n.liveOn);
+  if(n.liveOff)liveOff();
+  if(n.chat)n.chat.forEach((c,i)=>setTimeout(()=>pushChat(c),300+i*650));
+  hud();
+  if(n.go){load(n.go);return}
+  if(n.clue){S.clues.includes(n.clue)||S.clues.push(n.clue);const c=CLUES[n.clue];SND.sfx('clue');drawStage();say(null,`${c.i} 단서 획득: ${c.n}\n${c.d}`,null,true);return}
+  if(n.c){drawStage();showChoices(n.c);return}
+  if(n.sched){openSched();return}
+  if(n.chapter){chapterCard(n);return}
+  if(n.pick){openPick(n.pick);return}
+  if(n.evalcalc){evalCalc();return}
+  if(n.present){openPresent(n.present);return}
+  if(n.cond){if(S.cond<55&&n.ifLow){S.queue.unshift(...n.ifLow)}step();return}
+  if(n.stagecalc){debutStage();return}
+  if(n.final){finalStage();return}
+  if(n.ifFlag){S.queue.unshift(...(S.flags[n.ifFlag]?n.yes:(n.no||[])));step();return}
+  if(n.end){n.end===2?showEnd2():showEnd();return}
+  if(n.endFinal){showFinal();return}
+  if(n.sfx)SND.sfx(n.sfx);
+  who=n.all?'all':n.s==='manager'?'me':(n.s||null);
+  if(n.all){drawStage(null,n.e,true);say('리센느',n.t,'#8a5cd6');return}
+  if(n.s==='manager'){drawStage();say('나 (매니저)',n.t,'#4b5566');return}
+  if(n.s){drawStage(n.s,n.e);say(CH[n.s].name,n.t,CH[n.s].color);return}
+  if(n.t){drawStage();say(null,n.t,null,true);return}
+  step();
+}
+function advance(){
+  if(!$('panel').hidden||!$('choices').hidden)return;
+  if(typing){clearInterval(typing);typing=null;$('text').textContent=full;return}
+  SND.sfx('tick');step();
+}
+function showChoices(list){
+  $('nextMark').hidden=true;const box=$('choices');
+  box.innerHTML=list.map((c,i)=>`<button class="choice" data-i="${i}">${c.t}</button>`).join('');box.hidden=false;
+  box.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{const c=list[+b.dataset.i];box.hidden=true;SND.sfx('choice');fx(c.fx);if(c.then)S.queue.unshift(...c.then);hud();step()});
+  box.querySelector('.choice').focus();
+}
+
+/* schedule picker */
+function openSched(){$('cg').hidden=true;
+  /* v17: 옛 주중 스케줄 표(SCHED)가 없어진 뒤 남은 함수. 호출되면 현재 스케줄 카드로 안전하게 넘김 */
+  if(typeof SCHED==='undefined'){if(!Array.isArray(S.queue))S.queue=[];openPick({label:'주중 스케줄',options:Object.keys(ACTS).slice(0,4),_bd:1});return}
+  let pick=[];
+  const render=()=>{
+    $('sheet').innerHTML=`<div class="eyebrow">주중 스케줄 · 화~목</div><h2>이번 주 두 가지를 골라 주세요</h2>
+      <p class="fine">고른 일정에 따라 멤버들의 컨디션과 신뢰, 다음 장면이 달라져요.</p>
+      <div class="cards">${Object.keys(SCHED).map(k=>`<button class="card ${pick.includes(k)?'on':''}" data-k="${k}"><b>${SCHED[k].n}</b><span>${SCHED[k].d}</span></button>`).join('')}</div>
+      <button class="go" id="schedGo" ${pick.length===2?'':'disabled'}>이 일정으로 진행 (${pick.length}/2)</button>`;
+    $('sheet').querySelectorAll('.card').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(pick.includes(k))pick=pick.filter(x=>x!==k);else if(pick.length<2)pick.push(k);render()});
+    $('schedGo').onclick=()=>{
+      pick.forEach(k=>SCHED[k].f());S.cond=clamp(S.cond);S.skill=clamp(S.skill);
+      const lines=pick.map(k=>({practice:{s:'may',e:'smile',t:'집중 연습 덕분에 동선이 딱 맞기 시작했어요!'},vlog:{s:'woni',e:'smile',t:'브이로그 올렸어요! 댓글이 계속 달리고 있어요.'},cf:{s:'zena',e:'normal',t:'광고 미팅 다녀왔어요. 금요일에 촬영이래요.'},rest:{s:'liv',e:'smile',t:'오랜만에 푹 쉬었어요. 다들 얼굴이 밝아졌어요!'}})[k]);
+      if(S.flags.viral&&!S.flags.viralShown){S.flags.viralShown=true;lines.push({s:'woni',e:'surprise',t:'매니저님!! 브이로그 조회수가 하루 만에 50만이에요! 옛날 수록곡까지 차트에 다시 올라왔어요!'},{fx:{fans:6000},t:'역주행 시작! 팬이 크게 늘었다.'})}
+      if(S.cond<50)lines.push({s:'may',e:'sad',t:'근데… 다들 좀 지친 것 같아요.'});
+      S.queue.unshift({day:'목요일',bg:'practice',on:MEM},...lines);
+      $('panel').hidden=true;step();
+    };
+  };
+  render();$('panel').hidden=false;SND.sfx('page');
+}
+/* present clue (deduction scene) */
+function openPresent(p){
+  $('sheet').innerHTML=`<div class="eyebrow">단서 제시</div><h2>${p.ask}</h2>
+    <div class="clues">${S.clues.map(k=>`<button class="clue" data-k="${k}"><i>${CLUES[k].i}</i><div><b>${CLUES[k].n}</b><small>${CLUES[k].d}</small></div></button>`).join('')}</div>`;
+  $('sheet').querySelectorAll('.clue').forEach(b=>b.onclick=()=>{
+    $('panel').hidden=true;const ok=b.dataset.k===p.answer;
+    if(ok){toast('✨ 정답! 마음이 통했다');SND.sfx('ok')}else SND.sfx('ng');
+    S.queue.unshift(...(ok?p.ok:p.ng));step();
+  });
+  $('panel').hidden=false;
+}
+function stageCalc(){
+  const avgT=MEM.reduce((a,m)=>a+S.trust[m],0)/5;
+  let score=Math.round(S.skill*0.6+S.cond*0.35+avgT*0.25+(S.flags.liveOk?8:0));
+  S.stageScore=score;const f=score*80;S.fans+=f;hud();
+  const lines=[{t:`무대 점수 ${score}점! 팬 +${f.toLocaleString('ko-KR')}.`}];
+  if(score>=75)lines.push({all:true,e:'smile',t:'"1위 후보래요!! 다음 주엔 진짜 1위 할 수 있을지도!"'});
+  else if(score>=60)lines.push({s:'may',e:'smile',t:'오늘 무대 진짜 좋았어요. 다음엔 더 잘할 수 있어요!'});
+  else lines.push({s:'liv',e:'sad',t:'실수가 좀 있었어요… 그래도 다음 주에 다시 해 봐요.'});
+  S.queue.unshift(...lines);step();
+}
+function showEnd(){
+  const avgT=Math.round(MEM.reduce((a,m)=>a+S.trust[m],0)/5);
+  const top=MEM.slice().sort((a,b)=>S.trust[b]-S.trust[a])[0];
+  let end;
+  if(S.cond<45)end=['열정 과다 매니저','성과는 좋았지만 멤버들이 많이 지쳤어요. 다음 주엔 쉬는 시간을 꼭 챙겨 주세요.'];
+  else if(avgT>=45)end=['믿음직한 매니저','멤버들이 고민을 털어놓기 시작했어요. 다섯 명이 매니저님을 진짜 팀으로 받아들였어요.'];
+  else if(S.flags.viral)end=['운 좋은 신입','역주행 덕분에 바쁜 한 주였어요. 이제 멤버들과 더 가까워질 차례예요.'];
+  else end=['아직은 서먹한 사이','첫 주라 아직 어색해요. 대화를 더 나눠 보면 달라질 거예요.'];
+  const bottles=[];
+  if(S.flags.viral)bottles.push(['🍊','바이럴의 향','새벽에 마신 귤 주스처럼 상큼한 시트러스']);
+  if(S.trust.minami>=45)bottles.push(['🌙','새벽 연습실의 향','땀과 섬유유연제가 섞인 연습복 냄새']);
+  if(S.flags.liveOk)bottles.push(['🍯','꿀물의 향','대기실에서 건넨 따뜻한 꿀물']);
+  if(S.stageScore>=75)bottles.push(['🏆','첫 무대 조명의 향','뜨거운 조명과 무대 먼지 냄새']);
+  $('sheet').innerHTML=`<div class="eyebrow">1화 엔딩 · 새 매니저의 첫 주</div><h2>${end[0]}</h2><p>${end[1]}</p>
+   <div class="res"><div><span class="label">팬</span><b>${S.fans.toLocaleString('ko-KR')}</b></div><div><span class="label">평균 신뢰</span><b>${avgT}</b></div>
+   <div><span class="label">무대 점수</span><b>${S.stageScore}</b></div><div><span class="label">가장 가까워진 멤버</span><b style="font-family:var(--display)">${CH[top].name}</b></div></div>
+   ${trustRows()}
+   <div><div class="label" style="margin-bottom:6px">모은 향기 병 ${bottles.length}개</div><div class="clues">${bottles.map(b=>`<div class="bottle"><i>${b[0]}</i><div><b>${b[1]}</b><small>${b[2]}</small></div></div>`).join('')||'<p class="fine">이번엔 향기 병을 모으지 못했어요. 다른 선택지를 골라 보세요.</p>'}</div></div>
+   <button class="go" id="next2">2화 '첫 1위 도전' 이어서 하기</button>
+   <button class="ghost" id="again">처음부터 다시 하기</button>`;
+  $('next2').onclick=()=>{SND.sfx('choice');startEp2(false)};
+  $('again').onclick=()=>{S=fresh();title()};$('panel').hidden=false;
+}
+
+function finalStage(){
+  const avgT=MEM.reduce((a,m)=>a+S.trust[m],0)/5;
+  const bonus=(S.flags.mixPose?8:0)+(S.flags.stageFocus?5:0)+(S.flags.fanFocus?6:0)+(S.flags.promise?4:0)+(S.flags.letterOk?4:0);
+  const score=Math.round(S.skill*0.5+S.cond*0.3+avgT*0.3+bonus+Math.random()*6);
+  S.stageScore2=score;const f=score*120;S.fans+=f;hud();
+  const win=score>=84;S.flags.win=win;
+  const lines=[{t:`무대 점수 ${score}점. 팬 +${f.toLocaleString('ko-KR')}.`},{t:'그리고 마침내, 1위 발표의 순간.'}];
+  if(S.flags.mixPose)lines.unshift({t:'엔딩에서 향기가 하트로 바뀌는 순간, 객석에서 환호가 터졌다.'});
+  if(win)lines.push({t:'"이번 주 1위는… 리센느!"',sfx:'cheer'},{all:true,e:'surprise',t:'"…네?!"'},{all:true,e:'smile',t:'"1위다!!"'},
+    {s:'liv',e:'sad',t:'울면 안 되는데… 너무 좋아서요.'},{s:'woni',e:'smile',t:'팬 여러분 정말 사랑해요! 매니저님도요!'},{s:'minami',e:'smile',t:'우리 진짜 해냈어요.'});
+  else lines.push({t:'"이번 주 1위는…" 아쉽게도 아주 근소한 차이로 2위였다.'},{s:'may',e:'sad',t:'…아쉽다.'},
+    {s:'zena',e:'smile',t:'그래도 우리 무대, 오늘이 최고였어.'},{s:'minami',e:'smile',t:'다음엔 진짜 해요. 같이요.'});
+  S.queue.unshift(...lines);step();
+}
+function showEnd2(){
+  const avgT=Math.round(MEM.reduce((a,m)=>a+S.trust[m],0)/5);
+  let end;
+  if(S.flags.win&&avgT>=55)end=['다섯 명과 함께한 첫 1위','무대도, 마음도 하나였던 한 주. 이 1위는 다섯 명과 매니저님이 같이 만든 거예요.'];
+  else if(S.flags.win)end=['첫 1위의 주인공','드디어 1위! 다음엔 멤버 한 명 한 명과 더 가까워져 볼까요?'];
+  else if(avgT>=55)end=['아쉬움보다 큰 믿음','1위는 놓쳤지만 팀은 더 단단해졌어요. 다음 기회는 꼭 잡을 거예요.'];
+  else end=['다음을 기약하며','아쉬운 2위. 컨디션과 신뢰를 더 챙기면 1위가 보여요.'];
+  const bottles=[];
+  if(S.flags.win)bottles.push(['🏆','1위 트로피의 향','차가운 금속과 꽃다발 향이 섞인 냄새']);
+  if(S.flags.letterOk)bottles.push(['💌','팬레터의 향','손글씨 편지지에서 나는 은은한 종이 향']);
+  if(S.flags.mixPose)bottles.push(['🌷','향기 하트의 향','엔딩 포즈와 함께 퍼진 달콤한 플로럴']);
+  if(S.flags.promise&&S.flags.win)bottles.push(['✉️','약속의 향','손편지를 봉하는 왁스 냄새']);
+  $('sheet').innerHTML=`<div class="eyebrow">2화 엔딩 · 첫 1위 도전</div><h2>${end[0]}</h2><p>${end[1]}</p>
+   <div class="res"><div><span class="label">팬</span><b>${S.fans.toLocaleString('ko-KR')}</b></div><div><span class="label">평균 신뢰</span><b>${avgT}</b></div>
+   <div><span class="label">결승 무대 점수</span><b>${S.stageScore2}</b></div><div><span class="label">결과</span><b style="font-family:var(--display)">${S.flags.win?'1위':'2위'}</b></div></div>
+   ${trustRows()}
+   <div><div class="label" style="margin-bottom:6px">모은 향기 병 ${bottles.length}개</div><div class="clues">${bottles.map(b=>`<div class="bottle"><i>${b[0]}</i><div><b>${b[1]}</b><small>${b[2]}</small></div></div>`).join('')||'<p class="fine">이번엔 향기 병을 모으지 못했어요.</p>'}</div></div>
+   <button class="go" id="again">처음부터 다시 하기</button>
+   <p class="fine">3화 예고: 첫 팬미팅 준비, 그리고 멤버 모드 해금.</p>`;
+  $('again').onclick=()=>{S=fresh();title()};$('panel').hidden=false;
+}
+function startEp2(fromTitle){
+  if(fromTitle){S=fresh();S.started=true;MEM.forEach(m=>S.trust[m]=45);S.skill=48;S.clues=['honey','sheet'];S.fans=30000}
+  S.flags.win=false;$('panel').hidden=true;load('ep2_start');
+}
+
+/* ---------- chapter cards, schedule picks, live chat ---------- */
+function chapterCard(n){$('cg').hidden=true;
+  liveOff();
+  $('sheet').innerHTML=`<div class="chap"><div class="eyebrow">리센느 스토리</div><h2>${n.chapter}</h2><p class="sub">${n.sub||''}</p><button class="go" id="chapGo">시작</button></div>`;
+  $('panel').hidden=false;SND.sfx('page');
+  $('chapGo').onclick=()=>{$('panel').hidden=true;SND.sfx('choice');step()};
+}
+function sceneFor(k){
+  const pool=POOL_OF[k],list=POOLS[pool];S.used[pool]=S.used[pool]||[];
+  let idx=list.map((_,i)=>i).filter(i=>!S.used[pool].includes(i));
+  if(!idx.length){S.used[pool]=[];idx=list.map((_,i)=>i)}
+  const i=idx[Math.floor(Math.random()*idx.length)];S.used[pool].push(i);
+  return JSON.parse(JSON.stringify(list[i]));
+}
+/* ---------- birthday events (age: 원이 > 리브=미나미 > 메이=제나) ---------- */
+const AGE={woni:0,liv:1,minami:1,may:2,zena:2};
+const BD={woni:'5월 25일',liv:'10월 11일',minami:'11월 29일',may:'8월 19일',zena:'11월 27일'};
+const nm=id=>CH[id].name;
+const callOf=(a,b)=>AGE[b]<AGE[a]?nm(b)+' 언니':nm(b)+'야';
+const refOf=(a,b)=>AGE[b]<AGE[a]?nm(b)+' 언니':nm(b);
+const bdPal=m=>({liv:'minami',minami:'liv',may:'zena',zena:'may'})[m]||'zena';
+const BDX={
+  woni:{wish:'올해도 다섯 명 다 아프지 않고, 안원잘부도 쑥쑥 크는 거!',gift:'새 카메라 스트랩',funny:'원이는 케이크를 보자마자 휴대폰 카메라부터 켰다. "잠깐, 이건 찍어야 돼. 완전 채널각이야!"'},
+  liv:{wish:'맛있는 거 많이 먹고, 무대에서 더 단단해지는 리브 되기!',gift:'맛집 지도 노트',funny:'리브는 촛불을 끄기도 전에 케이크 위 딸기부터 쳐다봤다. 다들 웃음이 터졌다.'},
+  minami:{wish:'가족한테도, 리마인한테도 자랑스러운 미나미 되기!',gift:'반짝이 갸루 파우치',funny:'감동한 미나미가 일본어와 한국어를 섞어 말하기 시작했다. "혼또니… 진짜 고마워!"'},
+  may:{wish:'우리 다섯 명이 오래오래 지금처럼 웃는 거!',gift:'멤버 다섯 명 얼굴 키링',funny:'메이는 웃다가 울다가 다시 웃었다. 결국 다 같이 따라 웃었다.'},
+  zena:{wish:'다음 생일엔 다 같이 경주 놀러 가기! 약속이데이~',gift:'사투리 스티커 세트',funny:'제나가 저도 모르게 사투리를 터뜨렸다. "아 진짜 와 이라노~ 감동이다 아이가!"'},
+};
+/* v17: 생일 장면 공통 문장이 해마다 똑같이 나오지 않도록 변형 풀에서 고름 (생일 장면마다 순번이 하나씩 넘어감) */
+function bdSeed(){S.bdSeed=(S.bdSeed||0)+1;return S.bdSeed}
+const bdv=(arr,seed,k)=>arr[(seed+(k||0))%arr.length];
+const BDV={
+  plan:[(e,p)=>`자, 작전 시작. 불 끄고, 초는 ${e}가 들고 있다가 들어오면 바로 노래!`,(e,p)=>`신호는 문소리야. 철컥 하면 ${e}가 불 끄고, 다 같이 첫 소절!`,(e,p)=>`다들 위치 잡아. 케이크는 ${e}가 들고, 나머지는 소파 뒤로!`,(e,p)=>`조용, 조용. 발소리 들리면 ${e}가 손으로 셋 셀 거야.`],
+  pal:[(r)=>`${r} 좋아하는 건 내가 제일 잘 알지. 초 꽂는 건 나한테 맡겨.`,(r)=>`초는 몇 개 꽂아? …다 꽂으면 케이크가 안 보이겠다. 그래도 꽂자!`,(r)=>`${r}가 제일 좋아하는 노래로 생일 축하 개사해 놨어. 이따 같이 불러.`,(r)=>`케이크 글씨 내가 썼어. 삐뚤어졌는데… 마음은 반듯해.`],
+  deco:['풍선이랑 현수막 다 붙였어요! 완벽해!','풍선 불다가 어지러워서 쓰러질 뻔했어요. 그래도 다 했어요!','고깔모자 다섯 개 준비 완료! 매니저님 것도 있어요.','현관에서 거실까지 화살표 붙여 놨어요. 길 잃으면 안 되니까요.'],
+  tdeco:['현수막은 없어서… 종이에 손으로 썼어요. 이거라도 붙일게요!','편의점 초가 숫자 초밖에 없었어요. 일단 사 왔어요!','연습실 거울에 립밤으로 하트 그렸어요. 이따 지우면 돼요!','다들 용돈 모아서 산 케이크예요. 작아도 진심이에요.','음악은 연습실 스피커로 틀게요. 볼륨 크게!'],
+  tear:['아 울면 안 되는데… 고마워, 진짜로.','글씨 보니까 누가 썼는지 다 알겠다. 하나도 안 빼고 간직할게.','이거 읽다가 목소리 떨리면 못 들은 척해 줘.','롤링페이퍼가 아니라 편지책이네… 고마워, 다들.'],
+  candle:['후— 촛불이 꺼지고, 박수가 쏟아졌다.','한 번에 다 못 끄고 두 번 불었다. 그래서 박수도 두 번 쏟아졌다.','촛불이 꺼지자 누군가 "소원 비밀이야?" 하고 물었다. 대답 대신 웃음이 돌아왔다.'],
+  wishRead:['좋아요! 리마인이 빌어 주는 소원 읽어 볼게요.','소원 댓글만 모아 볼게요. 천천히 읽을게요!','리마인 소원 코너~ 하나씩 소리 내서 읽어 볼게요.'],
+  wishFeel:['"태어나 줘서 고마워"… 이런 거 보면 울컥해요. 저도 고마워요, 진짜.','"오늘은 아무 걱정 없이 웃는 날이었으면" …네, 오늘은 그렇게 할게요.','"내년 생일에도 같이 있자" …약속이에요. 다들 들었죠?'],
+  cafeHush:['카페 안이 순식간에 조용해졌다가, 곧 환호성으로 가득 찼다.','누군가 컵을 떨어뜨릴 뻔했다. 그다음엔 박수가 터졌다.','"설마…" 하는 속삭임이 퍼지더니, 카페가 금세 웃음으로 찼다.'],
+  cafeHi:['와 줘서 고마워요! 음료 맛있게 드세요~','몰래 온 건데 들켰네요! 오늘 와 줘서 정말 고마워요.','여기 사진 하나하나 다 봤어요. 고마워요, 진짜로.'],
+};
+const TBD={
+  woni:{door:'연습실 문이 열리고, 원이가 수건으로 땀을 닦으며 들어왔다. 그리고 불이 꺼졌다.',react:'뭐야, 평가 연습 아니었어? 다들 연기 너무 잘한다!',end:'연습생 때 생일을 이렇게 챙겨 받을 줄 몰랐어. 이 종이 현수막, 데뷔해도 버리지 마.'},
+  liv:{door:'"물 마시러 갔다 올게~" 하고 나갔던 리브가 돌아오자, 불 꺼진 연습실에 작은 초가 보였다.',react:'헐, 나 들어온 지 얼마 안 됐는데… 벌써 생일을 챙겨 준다고?',end:'늦게 들어온 연습생인데, 오늘부터 진짜 여기 사람이 된 기분이야.'},
+  minami:{door:'미나미가 탈의실에서 나오자 연습실 음악이 갑자기 생일 노래로 바뀌었다.',react:'에?! 다들 몰래?! 한국 생일 노래 나 아직 가사 다 몰라!',end:'처음 혼자 왔을 때 많이 무서웠는데… 이제 생일을 같이 보내는 사람들이 있네.'},
+  may:{door:'메이가 연습 일지를 들고 돌아오자, 거울 앞에 연습생들이 일렬로 서 있었다.',react:'이건… 일지에 없던 일정인데요? 근데 제일 좋은 일정이에요.',end:'오늘 날짜는 일지 맨 위에 크게 적어 둘게요. 생일 연습생 메이, 출석!'},
+  zena:{door:'"언니들 어데 갔노…" 하며 들어온 제나. 연습실 불이 꺼지고 작은 초 하나가 켜졌다.',react:'아 진짜, 이거 반칙 아이가! 나 울면 연습 못 한다!',end:'경주에서 올라와서 처음 맞는 생일인데, 하나도 안 외롭다. 고마워예.'},
+};
+function bdParty(m,trainee){
+  const p=bdPal(m),o=MEM.filter(x=>x!==m),eld=m==='woni'?'liv':'woni';
+  const yo=o.find(x=>x!==eld&&x!==p)||p;
+  const sd=bdSeed(),T=trainee?TBD[m]:null;
+  return [
+    {bg:trainee?'night':'dorm',on:o},
+    {t:trainee?`${BD[m]}, ${nm(m)}의 생일. 연습이 끝난 밤, ${nm(m)}가 탈의실에 간 사이 연습생들이 몰래 모였다. 편의점 케이크 하나가 전부지만 다들 진지하다.`:`${BD[m]}, 오늘은 ${nm(m)}의 생일. ${nm(m)}가 스케줄 정리하러 나간 사이, 멤버들이 숙소 거실에 모였다.`},
+    {s:eld,e:'smile',t:bdv(BDV.plan,sd)(refOf(eld,p),p)},
+    {s:p,e:'smile',t:bdv(BDV.pal,sd,1)(refOf(p,m))},
+    {s:yo,e:'smile',t:trainee?BDV.tdeco[MEM.indexOf(m)%BDV.tdeco.length]:bdv(BDV.deco,sd,2)},
+    {t:(T?T.door:(BDX[m].door||'철컥, 문 열리는 소리. 불이 꺼졌다.'))},
+    {on:MEM,all:true,e:'smile',cg:`birthday_${m}|birthday`,t:bdv([`생일 축하합니다~ 생일 축하합니다~ 사랑하는 우리 ${nm(m)}~ 🎂`,`해피 버스데이 투 유~ 해피 버스데이 디어 ${nm(m)}~ 🎂`,`(박자가 하나도 안 맞는 생일 노래) …사랑하는 우리 ${nm(m)}~ 🎂`],sd)},
+    {s:m,e:'surprise',t:(T?T.react:(BDX[m].react||'뭐야 뭐야! 다들 언제 준비했어?!'))},
+    ...(trainee?[]:[{t:BDX[m].funny}]),
+    {c:[
+      {t:`"${BDX[m].gift}" 선물 건네기 (매니저 선물)`,fx:{trust:{[m]:6}},then:[{s:m,e:'smile',t:(BDX[m].giftThanks||'매니저님까지… 이거 진짜 저 주는 거예요? 아껴서 오래 쓸게요!')}]},
+      {t:'"멤버들 롤링페이퍼 읽어 주자"',fx:{trustAll:2,team:5},then:[{s:p,e:'smile',t:`"${callOf(p,m)}, 늘 옆에 있어 줘서 고마워. 내년에도, 내후년에도 같이 축하하자."`},{s:m,e:'sad',t:bdv(BDV.tear,sd,3)}]},
+      {t:'"소원 빌고 촛불 끄자!"',fx:{trust:{[m]:3},cond:5},then:[{s:m,e:'smile',t:`소원은… ${BDX[m].wish}`},{sfx:'trust',t:bdv(BDV.candle,sd)}]},
+    ]},
+    {s:m,e:'smile',t:(T?T.end:(BDX[m].end||'오늘 진짜 최고의 생일이야. 다들 고마워!'))},
+  ];
+}
+function bdLive(m){
+  const p=bdPal(m),sd=bdSeed();
+  return [
+    {bg:'dorm',on:[m],liveOn:{title:`🎂 ${nm(m)} 생일 라이브`,viewers:3000+Math.floor(S.fans/8),topic:'bday'},chat:[`리마인: ${nm(m)} 생일 축하해!!🎂`,'별빛: 0시 땡 하자마자 들어옴','하루: HBD🎉🎉']},
+    {s:m,e:'smile',t:(BDX[m].liveHi||'리마인 안녕! 오늘 제 생일이라 기습으로 켰어요~ 다들 축하해 주러 온 거 맞죠?')},
+    {s:m,e:'surprise',chat:['소나기: 생일카페 다녀왔어요!','리마인: 태어나 줘서 고마워ㅠㅠ'],t:(BDX[m].liveFast||'와, 댓글 너무 빨라서 못 읽겠어! 천천히, 천천히~')},
+    {c:[
+      {t:'"멤버들을 몰래 들여보내자" (매니저 사인)',fx:{fans:1500,trust:{[m]:3,[p]:2}},then:[
+        {on:[m,p],s:p,e:'smile',chat:['노을: 헐 누구 들어옴?!','리마인: 멤버 등장ㅋㅋㅋ'],t:`${callOf(p,m)}, 생일 축하해! 케이크 배달 왔습니다~`},
+        {s:m,e:'surprise',t:bdv(['뭐야~ 라이브 중인데! (웃음)','잠깐, 이거 생방송이야! 다들 화면에 나왔어!','몰래 들어오는 거 다 보였어~ 댓글이 먼저 알려 줬어!'],sd,2)},
+        {on:MEM,all:true,e:'smile',chat:['별빛: 다섯 명 다 나옴ㅠㅠ','하루: 이게 리센느지'],t:`생일 축하합니다~ 사랑하는 우리 ${nm(m)}~ 🎂`}]},
+      {t:'"팬들이 빌어 준 소원 읽기 코너 하자"',fx:{fans:1000,trust:{[m]:5}},then:[
+        {s:m,e:'smile',t:bdv(BDV.wishRead,sd)},
+        {s:m,e:'sad',chat:['리마인: 아프지 말고 행복하자','봄비: 늘 지금처럼만 웃어 줘'],t:bdv(BDV.wishFeel,sd,1)}]},
+    ]},
+    {s:m,e:'smile',t:`올해 소원은요, ${BDX[m].wish}`},
+    {liveOff:true,t:(BDX[m].liveEnd||'라이브가 끝난 뒤에도 생일 축하 해시태그가 한참 동안 실시간 트렌드에 머물렀다.')},
+  ];
+}
+function bdCafe(m){
+  const p=bdPal(m),sd=bdSeed();
+  return [
+    {bg:'cafe',on:[m,p]},
+    {t:`팬들이 ${nm(m)}의 생일을 맞아 연 생일카페. 컵홀더와 포스터마다 ${nm(m)}의 사진이 가득하다. 모자와 마스크로 꽁꽁 가리고 ${nm(p)}와 함께 찾아왔다.`},
+    {s:m,e:'surprise',t:(BDX[m].cafeWow||'헐, 컵홀더에 내 얼굴이… 너무 부끄러운데 너무 좋다!')},
+    {s:p,e:'smile',t:`${callOf(p,m)}, 저기 포토존도 있어! 같이 찍자.`},
+    {c:[
+      {t:'"방명록에 몰래 손편지 남기기"',fx:{trust:{[m]:4},fans:800},then:[{s:m,e:'smile',t:bdv(['"리마인 덕분에 행복한 생일이에요. 고마워요!" …이렇게 쓰면 될까?','"오늘 여기 다녀간 거 비밀이에요. 근데 고마운 건 비밀 아니에요!" 어때?','"컵홀더 하나 가져가요. 대신 무대로 갚을게요." 이렇게 쓸래.'],sd)},{t:bdv(['다음 날, 방명록 사진이 SNS에 퍼졌다. "진짜 다녀갔다고?!"','며칠 뒤, 카페 운영 팬이 방명록 사진을 올렸다. 댓글이 끝없이 달렸다.','방명록 한쪽의 짧은 손글씨는 그 주 내내 팬들 사이에서 이야기됐다.'],sd,1)}]},
+      {t:'"카페에 있는 팬들에게 깜짝 인사하기"',fx:{fans:1500,trust:{[m]:3},cond:-3},then:[{t:bdv(BDV.cafeHush,sd)},{s:m,e:'smile',t:bdv(BDV.cafeHi,sd,1)}]},
+      {t:'"컵홀더 멤버 수만큼 챙겨 가기"',fx:{team:4,trust:{[p]:3}},then:[{s:p,e:'smile',t:bdv(['내 생일 때도 이렇게 같이 와 줘야 돼! 약속!','컵홀더 하나는 내 거다? 내가 먼저 찜했어.','이거 다섯 개 모으면 우리 숙소 컵 세트 완성이다!'],sd)},{s:m,e:'smile',t:bdv(['당연하지. 숙소 냉장고에 다섯 개 다 붙여 놓자.','좋아, 숙소 가서 다 같이 나눠 갖자.','하나도 안 구겨지게 가방 맨 위에 넣어야지.'],sd)}]},
+    ]},
+    {s:m,e:'smile',t:(BDX[m].cafeEnd||'오늘 받은 사랑, 무대에서 다 갚을게요.')},
+  ];
+}
+function openBday(m,p){
+  const trainee=/^연습생/.test(p.label);
+  const opts=trainee?[['party','연습실 깜짝 파티','편의점 케이크로 몰래 축하']]:[['live','생일 라이브','팬들과 함께 · 팬↑↑'],['cafe','생일카페 가기','팬들이 연 카페에 몰래 방문'],['party','멤버들끼리 깜짝 파티','숙소에서 몰래 준비 · 팀워크↑']];
+  $('sheet').innerHTML=`<div class="eyebrow">🎂 생일 이벤트 · ${BD[m]}</div><h2>오늘은 ${nm(m)}의 생일이에요!</h2>
+    <p class="fine">${trainee?'연습생이라 할 수 있는 건 많지 않지만, 마음만은 진심으로.':'어떻게 축하할까요? 고른 방법에 따라 장면이 달라져요.'}</p>
+    <div class="cards">${opts.map(([k,n,d])=>`<button class="card" data-k="${k}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
+  $('sheet').querySelectorAll('.card').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k;SND.sfx('choice');
+    const sc=k==='live'?bdLive(m):k==='cafe'?bdCafe(m):bdParty(m,trainee);
+    S.queue.unshift({day:`${p.label} · 🎂 ${nm(m)} 생일`},...sc,{liveOff:true},{pick:Object.assign({},p,{_bd:1})});
+    $('panel').hidden=true;step();
+  });
+  $('panel').hidden=false;SND.sfx('page');
+}
+function openPick(p){
+$('cg').hidden=true;  if(!p._bd&&!S.cal){ /* v17: 달력 모드는 생일을 달력이 직접 열므로 스케줄 카드에서 무작위 생일을 또 열지 않음(같은 생일 장면 중복 방지) */
+    S.pickN=(S.pickN||0)+1;S.bdDone=S.bdDone||[];
+    const left=MEM.filter(x=>!S.bdDone.includes(x)),remain=Math.max(1,12-S.pickN);
+    if(left.length&&Math.random()<left.length/remain){const m=left[Math.floor(Math.random()*left.length)];S.bdDone.push(m);liveOff();openBday(m,p);return}
+  }
+  liveOff();
+  $('sheet').innerHTML=`<div class="eyebrow">스케줄 · ${p.label}</div><h2>${p.options.length>1?'이번엔 무엇을 할까요?':'오늘의 스케줄'}</h2>
+    <p class="fine">고른 일정에 따라 매번 다른 상황과 대화가 나와요. 컨디션 ${S.cond}</p>
+    <div class="cards">${p.options.map(k=>`<button class="card" data-k="${k}"><b>${ACTS[k].n}</b><span>${ACTS[k].d}</span></button>`).join('')}</div>`;
+  $('sheet').querySelectorAll('.card').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k;ACTS[k].f();SND.sfx('choice');hud();
+    const sc=sceneFor(k);const back={day:S.day};
+    S.queue.unshift({day:`${p.label} · ${ACTS[k].n}`},...sc,{liveOff:true},back);
+    if(S.cond<35)S.queue.splice(sc.length+1,0,{s:'liv',e:'sad',t:'매니저님… 다들 너무 지쳤어요. 조금 쉬면 안 될까요?'});
+    $('panel').hidden=true;step();
+  });
+  $('panel').hidden=false;SND.sfx('page');
+}
+let chatTimer=null,viewers=0;
+function liveOn(o){
+  S.live=true;$('game').classList.add('is-live');viewers=o.viewers||1000;chatTopic=o.topic||'base';
+  $('ltitle').textContent=o.title||'라이브';$('lview').textContent='👀 '+viewers.toLocaleString('ko-KR');$('lchat').innerHTML='';$('live').hidden=false;
+  clearInterval(chatTimer);
+  chatTimer=setInterval(()=>{
+    const pool=Math.random()<.55?CHAT[chatTopic]||CHAT.base:CHAT.base;
+    pushChat(NICKS[Math.floor(Math.random()*NICKS.length)]+': '+pool[Math.floor(Math.random()*pool.length)]);
+    viewers+=Math.floor(Math.random()*viewers*0.02);$('lview').textContent='👀 '+viewers.toLocaleString('ko-KR');
+  },1300);
+}
+function liveOff(){S.live=false;$('game').classList.remove('is-live');clearInterval(chatTimer);chatTimer=null;$('live').hidden=true}
+function pushChat(line){
+  const box=$('lchat');const i=line.indexOf(': ');const p=document.createElement('p');
+  const b=document.createElement('b');b.textContent=i>0?line.slice(0,i):'익명';p.appendChild(b);p.appendChild(document.createTextNode(i>0?line.slice(i+2):line));
+  box.appendChild(p);while(box.children.length>14)box.removeChild(box.firstChild);
+}
+function evalCalc(){
+  const avgT=MEM.reduce((a,m)=>a+S.trust[m],0)/5;
+  const score=Math.round(S.skill*0.6+S.cond*0.3+avgT*0.2);S.evalScore=score;
+  const lines=[{t:`월말평가 점수 ${score}점.`}];
+  if(score>=60)lines.push({t:'트레이너: "다섯 명 호흡이 정말 좋네요. 이대로라면 데뷔해도 되겠어요."'},{all:true,e:'smile',t:'"감사합니다!!"'});
+  else lines.push({t:'트레이너: "아직 다듬을 곳이 많아요. 그래도 다섯 명이 서로 챙기는 게 보여요."'},{s:'may',e:'sad',t:'…조금 아쉬워요. 그래도 기회는 꽉 잡을 거예요.'});
+  S.queue.unshift(...lines);step();
+}
+function debutStage(){
+  const avgT=MEM.reduce((a,m)=>a+S.trust[m],0)/5;
+  const score=Math.round(S.skill*0.6+S.cond*0.3+avgT*0.2+Math.random()*8);S.stageScore=score;
+  const f=1500+score*40;S.fans+=f;hud();
+  const lines=[{cg:'debut',t:`데뷔 무대 점수 ${score}점! 첫 팬 ${f.toLocaleString('ko-KR')}명이 생겼다.`,sfx:'cheer'}];
+  if(score>=62)lines.push({s:'woni',e:'smile',t:'우리… 진짜 데뷔했어요!'},{s:'zena',e:'sad',t:'왜 눈물이 나지… 좋은 건데.'});
+  else lines.push({s:'may',e:'sad',t:'떨려서 실수했어요…'},{s:'liv',e:'smile',t:'괜찮아! 데뷔 무대는 평생 한 번이잖아. 우리 끝까지 했어!'});
+  S.queue.unshift(...lines);step();
+}
+function finalStage(){
+  const avgT=MEM.reduce((a,m)=>a+S.trust[m],0)/5;
+  const score=Math.round(S.skill*0.5+S.cond*0.3+avgT*0.3+(S.flags.letterOk?6:0)+(S.flags.reverse?6:0)+Math.random()*6);
+  S.stageScore2=score;S.fans+=score*200;hud();S.flags.win=true;
+  const lines=[{t:`무대 점수 ${score}점.`},{t:'그리고 1위 발표의 순간.'},{t:'"이번 주 1위는… 리센느! Pretty Girl!"',sfx:'cheer',cg:'firstwin'},
+    {all:true,e:'surprise',t:'"…네?!"'},{all:true,e:'smile',t:'"우리가 1위래!!"'},
+    {bg:'backstage',on:MEM,cg:'party',t:'무대 뒤. 스태프들이 몰래 준비한 깜짝 축하 파티가 기다리고 있었다.'},
+    {s:'may',e:'sad',t:'계속 상상했던 장면인데… 진짜가 됐어요.'},
+    {s:'liv',e:'sad',t:'왜 지금 눈물이 나지… 아까는 괜찮았는데.'},
+    {s:'minami',e:'smile',t:'리브야, 이리 와. (리브를 꼭 안아 준다)'},
+    {s:'woni',e:'smile',t:'저 가족들한테 전화할래요! …어, 다들 주무시나 봐요. 우리 첫 1등인데!'},
+    {all:true,e:'smile',t:'"ㅋㅋㅋㅋㅋ"'},
+    {s:'zena',e:'smile',t:'매니저님, 연습생 때부터 같이 있어 줘서 고마워요.'},
+    {s:'ceo',e:'smile',on:['ceo'],cg:false,t:'수고했어요, 매니저님. 이 순간은 다섯 명과 매니저님이 같이 만든 거예요.'},
+    {endFinal:true}];
+  S.queue.unshift(...lines);step();
+}
+function showFinal(){
+  liveOff();
+  const avgT=Math.round(MEM.reduce((a,m)=>a+S.trust[m],0)/5);
+  const top=MEM.slice().sort((a,b)=>S.trust[b]-S.trust[a])[0];
+  let end;
+  if(avgT>=60&&S.cond>=50)end=['향기로 기억될 첫 1위','연습생 시절부터 첫 1위까지, 다섯 명 모두와 깊은 믿음을 쌓았어요.'];
+  else if(S.cond<40)end=['열정 과다 매니저의 1위','1위는 했지만 멤버들이 많이 지쳤어요. 다음엔 쉬는 날도 꼭 챙겨 주세요.'];
+  else if(avgT>=45)end=['믿음직한 매니저','멤버들이 매니저님을 진짜 팀으로 받아들였어요.'];
+  else end=['아직 알아 갈 게 많은 사이','1위의 기쁨은 함께했지만, 멤버 한 명 한 명과 더 가까워질 수 있어요.'];
+  const B=[];
+  if(S.flags.yaho)B.push(['🌊','거제 바닷바람의 향','"거제! 야호~"가 울려 퍼지던 방파제']);
+  if(S.flags.reverse)B.push(['🍊','역주행의 향','2년 만에 다시 피어난 Love Attack']);
+  if(S.flags.letterOk)B.push(['💌','팬레터의 향','손글씨 편지지의 은은한 종이 향']);
+  if(S.trust.minami>=50)B.push(['🌙','새벽 연습실의 향','킬링 파트를 반복하던 밤의 공기']);
+  B.push(['🏆','첫 1위의 향','꽃다발과 트로피, 그리고 눈물']);
+  $('sheet').innerHTML=`<div class="eyebrow">엔딩 · 연습생에서 첫 1위까지</div><h2>${end[0]}</h2><p>${end[1]}</p>
+   <div class="res"><div><span class="label">팬</span><b>${S.fans.toLocaleString('ko-KR')}</b></div><div><span class="label">평균 신뢰</span><b>${avgT}</b></div>
+   <div><span class="label">1위 무대 점수</span><b>${S.stageScore2}</b></div><div><span class="label">가장 가까워진 멤버</span><b style="font-family:var(--display)">${CH[top].name}</b></div></div>
+   ${trustRows()}
+   <div><div class="label" style="margin-bottom:6px">모은 향기 병 ${B.length}개</div><div class="clues">${B.map(b=>`<div class="bottle"><i>${b[0]}</i><div><b>${b[1]}</b><small>${b[2]}</small></div></div>`).join('')}</div></div>
+   <button class="go" id="again">처음부터 다시 하기</button>
+   <p class="fine">스케줄마다 나오는 상황이 매번 달라요. 다른 선택으로 다시 해 보세요.</p>`;
+  $('again').onclick=()=>{S=fresh();title()};$('panel').hidden=false;
+}
+const CHAPTERS=[['prologue','1장 · 연습생 시절'],['debut','2장 · 데뷔 (UhUh)'],['loveattack','3장 · Love Attack'],['anwon','4장 · 안원잘부'],['pretty','5장 · Pretty Girl, 첫 1위']];
+function startAt(sc,i){S=fresh();S.started=true;MEM.forEach(m=>S.trust[m]=30+i*7);S.skill=40+i*5;S.fans=[300,3000,8000,15000,60000][i];if(i>=3)S.clues=['photo','diary','sheet'];if(i>=4){S.flags.reverse=true;S.clues.push('chart')}$('panel').hidden=true;load(sc)}
+function trustRows(){return `<div class="trust">${MEM.map(m=>`<div class="trow"><span>${CH[m].name}</span><div class="track"><div class="fill" style="width:${S.trust[m]}%;background:${CH[m].color}"></div></div><span class="num">${S.trust[m]}</span></div>`).join('')}</div>`}
+$('trustBtn').onclick=()=>{
+  if(!S.started)return;
+  $('sheet').innerHTML=`<div class="eyebrow">멤버 신뢰도</div><h2>지금 우리 사이는</h2>${trustRows()}
+   <div><div class="label" style="margin-bottom:6px">가진 단서</div><div class="clues">${S.clues.map(k=>`<div class="bottle"><i>${CLUES[k].i}</i><div><b>${CLUES[k].n}</b><small>${CLUES[k].d}</small></div></div>`).join('')||'<p class="fine">아직 없어요.</p>'}</div></div>
+   <button class="go" id="closeT">닫기</button>`;
+  $('closeT').onclick=()=>$('panel').hidden=true;$('panel').hidden=false;
+};
+$('box').onclick=advance;
+$('box').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advance()}};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement===document.body)advance()});
+
+function title(){
+  liveOff();S.bg='dorm';S.on=MEM;S.outfit=null;drawBg();drawStage(null,'smile',true);hud();say(null,'',null,true);$('nextMark').hidden=true;
+  $('sheet').innerHTML=`<div class="eyebrow">비공식 팬게임</div><h2>리센느 스토리</h2>
+   <p>작은 기획사의 신입 매니저가 되어 연습생 다섯 명의 연습생 시절부터 안원잘부, 역주행, 첫 1위, 첫 단독 콘서트까지 8시즌 40챕터를 함께해요.</p>
+   <button class="go" id="startBtn">처음부터 시작하기</button>
+   <div class="label">장 골라서 하기</div>
+   <div class="seg">${CHAPTERS.slice(1).map(([k,n],i)=>`<button data-ch="${k}" data-i="${i+1}">${n}</button>`).join('')}</div>
+   <div class="row"><button class="mini" id="artBtn">그림 바꾸기</button><button class="mini" id="sndBtn2">🔊 소리·음악 설정</button></div>
+   <p class="fine">실제 그룹을 소재로 한 비영리 팬 창작물이에요. 공개된 활동을 바탕으로 했지만 대사와 세부 사건은 게임용 창작이며, 광고 브랜드명은 가상입니다.</p>`;
+  $('panel').hidden=false;
+  $('artBtn').onclick=artPanel;
+  $('startBtn').onclick=()=>{SND.init();S=fresh();S.started=true;$('panel').hidden=true;load('prologue')};
+  $('sheet').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{SND.init();startAt(b.dataset.ch,+b.dataset.i)});
+  $('sndBtn2').onclick=()=>{SND.init();soundPanel(title)};
+}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function artPanel(){
+  $('sheet').innerHTML=`<div class="eyebrow">멤버 그림 바꾸기</div><h2>팬아트를 끼워 보세요</h2>
+   <p class="fine">상반신·정면·투명 배경 PNG가 가장 자연스러워요. 그림은 이 브라우저에만 저장되고 어디에도 올라가지 않아요.</p>
+   ${[...MEM,'ceo'].map(id=>`<div class="artrow"><b>${CH[id].name}</b><div class="pv">${sd(id,'normal')}</div><div class="artbtns">
+     <label class="mini" for="f-${id}">그림 고르기</label><input type="file" accept="image/*" id="f-${id}" data-id="${id}" hidden>
+     ${ART[id]?`<button class="mini" data-reset="${id}">기본 그림으로</button>`:''}</div></div>`).join('')}
+   <button class="go" id="artDone">완료</button>`;
+  $('sheet').querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{ART[inp.dataset.id]=await shrink(f);saveArt();artPanel()}catch(_){toast('이 파일은 열 수 없어요. PNG나 JPG로 골라 주세요')}});
+  $('sheet').querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{delete ART[b.dataset.reset];saveArt();artPanel()});
+  $('artDone').onclick=()=>title();
+  $('panel').hidden=false;
+}
+function start(){S=fresh();title()}
+start();
+</script>
+<script src="js/ext.js"></script>
+<script src="data/events/manifest.js"></script>
+<script src="js/events.js"></script>
+<script src="js/calendar.js"></script>

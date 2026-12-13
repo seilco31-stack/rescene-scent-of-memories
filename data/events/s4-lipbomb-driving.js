@@ -1,0 +1,100 @@
+/* 시즌 4 · lip bomb · 배성재의 텐 · 나의 연수 아저씨 · 안원잘부 시작 */
+RG_ADD([
+  {
+    "id": "s4_lipbomb", "date": "2025-11-25", "dateType": "real", "title": "lip bomb",
+    "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
+    "source": { "status": "verified", "urls": [{ "url": "https://en.wikipedia.org/wiki/Rescene", "label": "lip bomb 2025-11-25, Heart Drop 2025-11-06" }], "summary": "2025년 11월 6일 선공개 Heart Drop, 11월 25일 세 번째 EP lip bomb." },
+    "legacy": { "scene": "lipbomb" }, "rewards": { "items": ["lip bomb 향수 (베리)"] }, "next": ["s4_ten"]
+  },
+  {
+    "id": "s4_ten", "date": "2025-12-05", "dateType": "real", "title": "배성재의 텐",
+    "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["dj"],
+    "source": { "status": "fan", "urls": [
+        { "url": "https://youtu.be/yrXb2R3ii1U", "label": "출연 영상 1 (나무위키 미러 인용, 원본 미확인)" },
+        { "url": "https://youtu.be/xgFjQcR5WDA", "label": "출연 영상 2 (나무위키 미러 인용, 원본 미확인)" } ],
+      "summary": "2025년 12월 5일 SBS 파워FM '배성재의 텐' 출연 (팬 자료). 코너 이름(프로듀스 1077, 판까지 마피아, 더 좋네 상담소)은 아직 확인 못 함. 진행자 대사는 실제 발언이 아니라 게임용 일반 진행 멘트." },
+    "bg": "recording", "outfit": "casual", "bgm": "warm",
+    "script": [
+      { "t": "SBS 파워FM 스튜디오. 밤 10시, 'ON AIR'." },
+      { "s": "dj", "e": "normal", "t": "(게임 속 진행 멘트) 오늘 스튜디오가 꽉 찼네요. 리센느 다섯 분입니다!" },
+      { "all": true, "e": "smile", "t": "\"안녕하세요, 리센느입니다!\"" },
+      { "s": "dj", "e": "normal", "t": "(게임 속 진행 멘트) 오늘은 게임 코너가 준비돼 있어요. 팀을 나눠 볼까요?" },
+      { "c": [
+        { "t": "원이·미나미·제나 vs 리브·메이", "fx": { "trust": { "liv": 3, "may": 3 }, "fans": 900 }, "then": [{ "s": "liv", "e": "smile", "t": "리트와 메트 팀! 후반에 몰아서 이긴다!" }, { "s": "may", "e": "normal", "t": "규칙부터 끝까지 읽겠습니다." }] },
+        { "t": "맏이·막내 라인으로 나누기", "fx": { "trust": { "woni": 3, "zena": 3 }, "fans": 900 }, "then": [{ "s": "zena", "e": "smile", "t": "원이 언니만 믿을게예." }, { "s": "woni", "e": "smile", "t": "거제의 딸, 출격합니다!" }] } ] },
+      { "s": "minami", "e": "smile", "t": "라디오 너무 재밌어요! 또 불러 주세요. 야호~" },
+      { "t": "생방송이 끝나고, 청취자 게시판에 리센느 이름이 한참 올라왔다. (게임 속 반응)" }
+    ],
+    "rewards": { "items": ["텐 출연 기념 큐카드"], "fans": 800 }, "next": ["s4_driving1"]
+  },
+  {
+    "id": "s4_driving1", "date": "2025~2026", "dateType": "real", "title": "나의 연수 아저씨",
+    "cast": ["woni"], "npcs": ["seonmin", "youngwoo"],
+    "source": { "status": "fan", "urls": [
+        { "url": "https://youtu.be/--QzVnSp-UI", "t": "753", "label": "나의 연수 아저씨 관련 영상 (나무위키 미러 인용)" },
+        { "url": "https://www.namu.moe/w/RESCENE/여담", "label": "스튜디오ㅋㅇㅋ 채널, 이선민·유영우 출연" } ],
+      "summary": "원이가 개그맨 이선민, 유영우와 함께 운전 연수를 받는 콘텐츠 '나의 연수 아저씨' (채널 스튜디오ㅋㅇㅋ). 여기서 '우이!'라는 유행어가 나왔다고 함 (팬 자료). 날짜는 미확인. 장면의 대사는 게임 창작." },
+    "bg": "geoje_town", "outfit": "casual", "bgm": "bright",
+    "script": [
+      { "day": "운전 연수 1일 차", "on": ["woni", "seonmin", "youngwoo"], "t": "연수용 차 앞. 원이가 운전석 문을 열기 전에 크게 심호흡을 했다." },
+      { "s": "seonmin", "e": "normal", "t": "(게임 속 대사) 자, 원이 학생. 안전벨트부터!" },
+      { "s": "woni", "e": "surprise", "t": "벨트! 했어요! 거울도 맞췄어요! 그 다음이… 시동?" },
+      { "s": "youngwoo", "e": "normal", "t": "(게임 속 대사) 천천히, 천천히. 브레이크 밟고 시동." },
+      { "s": "woni", "e": "smile", "t": "우이! 걸렸다!" },
+      { "t": "안전운전 미션 1 · 출발 전 점검" },
+      { "c": [
+        { "t": "\"사이드미러, 룸미러, 좌석부터 다시 확인하자.\"", "fx": { "skill": 3, "trust": { "woni": 4 } }, "flagNote": "safe", "then": [{ "s": "seonmin", "e": "smile", "t": "(게임 속 대사) 좋아요, 기본이 제일 중요해요." }, { "s": "woni", "e": "smile", "t": "기본기! 춤이랑 똑같네요." }] },
+        { "t": "\"일단 출발해 보자!\"", "fx": { "cond": -4, "trust": { "woni": 1 } }, "then": [{ "s": "youngwoo", "e": "surprise", "t": "(게임 속 대사) 잠깐, 잠깐! 사이드 브레이크!" }, { "s": "woni", "e": "sad", "t": "아… 차가 안 나가는 이유가 있었네요." }] } ] },
+      { "s": "woni", "e": "smile", "t": "삼촌들, 오늘 감사합니다. 다음엔 꼭 혼자 주차해 볼게요!" }
+    ],
+    "rewards": { "items": ["연수 차량 L 스티커"], "flag": "driving1" }, "next": ["s4_driving2"]
+  },
+  {
+    "id": "s4_driving2", "date": "2025~2026", "dateType": "virtual", "title": "우이! 안전운전 미션",
+    "cast": ["woni", "may"], "npcs": ["seonmin"],
+    "source": { "status": "fan", "urls": [{ "url": "https://youtu.be/2ej7jEBCJnQ", "label": "메이 '차멀메이' 관련 영상 (나무위키 미러 인용)" }],
+      "summary": "연수 콘텐츠에서 메이가 차멀미를 보여 '차멀메이'라는 별명이 생겼다는 팬 자료. 장면은 게임용 재구성." },
+    "requires": { "events": ["s4_driving1"] },
+    "bg": "geoje_town", "outfit": "casual", "bgm": "bright",
+    "script": [
+      { "day": "운전 연수 · 동승 미션", "on": ["woni", "may", "seonmin"], "t": "오늘은 뒷좌석에 동승자가 탔다. 메이다." },
+      { "s": "may", "e": "normal", "t": "언니, 저 멀미 조금 있어요. 천천히 부탁드려요." },
+      { "s": "woni", "e": "smile", "t": "걱정 마. 오늘 나는 세상에서 제일 부드러운 운전자야." },
+      { "t": "안전운전 미션 2 · 커브 길" },
+      { "c": [
+        { "t": "\"속도 줄이고, 브레이크는 미리 살살.\"", "fx": { "trust": { "may": 5, "woni": 3 }, "skill": 2 }, "then": [{ "s": "may", "e": "smile", "t": "…어? 괜찮아요. 언니 운전 부드러워요." }, { "s": "seonmin", "e": "smile", "t": "(게임 속 대사) 동승자 배려 100점!" }] },
+        { "t": "\"빨리 지나가면 멀미할 시간도 없지!\"", "fx": { "cond": -6, "trust": { "may": -2 } }, "then": [{ "s": "may", "e": "sad", "t": "언니… 창문 좀… 열어 주세요." }, { "t": "그날 메이에게 '차멀메이'라는 별명이 붙었다." }] } ] },
+      { "t": "안전운전 미션 3 · 주차" },
+      { "c": [
+        { "t": "후방 카메라와 사이드미러를 번갈아 보게 한다", "fx": { "skill": 3, "trust": { "woni": 4 } }, "then": [{ "s": "woni", "e": "smile", "t": "우이! 한 번에 들어갔다!" }] },
+        { "t": "메이가 밖에서 수신호를 해 준다", "fx": { "trust": { "woni": 3, "may": 3 }, "team": 3 }, "then": [{ "s": "may", "e": "smile", "t": "왼쪽으로 조금… 스톱. 완벽해요." }] } ] }
+    ],
+    "rewards": { "items": ["안전운전 배지"], "flag": "driving2" }, "next": ["s4_anwon_start"]
+  },
+  {
+    "id": "s4_anwon_start", "date": "2026 초", "dateType": "real", "title": "안원잘부, 시작",
+    "cast": ["woni"], "npcs": ["ceo"],
+    "source": { "status": "fan", "urls": [{ "url": "https://www.youtube.com/@helloiamwoninicetomeetyou", "label": "안원잘부 채널" }, { "url": "https://bangsongnote.com/info/rescene-woni-youtube-guide/", "label": "안원잘부 회차 정리" }],
+      "summary": "원이의 개인 채널 '안녕하세요원이입니다잘부탁드립니다'. 2026년 2월 '선민 삼촌과 콩나물 국밥' 등 회차가 있다는 정리 자료. 채널 이름을 정하는 회의 장면은 게임 창작." },
+    "legacy": { "scene": "anwon", "to": "매니저님!! 안원잘부" },
+    "rewards": { "items": ["안원잘부 구독 버튼"] }, "next": ["s4_bear"]
+  },
+  {
+    "id": "s4_bear", "date": "2026-02", "dateType": "real", "title": "원이의 팁 - 곰 대처법",
+    "cast": ["woni"], "npcs": ["ceo"],
+    "source": { "status": "fan", "urls": [{ "url": "https://bangsongnote.com/info/rescene-woni-youtube-guide/", "label": "회차 정리: 대표가 곰 탈을 쓰고 곰 대처법 시연 (약 12분)" }],
+      "summary": "소속사 대표가 곰 탈을 쓰고 원이와 곰 대처법을 시연한 회차 (방송 정보 블로그). 게임의 대표 캐릭터는 가상의 '한 대표'로 바꿔 표현." },
+    "bg": "ytstudio", "outfit": "casual", "bgm": "bright",
+    "script": [
+      { "on": ["woni"], "t": "[안원잘부] 오늘의 아이템: 원이의 팁 - 곰 대처법." },
+      { "s": "woni", "e": "smile", "t": "산에서 곰을 만났을 때! 오늘은 아주 특별한 곰이 도와주실 거예요." },
+      { "on": ["woni", "ceo"], "s": "ceo", "e": "surprise", "t": "(곰 탈을 쓰고) …이거 생각보다 덥네요." },
+      { "s": "woni", "e": "surprise", "t": "대표님 곰이다! 여러분, 절대 등 보이고 뛰지 마세요!" },
+      { "c": [
+        { "t": "\"대표님 곰, 천천히 다가와 주세요\"", "fx": { "fans": 1500, "trust": { "woni": 3 } }, "then": [{ "s": "ceo", "e": "smile", "t": "(곰 탈) 어흥… 이렇게요?" }, { "s": "woni", "e": "smile", "t": "눈 피하지 말고, 천천히 뒷걸음질~ 잘하셨어요, 곰님!" }] },
+        { "t": "\"원이가 곰을 설득해 보기\"", "fx": { "fans": 1800, "cond": 3 }, "then": [{ "s": "woni", "e": "smile", "t": "곰님, 저희 리센느 노래 한 곡만 듣고 가세요~" }, { "s": "ceo", "e": "smile", "t": "(곰 탈) …명곡이네요. 그냥 갈게요." }] } ] },
+      { "t": "편집 후 업로드. 댓글창에 \"대표님 곰 탈 레전드\"가 줄줄이 달렸다. (게임 속 반응)" }
+    ],
+    "rewards": { "items": ["곰 탈 키링"], "flag": "anwonOpen" }, "next": ["s5_redray"]
+  }
+]);
