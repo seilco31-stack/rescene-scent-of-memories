@@ -83,7 +83,7 @@ RG_ADD([
     "id": "s4_bear", "date": "2026-02", "dateType": "real", "title": "원이의 팁 - 곰 대처법",
     "cast": ["woni"], "npcs": ["ceo"],
     "source": { "status": "fan", "urls": [{ "url": "https://bangsongnote.com/info/rescene-woni-youtube-guide/", "label": "회차 정리: 대표가 곰 탈을 쓰고 곰 대처법 시연 (약 12분)" }],
-      "summary": "소속사 대표가 곰 탈을 쓰고 원이와 곰 대처법을 시연한 회차 (방송 정보 블로그). 게임의 대표 캐릭터는 가상의 '한 대표'로 바꿔 표현." },
+      "summary": "소속사 대표가 곰 탈을 쓰고 원이와 곰 대처법을 시연한 회차 (방송 정보 블로그). 게임의 대표 캐릭터는 가상의 '꾸대표'로 바꿔 표현." },
     "bg": "ytstudio", "outfit": "casual", "bgm": "bright",
     "script": [
       { "on": ["woni"], "t": "[안원잘부] 오늘의 아이템: 원이의 팁 - 곰 대처법." },

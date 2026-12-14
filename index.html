@@ -158,7 +158,7 @@ const CH={
   minami:{name:'미나미',color:'#5b8def'},
   may:{name:'메이',color:'#2fae95'},
   zena:{name:'제나',color:'#9b6ad6'},
-  ceo:{name:'한 대표',color:'#4b5566'},
+  ceo:{name:'꾸대표',color:'#4b5566'},
 };
 const MEM=['woni','liv','minami','may','zena'];
 
@@ -248,7 +248,7 @@ function bodySvg(L){
 }
 function ceoSvg(e){
   const ey={normal:'',smile:'',sad:'',surprise:'',think:''};
-  return `<svg viewBox="0 0 200 300" role="img" aria-label="한 대표">
+  return `<svg viewBox="0 0 200 300" role="img" aria-label="꾸대표">
    <defs>
     <linearGradient id="ceoHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4038"/><stop offset="1" stop-color="#2e211d"/></linearGradient>
     <linearGradient id="ceoSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9dc"/><stop offset="1" stop-color="#f6d3c0"/></linearGradient>
@@ -274,7 +274,7 @@ function saveArt(){try{localStorage.setItem('rescene-art',JSON.stringify(ART))}c
 function sd(id,e){
   if(ART[id])return `<img src="${ART[id]}" alt="${CH[id].name}">`;
   if(PORTRAIT.has(id)){const ex={normal:'normal',smile:'smile',sad:'sad',surprise:'surprise',think:'normal'}[e]||'normal';const o=S&&S.outfit;return imgTag([...(o?[`art/${id}_${o}_${ex}.webp`,`art/${id}_${o}_${ex}.png`]:[]),`art/${id}_${ex}.webp`,`art/${id}_${ex}.png`],CH[id].name)}
-  if(id==='ceo'){const ex={normal:'normal',smile:'smile',sad:'sad',surprise:'surprise',think:'think'}[e]||'normal';return `<img src="art/ceo_${ex}.webp" alt="한 대표">`}
+  if(id==='ceo'){const ex={normal:'normal',smile:'smile',sad:'sad',surprise:'surprise',think:'think'}[e]||'normal';return `<img src="art/ceo_${ex}.webp" alt="꾸대표">`}
   const L=LOOKS[ASSIGN[id]], skin='#ffe6d8';
   return `<svg viewBox="0 0 200 300" role="img" aria-label="${CH[id].name}">
     ${backHair(L)}${bodySvg(L)}

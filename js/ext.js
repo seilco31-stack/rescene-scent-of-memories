@@ -59,7 +59,7 @@ sd = function(id, e){
   if (id === 'ceo'){
     const ex = ['normal','smile','sad','surprise','think'].includes(e) ? e : 'normal';
     const u = pick([`art/ceo_${ex}.png`, `art/ceo_${ex}.webp`], 'ch') || `art/ceo_${ex}.webp`;
-    return `<img src="${u}" alt="한 대표">`;
+    return `<img src="${u}" alt="꾸대표">`;
   }
   return _sd(id, e);
 };
