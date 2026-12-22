@@ -18,6 +18,7 @@ window.RG_EVENT_FILES = [
   's8-concert-future.js',
   'x-2025-festival-overseas.js',
   'x-2026-cu.js',
+  'x-2026-12-yearend.js',
   'timeline.js',
   'free-activities.js',
   'free-lines.js',
