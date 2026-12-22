@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>리센느 스토리</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -24,7 +25,7 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 .cg{position:absolute;inset:0;z-index:3;background:#000;animation:cgin .6s ease}.cg[hidden]{display:none}.cg img{width:100%;height:100%;object-fit:cover;display:block}@keyframes cgin{from{opacity:0}to{opacity:1}}
 .hud{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;z-index:5;pointer-events:none}
 .hud .grp{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:rgba(255,250,243,.9);border-radius:999px;padding:4px 10px;font-size:13px;display:flex;gap:5px;align-items:baseline;pointer-events:auto;border:0}
+.pill{background:rgba(255,250,243,.9);border-radius:999px;padding:4px 10px;font-size:13px;display:flex;gap:5px;align-items:center;pointer-events:auto;border:0}
 .pill b{font-family:var(--mono);font-weight:500}
 .pill.day{font-family:var(--display);font-size:15px;background:var(--accent);color:var(--paper)}
 .stage{position:absolute;left:0;right:0;bottom:178px;top:56px;display:flex;justify-content:center;align-items:flex-end;gap:0;padding:0 8px}
@@ -328,15 +329,15 @@ let chatTopic='base';
 
 /* ---------- schedule cards (each draws a random scene from its pool) ---------- */
 const ACTS={
-  practice:{n:'연습실',d:'실력↑ · 컨디션 −8',f(){S.skill=clamp(S.skill+6);S.cond=clamp(S.cond-8)}},
-  eval:{n:'월말평가 준비',d:'실력↑↑ · 컨디션 −12',f(){S.skill=clamp(S.skill+9);S.cond=clamp(S.cond-12)}},
+  practice:{n:'연습실',d:'실력↑ · 컨디션 −8',f(){grow('skill',6);S.cond=clamp(S.cond-8)}},
+  eval:{n:'월말평가 준비',d:'실력↑↑ · 컨디션 −12',f(){grow('skill',9);S.cond=clamp(S.cond-12)}},
   show:{n:'음악방송',d:'팬↑ · 컨디션 −10 · 대기실 대화',f(){S.fans+=1200+S.skill*30;S.cond=clamp(S.cond-10)}},
   sign:{n:'팬사인회',d:'팬↑ · 멘탈 회복',f(){S.fans+=900;S.cond=clamp(S.cond+3)}},
   cf:{n:'광고 촬영',d:'자금↑ · 컨디션 −6 · 촬영장 대화',f(){S.money+=300;S.cond=clamp(S.cond-6)}},
   vlog:{n:'안원잘부 촬영',d:'팬↑↑ · 원이 신뢰↑',f(){S.fans+=2500;S.cond=clamp(S.cond-5);tr({woni:3})}},
   live:{n:'팬 소통 라이브',d:'팬↑ · 신뢰↑ · 댓글 읽기',f(){S.fans+=1500;S.cond=clamp(S.cond-3)}},
   rest:{n:'숙소에서 쉬기',d:'컨디션 +15 · 숙소 대화',f(){S.cond=clamp(S.cond+15)}},
-  meal:{n:'다 같이 밥',d:'팀워크↑ · 컨디션 +6',f(){S.cond=clamp(S.cond+6);S.team=clamp(S.team+5)}},
+  meal:{n:'다 같이 밥',d:'팀워크↑ · 컨디션 +6',f(){S.cond=clamp(S.cond+6);grow('team',5)}},
 };
 const POOL_OF={practice:'practice',eval:'practice',show:'waiting',sign:'sign',cf:'cf',vlog:'vlog',live:'live',rest:'dorm',meal:'dorm'};
 
@@ -665,14 +666,18 @@ $('sndBtn').onclick=()=>{SND.init();soundPanel(null)};
 let S;
 function fresh(){return{outfit:null,used:{},live:false,stageScore2:0,scene:'prologue',idx:0,queue:null,trust:{woni:30,liv:30,minami:30,may:30,zena:30},fans:300,cond:80,skill:40,money:500,team:50,clues:[],flags:{},stageScore:0,day:'프롤로그',bg:'office',on:['ceo'],started:false,pickN:0,bdDone:[]}}
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
-function tr(o){for(const k in o)S.trust[k]=clamp(S.trust[k]+o[k])}
+/* v17.2: 수치가 높아질수록 천천히 오름 (소수점은 S.frac 에 모아 둠). 이미 가진 수치는 깎지 않음 */
+function ease(key,cur,d){if(!(d>0))return d||0;S.frac=S.frac||{};const v=(S.frac[key]||0)+d*(cur<60?1:cur<75?.6:cur<88?.35:.18),n=Math.floor(v+1e-9);S.frac[key]=v-n;return n}
+function grow(k,d){S[k]=clamp(S[k]+ease(k,S[k],d))}
+function tr(o){for(const k in o)S.trust[k]=clamp(S.trust[k]+ease(k,S.trust[k],o[k]))}
 function fx(f){if(!f)return;
+  const was=Object.assign({},S.trust);
   if(f.trust)tr(f.trust);
-  if(f.trustAll)MEM.forEach(m=>S.trust[m]=clamp(S.trust[m]+f.trustAll));
-  if(f.fans)S.fans+=f.fans; if(f.skill)S.skill=clamp(S.skill+f.skill); if(f.cond)S.cond=clamp(S.cond+f.cond); if(f.team)S.team=clamp(S.team+f.team);
+  if(f.trustAll)tr(Object.fromEntries(MEM.map(m=>[m,f.trustAll])));
+  if(f.fans)S.fans+=f.fans; if(f.skill)grow('skill',f.skill); if(f.cond)S.cond=clamp(S.cond+f.cond); if(f.team)grow('team',f.team);
   if(f.flag)S.flags[f.flag]=true;
-  const up=[];if(f.trust)for(const k in f.trust)if(f.trust[k]>0)up.push(`${CH[k].name} 신뢰 +${f.trust[k]}`);
-  if(f.trustAll)up.push(`모두 신뢰 +${f.trustAll}`);
+  const up=[];if(f.trust)for(const k in f.trust)if(f.trust[k]>0)up.push(S.trust[k]>was[k]?`${CH[k].name} 신뢰 +${S.trust[k]-was[k]}`:`${CH[k].name}와 조금 더 가까워졌어요`);
+  if(f.trustAll)up.push('다섯 명 모두와 가까워졌어요');
   if(up.length){toast('💗 '+up.join(' · '));SND.sfx('trust')}
 }
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,1800)}
@@ -698,7 +703,7 @@ function say(name,text,color,narr){
   clearInterval(typing);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce){el.textContent=text;typing=null;return}
-  let k=0;typing=setInterval(()=>{i+=2;el.textContent=text.slice(0,i);if(k++%2===0&&/[가-힣A-Za-z]/.test(text.charAt(i)))SND.blip(who);if(i>=text.length){clearInterval(typing);typing=null}},22);
+  let k=0;typing=setInterval(()=>{i+=window.RG_TYPE||2;el.textContent=text.slice(0,i);if(k++%2===0&&/[가-힣A-Za-z]/.test(text.charAt(i)))SND.blip(who);if(i>=text.length){clearInterval(typing);typing=null}},22);
 }
 function load(scene){S.scene=scene;S.queue=SCRIPT[scene].slice();step()}
 function step(){
@@ -1119,3 +1124,4 @@ start();
 <script src="js/events.js"></script>
 <script src="js/calendar.js"></script>
 <script src="js/cards.js"></script>
+<script src="js/quality.js"></script>

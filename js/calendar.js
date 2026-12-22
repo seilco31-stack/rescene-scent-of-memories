@@ -11,7 +11,7 @@
 const E = window.RG_ENGINE, META = RGX.META;
 const SLOTS = ['am', 'pm', 'eve', 'night'], SLOT_NM = { am: '오전', pm: '오후', eve: '저녁', night: '심야' };
 const SLOT_IC = { am: '🌤', pm: '☀️', eve: '🌇', night: '🌙' };
-const START = '2022-09-01', VERSION = '17.1';
+const START = '2022-09-01', VERSION = '17.2';
 const CAT_NM = { story: '스토리', album: '앨범', live: '라이브', content: '콘텐츠', anwon: '안원잘부', driving: '운전연수', radio: '라디오',
   festival: '대학축제', concert: '공연', overseas: '해외', ad: '광고', ambassador: '홍보대사', variety: '예능', birthday: '생일' };
 const ST_TXT = { verified: '✅ 공식·원본 확인', crossChecked: '✅ 여러 자료 교차 확인', secondarySource: '🔎 2차 자료', fan: '🔎 팬 자료',
@@ -43,7 +43,8 @@ function timeline(){
   return Object.values(E.EV).filter(e => isDate(e.gameDate)).sort((a, b) => key(a.gameDate, a.slot).localeCompare(key(b.gameDate, b.slot)));
 }
 function chapterOf(id){ const C = E.allChapters(); const i = C.findIndex(c => (c.events || []).includes(id)); return i < 0 ? null : { i, ch: C[i] }; }
-function eraAt(date){ const ER = (RG.ERAS || []).filter(e => isDate((e.date || '').slice(0, 10))).sort((a, b) => a.date.localeCompare(b.date)); let cur = 'trainee'; ER.forEach(e => { if (e.date.slice(0, 10) <= date) cur = e.id; }); return cur; }
+// 시기 목록의 날짜는 '2024.03.26 (…)' 형식이라 점을 줄표로 바꿔 비교 (v17.2 수정: 전에는 항상 '연습생'으로 나옴)
+function eraAt(date){ let cur = 'trainee'; (RG.ERAS || []).map(e => [e.id, (e.date || '').slice(0, 10).replace(/\./g, '-')]).filter(e => isDate(e[1])).sort((a, b) => a[1].localeCompare(b[1])).forEach(e => { if (e[1] <= date) cur = e[0]; }); return cur; }
 const DEBUT = '2024-03-26';
 const JOIN = { minami: '2022-01-01', woni: '2022-12-01', zena: '2023-05-01', liv: '2023-06-26', may: '2023-07-01' };
 const BDAY = { woni: '05-25', liv: '10-11', minami: '11-29', may: '08-19', zena: '11-27' };
@@ -56,6 +57,7 @@ function newCal(mode){
   S = fresh(); S.started = true; S.mode = mode; S.v = 16;
   S.cal = { date: START, slot: 0, seen: [], visits: {}, chShown: [], skipped: [], bdDone: [], log: [] };
   S.era = 'trainee'; S.on = ['minami']; S.bg = 'office';
+  $('choices').hidden = true; $('cg').hidden = true; liveOff(); // 앞 장면의 선택지·그림이 남지 않게
   $('panel').hidden = true; drawBg(); hud(); openDay();
 }
 function curSlot(){ return SLOTS[S.cal.slot]; }
@@ -92,20 +94,21 @@ function openDay(){
       <button class="go ghost" id="calFree">다른 자율 활동 하기</button>`;
   } else {
     main = `<button class="go" id="calFree">🌿 자율 활동 고르기</button>
-      <div class="row"><button class="go ghost" id="calRest" style="flex:1">💤 쉬기 (컨디션 +4)</button><button class="go ghost" id="calFF" style="flex:1">⏩ 다음 역사 일정까지</button></div>`;
+      <div class="row"><button class="go ghost" id="calRest" style="flex:1">💤 쉬기 (컨디션 +${S.flags.upSofa ? 8 : 4})</button><button class="go ghost" id="calFF" style="flex:1">⏩ 다음 역사 일정까지</button></div>`;
   }
   $('sheet').innerHTML = `<div class="eyebrow">${S.mode === 'free' ? '자유 육성 모드' : '역사 모드'} · ${eraName(S.era)}</div>
     <h2>${pretty(date)} · ${SLOT_IC[slot]} ${SLOT_NM[slot]}</h2>
     <div class="cal-today">${today}</div>${news}${main}
     <div class="statline fine">팬 ${S.fans.toLocaleString('ko-KR')} · 컨디션 ${S.cond} · 실력 ${S.skill} · 팀워크 ${S.team}</div>
-    <div class="row"><button class="mini btn44" id="calMonth">📅 달력</button><button class="mini btn44" id="calReplay">🎞 다시보기</button><button class="mini btn44" id="calMenu">📖 메뉴</button></div>`;
+    <div class="row"><button class="mini btn44" id="calShop">💼 매니저 지원</button><button class="mini btn44" id="calMonth">📅 달력</button><button class="mini btn44" id="calReplay">🎞 다시보기</button><button class="mini btn44" id="calMenu">📖 메뉴</button></div>`;
   $('panel').hidden = false;
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
   on('calGo', () => runEvent(ev[0]));
   on('calFree', openFree);
   on('calBd', () => runBirthday(bd));
-  on('calRest', () => { S.cond = Math.min(100, S.cond + 4); log('쉬기'); advance(); });
+  on('calRest', () => { S.cond = Math.min(100, S.cond + (S.flags.upSofa ? 8 : 4)); log('쉬기'); advance(); });
   on('calFF', fastForward);
+  on('calShop', () => window.RG_QUALITY && RG_QUALITY.openShop());
   on('calMonth', () => RGX.openMenu('calendar'));
   on('calReplay', () => RGX.openMenu('replay'));
   on('calMenu', () => RGX.openMenu('member'));
@@ -128,7 +131,7 @@ function fastForward(){
   jump(nx.gameDate, SLOTS.indexOf(nx.slot || 'pm'), days);
 }
 function jump(date, slot, days){
-  S.cal.date = date; S.cal.slot = slot; S.cond = Math.min(100, S.cond + Math.min(20, days * 2)); S.skill = Math.min(100, S.skill + Math.floor(days / 14));
+  S.cal.date = date; S.cal.slot = slot; S.cond = Math.min(100, S.cond + Math.min(20, days * 2)); if (days >= 14) grow('skill', Math.floor(days / 14));
   if (days > 0) toast(`⏩ ${days}일이 지났어요`); log(`${days}일 건너뜀`);
   $('panel').hidden = true; openDay();
 }
@@ -236,7 +239,7 @@ function doAct(act, who){
     q.push({ t: `${sea} ${tm}, ${names}${jo} ${a.name}. ${after}` });
   }
   const f = Object.assign({}, a.fx || {}); f.trust = {}; who.forEach(m => f.trust[m] = (a.trust || 2));
-  q.push({ fx: f, t: `(${a.name} · ${fxText(a.fx || {})}${who.map(m => ` · ${CH[m].name} 신뢰 +${a.trust || 2}`).join('')})` });
+  q.push({ ext: 'actGain', name: a.name, fx: f });
   q.push({ ext: 'calNext' });
   log(`${a.name} · ${who.map(m => CH[m].name).join(', ')}`);
   S.queue = q; $('panel').hidden = true; step();
@@ -423,7 +426,7 @@ step = function(){
   if (S && S.cal && (!S.queue || !S.queue.length) && $('panel').hidden && !S.replay){ openDay(); return; }
   return _step();
 };
-window.RG_CAL = { openDay, advance, afterChapter: () => advance(), newCal, replay, timeline, LINES, ACTS, VERSION, applyPackage };
+window.RG_CAL = { openDay, advance, afterChapter: () => advance(), newCal, replay, timeline, LINES, ACTS, VERSION, applyPackage, isDate, JOIN, DEBUT };
 
 /* ---------- 시작: 패치·업데이트 적용 ---------- */
 E.whenReady(() => {

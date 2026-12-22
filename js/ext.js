@@ -21,11 +21,18 @@ const SHIPPED = new Set([
   ...['woni','liv','minami','may','zena'].flatMap(m => ['normal','smile','sad','surprise'].map(e => `art/${m}_${e}.webp`)),
   ...['normal','smile','sad','surprise','think'].map(e => `art/ceo_${e}.webp`),
   /* v17 배경 12장 (patch_P1_001~003, 1920×1080 → WebP) */
-  ...['airport_departure','bakery_lab','car','convenience_store','festival_backstage','festival_stage','hotel_night','karaoke','meeting_room','overseas_city','park','restaurant'].map(k => `art/bg_${k}.webp`)]);
+  ...['airport_departure','bakery_lab','car','convenience_store','festival_backstage','festival_stage','hotel_night','karaoke','meeting_room','overseas_city','park','restaurant',
+  /* v17.2 배경 14곳 · 주요 장면 그림 22장 (자체 제작) */
+  'dorm','office','practice','backstage','cafe','concert','stage','studio','recording','ytstudio','geoje','geoje_town','gyeongju','night'].map(k => `art/bg_${k}.webp`),
+  ...['first_meet','debut_team','debut','loveattack','firstwin','party','geoje','litmet','gyaru_live','departure','overseas_stage','return_home','festival_singalong','cu_model','cu_release','concert','pulse',
+  'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
 let redrawT = null;
+/* v17.2: 목록(SHIPPED)에 없는 그림을 매번 찾느라 한 판에 700번 넘게 헛요청하던 것을 멈춤.
+   새 그림을 넣어 시험할 때는 컴퓨터에서 파일로 열거나 '읽기 설정 > 새 그림 찾기'를 켜면 됨. 배포할 때는 SHIPPED 에 이름을 추가 */
+const PROBE = location.protocol === 'file:' || lsGet('rescene-probe') === 1;
 function probe(u, kind){
-  if (OK.has(u)) return; OK.set(u, 'p');
+  if (OK.has(u)) return; if (!PROBE){ OK.set(u, false); return; } OK.set(u, 'p');
   const im = new Image();
   im.onload = () => { OK.set(u, true); clearTimeout(redrawT); redrawT = setTimeout(() => { if (kind === 'bg') drawBg(); else if (lastDS) _drawStage(...lastDS); }, 30); };
   im.onerror = () => OK.set(u, false);
@@ -78,7 +85,8 @@ drawBg = function(){
 showCg = function(names){
   const list = []; String(names).split('|').forEach(n => list.push(`art/cg_${n}.png`, `art/cg_${n}.webp`));
   const u = list.find(x => OK.get(x) === true);
-  if (u){ $('cg').innerHTML = `<img src="${u}" alt="이벤트 그림">`; $('cg').hidden = false; unlockCg(names); return; }
+  if (u){ $('cg').innerHTML = `<img class="cgb" src="${u}" alt="" aria-hidden="true"><img src="${u}" alt="이벤트 그림">`; $('cg').hidden = false; unlockCg(names); return; }
+  if (!PROBE){ list.forEach(x => OK.set(x, false)); $('cg').hidden = true; $('cg').innerHTML = ''; return; }
   $('cg').innerHTML = imgTag(list, '이벤트 그림', 'data-cg="1"'); $('cg').hidden = false;
   const img = $('cg').querySelector('img'); if (img) img.addEventListener('load', () => { OK.set(img.src.split('/').slice(-2).join('/'), true); unlockCg(names); }, { once: true });
 };
@@ -165,6 +173,7 @@ css.textContent = `
 .mtabs{flex:none;display:flex;gap:4px;overflow-x:auto;padding:10px 10px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
 .mtabs button{border:0;background:none;padding:10px 12px;min-height:44px;border-radius:10px 10px 0 0;white-space:nowrap;font-family:var(--display);font-size:16px;color:var(--muted)}
 .mtabs button.on{background:#f3ebff;color:var(--accent)}
+.msub{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}.msub[hidden]{display:none}
 .mbody{padding:14px 16px 18px;overflow:auto;display:grid;gap:12px}
 .mbody h3{font-family:var(--display);font-weight:400;font-size:20px;margin:0}
 .mclose{flex:none;margin:0 16px 14px;}
@@ -191,9 +200,10 @@ document.head.appendChild(css);
 
 const menuEl = document.createElement('div');
 menuEl.className = 'menu'; menuEl.id = 'menu'; menuEl.hidden = true;
-menuEl.innerHTML = `<div class="msheet" role="dialog" aria-label="메뉴"><div class="mtabs" id="mtabs"></div><div class="mbody" id="mbody"></div><button class="go mclose" id="mclose">닫기</button></div>`;
+menuEl.innerHTML = `<div class="msheet" role="dialog" aria-label="메뉴"><div class="mtabs" id="mtabs"></div><div class="msub" id="msub"></div><div class="mbody" id="mbody"></div><button class="go mclose" id="mclose">닫기</button></div>`;
 $('game').appendChild(menuEl);
-const TABS = [['member','멤버 도감'],['chem','케미'],['anwon','안원잘부'],['memory','향기·추억'],['ach','업적'],['save','저장']];
+const TABS = [['member','멤버 도감'],['chem','케미'],['anwon','안원잘부'],['memory','향기·추억'],['ach','업적'],['ends','결말'],['settings','읽기 설정'],['save','저장']];
+const GROUPS = [['달력', ['calendar']], ['멤버', ['member','chem']], ['추억', ['cards','memory','ends','ach','replay']], ['이야기', ['story','anwon']], ['저장·설정', ['save','settings','update']]];
 let curTab = 'member';
 const TABFN = {};
 function openMenu(tab){ curTab = tab || curTab; renderMenu(); menuEl.hidden = false; SND.sfx && SND.sfx('page'); }
@@ -201,8 +211,14 @@ function closeMenu(){ menuEl.hidden = true; }
 $('mclose').onclick = closeMenu;
 menuEl.addEventListener('click', e => { if (e.target === menuEl) closeMenu(); });
 function renderMenu(){
-  $('mtabs').innerHTML = TABS.map(([k, n]) => `<button data-t="${k}" class="${k===curTab?'on':''}">${n}</button>`).join('');
-  $('mtabs').querySelectorAll('button').forEach(b => b.onclick = () => { curTab = b.dataset.t; renderMenu(); });
+  // v17.2: 탭을 5묶음으로 정리. 묶음에 없는 새 탭은 마지막 묶음에 붙음
+  const known = GROUPS.flatMap(g => g[1]);
+  const G = GROUPS.map(([n, ks], i) => [n, ks.concat(i === GROUPS.length - 1 ? TABS.map(t => t[0]).filter(k => !known.includes(k)) : []).filter(k => TABS.some(t => t[0] === k))]).filter(g => g[1].length);
+  const cur = G.find(g => g[1].includes(curTab)) || G[0]; if (!cur[1].includes(curTab)) curTab = cur[1][0];
+  $('mtabs').innerHTML = G.map(([n, ks]) => `<button data-t="${ks[0]}" class="${ks===cur[1]?'on':''}">${n}</button>`).join('');
+  $('msub').innerHTML = cur[1].map(k => `<button data-t="${k}" class="mini btn44 ${k===curTab?'on':''}">${TABS.find(t => t[0] === k)[1]}</button>`).join('');
+  $('msub').hidden = cur[1].length < 2;
+  menuEl.querySelectorAll('.mtabs button, .msub button').forEach(b => b.onclick = () => { curTab = b.dataset.t; renderMenu(); $('mbody').scrollTop = 0; });
   $('mbody').innerHTML = Object.assign({ member: tabMember, chem: tabChem, anwon: tabAnwon, memory: tabMemory, ach: tabAch, save: tabSave }, TABFN)[curTab]();
   bindMenu();
 }
@@ -257,12 +273,12 @@ function tabSave(){
   const row = (label, s, i) => `<div class="slot"><div><b>${label}</b><div class="fine">${s ? `${s.label || ''} · ${fmt(s.t)}` : '비어 있음'}</div></div>
     <div class="act">${i && inGame ? `<button class="mini btn44" data-save="${i}">여기에 저장</button>` : ''}${s ? `<button class="mini btn44" data-load="${i||'auto'}">불러오기</button>` : ''}${i && s ? `<button class="mini btn44" data-del="${i}">지우기</button>` : ''}</div></div>`;
   return `<p>대사를 넘길 때마다 <b>자동 저장</b>돼요. 중요한 순간은 수동 저장 칸에 따로 남겨 두세요. 저장은 이 브라우저에만 남아요.</p>
-    ${row('자동 저장', auto, 0)}${[1,2,3].map(i => row(`저장 칸 ${i}`, lsGet(SLOT(i)), i)).join('')}`;
+    ${row('자동 저장', auto, 0)}${lsGet('rescene-save-before') ? row('새로 시작하기 전', lsGet('rescene-save-before'), 0).replace('data-load="auto"', 'data-load="before"') : ''}${[1,2,3].map(i => row(`저장 칸 ${i}`, lsGet(SLOT(i)), i)).join('')}`;
 }
 function bindMenu(){
   const B = $('mbody');
   B.querySelectorAll('[data-save]').forEach(b => b.onclick = () => { const s = lastSnap || snapshot(); if (lsSet(SLOT(b.dataset.save), s)) toast('💾 저장했어요'); else toast('저장 공간이 부족해요'); renderMenu(); });
-  B.querySelectorAll('[data-load]').forEach(b => b.onclick = () => { const k = b.dataset.load; restore(lsGet(k === 'auto' ? AUTO_KEY : SLOT(k))); });
+  B.querySelectorAll('[data-load]').forEach(b => b.onclick = () => { const k = b.dataset.load; restore(lsGet(k === 'auto' ? AUTO_KEY : k === 'before' ? 'rescene-save-before' : SLOT(k))); });
   B.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { try { localStorage.removeItem(SLOT(b.dataset.del)); } catch(_){} renderMenu(); });
   B.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => { closeMenu(); playSide(epNodes(D.EPISODES.find(e => e.id === b.dataset.ep), true)); });
   B.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => { closeMenu(); const r = REPLAY[b.dataset.replay]; S = fresh(); S.started = true; S.replay = true; S.trust = { woni:60, liv:60, minami:60, may:60, zena:60 }; S.skill = 70; S.fans = r[1]; $('panel').hidden = true; load(r[0]); });
@@ -711,7 +727,7 @@ showFinal = function(){
 /* 시작: 타이틀 다시 그리기 */
 checkAch();
 if (!S || !S.started) title();
-window.RGX = { META, openMenu, spriteList, OK, TABS, TABFN };
+window.RGX = { PROBE, META, openMenu, spriteList, OK, TABS, TABFN };
 })();
 
 /* v17: 3-2~3-5장 앨범 장면의 공통 서술(녹음·촬영·마지막 날)이 네 앨범에서 똑같이 반복되지 않도록 앨범마다 다른 문장 (게임 창작) */

@@ -36,7 +36,7 @@ sd = function(id, e){
   if (!NPC[id]) return _sd2(id, e);
   const ex = e || 'normal', L = [`art/npc_${id}_${ex}.png`, `art/npc_${id}_${ex}.webp`, `art/npc_${id}_normal.png`, `art/npc_${id}_normal.webp`];
   const u = L.find(x => RGX.OK.get(x) === true);
-  L.forEach(x => { if (!RGX.OK.has(x)){ RGX.OK.set(x, 'p'); const im = new Image(); im.onload = () => RGX.OK.set(x, true); im.onerror = () => { RGX.OK.set(x, false); missing(x); }; im.src = x; } });
+  L.forEach(x => { if (!RGX.PROBE){ if (!RGX.OK.has(x)){ RGX.OK.set(x, false); missing(x); } } else if (!RGX.OK.has(x)){ RGX.OK.set(x, 'p'); const im = new Image(); im.onload = () => RGX.OK.set(x, true); im.onerror = () => { RGX.OK.set(x, false); missing(x); }; im.src = x; } });
   if (u) return `<img src="${u}" alt="${NPC[id].name}">`;
   const c = NPC[id].color || '#8f84a3';
   return `<svg viewBox="0 0 200 300" role="img" aria-label="${NPC[id].name}"><ellipse cx="100" cy="110" rx="52" ry="58" fill="${c}" opacity=".85"/><path d="M28 300 Q28 190 100 186 Q172 190 172 300Z" fill="${c}" opacity=".85"/><text x="100" y="126" text-anchor="middle" font-size="44" fill="#fff" font-family="sans-serif">${NPC[id].icon || NPC[id].name.slice(0,1)}</text></svg>`;
@@ -82,6 +82,11 @@ function evNodes(ev){
   if (ev.bg) head.bg = ev.bg; if ('outfit' in ev) head.outfit = ev.outfit; if (ev.cast) head.on = ev.cast.concat(ev.npcs || []);
   if (ev.era) head.era_ = ev.era;
   const body = [...(ev.legacy ? legacyNodes(ev.legacy) : []), ...JSON.parse(JSON.stringify(ev.script || []))];
+  // v17.2: 이벤트에 적힌 장면 그림(cg)을 이야기 끝에 한 번 보여 줌. 본문이 이미 같은 그림을 쓰면 그대로 둠
+  if (ev.cg && RGX.OK.get(`art/cg_${ev.cg}.webp`) === true && !body.some(n => n.cg && String(n.cg).split('|').includes(ev.cg))){
+    const at = body.findIndex(n => n.ext === 'ending');
+    body.splice(at < 0 ? body.length : at, 0, { cg: ev.cg, t: `📸 오늘의 한 장 · ${ev.title}` }, { cg: false });
+  }
   return [head, { ext: 'evIntro', id: ev.id }, ...body];
 }
 function rewards(ev){
@@ -206,6 +211,7 @@ const fxTxt = f => Object.entries(f).map(([k, v]) => `${{ cond: '컨디션', ski
 
 /* ---------- 엔딩 (시즌 8, 가상 미래) ---------- */
 function showEnding(){
+  if (window.RG_QUALITY && RG_QUALITY.ending()) return;
   liveOff();
   const avg = Math.round(MEM.reduce((a, m) => a + S.trust[m], 0) / 5);
   let end;
@@ -227,7 +233,8 @@ const _sf = showFinal;
 showFinal = function(){
   _sf();
   if (!S.mode) return;
-  const b = document.createElement('button'); b.className = 'go'; b.textContent = '계속하기';
+  const eb = $('sheet').querySelector('.eyebrow'); if (eb) eb.textContent = '1부 완료 · 연습생에서 첫 1위까지';
+  const b = document.createElement('button'); b.className = 'go'; b.textContent = '2부로 계속하기';
   const again = $('again'); if (again) again.parentNode.insertBefore(b, again);
   $('sheet').querySelectorAll('.go').forEach(x => { if (x !== b) x.remove(); });
   b.onclick = () => { $('panel').hidden = true; step(); };
