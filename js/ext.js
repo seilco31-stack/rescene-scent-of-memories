@@ -19,6 +19,8 @@ const pairKey = (a, b) => { const o = ['woni','liv','minami','may','zena']; retu
 /* ---------------- 1. 그림 자동 인식 ---------------- */
 const SHIPPED = new Set([
   ...['woni','liv','minami','may','zena'].flatMap(m => ['normal','smile','sad','surprise'].map(e => `art/${m}_${e}.webp`)),
+  /* v17.3 의상 4벌 (연습복·무대·잠옷·겨울옷 × 5명 × 표정 4) */
+  ...['woni','liv','minami','may','zena'].flatMap(m => ['practice','stage','pajama','winter'].flatMap(o => ['normal','smile','sad','surprise'].map(e => `art/${m}_${o}_${e}.webp`))),
   ...['normal','smile','sad','surprise','think'].map(e => `art/ceo_${e}.webp`),
   /* v17 배경 12장 (patch_P1_001~003, 1920×1080 → WebP) */
   ...['airport_departure','bakery_lab','car','convenience_store','festival_backstage','festival_stage','hotel_night','karaoke','meeting_room','overseas_city','park','restaurant',
@@ -45,9 +47,32 @@ function pick(list, kind){
 const EXF = { normal:['normal'], smile:['smile'], sad:['sad'], surprise:['surprise'], think:['think','normal'] };
 function outfitKeys(){
   const o = S && S.outfit, e = S && S.era;
-  if (!o) return e ? [e] : [];
-  if (o === 'stage') return [e, 'stage'].filter(Boolean);
-  return [o];
+  const w = wearFor(o);
+  if (!o) return [e, w].filter(Boolean);
+  if (o === 'stage') return [e, w].filter(Boolean);
+  return w && w !== o ? [o, w] : [o];
+}
+/* v17.3: 이야기에 의상이 따로 적혀 있지 않거나 전용 그림이 없는 의상일 때, 장소·시간·계절로 어울리는 옷을 고름.
+   이야기 데이터와 저장 값(S.outfit)은 바꾸지 않고 보여 주는 그림만 정함 */
+const OUTDOOR = ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'];
+function wearFor(o){
+  if (!S) return null;
+  if (o === 'stage' && ['office','dorm','night','meeting_room'].includes(S.bg)) return null;   // 앞 장면의 무대 의상이 회의실·숙소까지 이어지지 않게
+  if (o === 'practice' || o === 'pajama' || o === 'stage' || o === 'winter') return o;
+  if (o === 'festival') return 'stage';
+  if (o && !['casual','trainee','airport'].includes(o)) return null;   // 거제·교복 같은 전용 의상은 평상복으로
+  const bg = S.bg, c = S.cal, date = S.wearDate || (c && c.date) || '', mon = date.slice(5, 7);
+  if ((bg === 'practice' || bg === 'practice_night') && o !== 'casual') return 'practice';
+  if (!o && ['stage','concert','festival_stage','backstage','festival_backstage'].includes(bg)) return 'stage';
+  if (!o && bg === 'dorm' && c && c.slot === 3 && !S.replay) return 'pajama';
+  if (['12','01','02'].includes(mon) && OUTDOOR.includes(bg)) return 'winter';
+  return null;
+}
+/* 표정이 바뀔 때 깜빡이지 않게, 지금 입은 옷의 표정 그림을 미리 받아 둠 */
+const WARM = new Set();
+function warm(){
+  if (!S || !S.on) return;
+  S.on.forEach(id => { if (!PORTRAIT.has(id)) return; ['normal','smile','sad','surprise'].forEach(x => { const u = pick(spriteList(id, x), 'ch'); if (u && !WARM.has(u)){ WARM.add(u); new Image().src = u; } }); });
 }
 function spriteList(id, ex){
   const exs = EXF[ex] || ['normal'], L = [];
@@ -61,7 +86,8 @@ sd = function(id, e){
   if (ART[id]) return _sd(id, e);
   if (PORTRAIT.has(id)){
     const u = pick(spriteList(id, e || 'normal'), 'ch') || `art/${id}_${(EXF[e]||['normal']).slice(-1)[0]}.webp`;
-    return `<img src="${u}" alt="${CH[id].name}">`;
+    // 의상 그림은 600px 이라 1.5배 밀도로 알려 평상복(400px)과 같은 크기로 보이게 함
+    return `<img src="${u}"${/_(practice|stage|pajama|winter)_\w+\.webp$/.test(u) ? ` srcset="${u} 1.5x"` : ''} alt="${CH[id].name}">`;
   }
   if (id === 'ceo'){
     const ex = ['normal','smile','sad','surprise','think'].includes(e) ? e : 'normal';
@@ -72,7 +98,7 @@ sd = function(id, e){
 };
 let lastDS = null;
 const _drawStage = drawStage;
-drawStage = function(...a){ lastDS = a; _drawStage(...a); };
+drawStage = function(...a){ lastDS = a; _drawStage(...a); warm(); };
 
 const FALL = (D.IMAGE && D.IMAGE.bgFallback) || {};
 drawBg = function(){
@@ -727,7 +753,7 @@ showFinal = function(){
 /* 시작: 타이틀 다시 그리기 */
 checkAch();
 if (!S || !S.started) title();
-window.RGX = { PROBE, META, openMenu, spriteList, OK, TABS, TABFN };
+window.RGX = { PROBE, wearFor, META, openMenu, spriteList, OK, TABS, TABFN };
 })();
 
 /* v17: 3-2~3-5장 앨범 장면의 공통 서술(녹음·촬영·마지막 날)이 네 앨범에서 똑같이 반복되지 않도록 앨범마다 다른 문장 (게임 창작) */

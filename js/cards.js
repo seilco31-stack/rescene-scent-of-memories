@@ -49,7 +49,7 @@ function catalogue(){
     const cast = (ev.cast || []).filter(m => MEMS.includes(m)); const h = hash(ev.id);
     const card = { id: ev.id, ev: true, title: ev.title, date: ev.gameDate || ev.date || '', set: set.key, col: set.col,
       member: cast.length ? cast[h % cast.length] : MEMS[h % 5], expr: EXPR[(h >>> 3) % EXPR.length],
-      bg: BG_ART.includes(ev.bg) ? ev.bg : null, star: ev.id === 'x26_1000days' ? 3 : (w && w.last) ? 2 : 1,
+      bg: BG_ART.includes(ev.bg) ? ev.bg : null, outfit: ev.outfit || null, star: ev.id === 'x26_1000days' ? 3 : (w && w.last) ? 2 : 1,
       status: (ev.source && ev.source.status) || 'fictional' };
     set.cards.push(card); byId[card.id] = card;
   });
@@ -66,10 +66,19 @@ const isNew = id => has(id) && !ST.seen.includes(id);
 const setDone = s => s.cards.length > 0 && s.cards.every(c => has(c.id));
 
 /* ---------- 카드 그림 (기존 그림 재사용) ---------- */
+/* v17.3: 카드 속 옷도 그날 장소·계절에 맞춤 (카드 번호·보유 기록은 그대로) */
+function wear(c){
+  const o = c.outfit, mon = String(c.date).slice(5, 7);
+  if (['practice','stage','pajama','winter'].includes(o)) return o + '_';
+  if (o === 'festival' || ['stage','concert','festival_stage'].includes(c.bg)) return 'stage_';
+  if (['practice','practice_night'].includes(c.bg) && o !== 'casual') return 'practice_';
+  if (['12','01','02'].includes(mon) && (!c.bg || ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'].includes(c.bg)) && (!o || o === 'casual' || o === 'airport')) return 'winter_';
+  return '';
+}
 function face(c, big){
   if (c.sp) return `<div class="pc-art" style="background:linear-gradient(160deg,#fff7e6,${c.col}55)"><span class="pc-emo">${c.emoji}</span></div>`;
   const bg = c.bg ? `<img class="pc-bg" src="art/bg_${c.bg}.webp" alt="" loading="lazy">` : '';
-  return `<div class="pc-art" style="background:linear-gradient(170deg,#fff,${c.col}44)">${bg}<img class="pc-ch" src="art/${c.member}_${c.expr}.webp" alt="" loading="lazy"></div>`;
+  return `<div class="pc-art" style="background:linear-gradient(170deg,#fff,${c.col}44)">${bg}<img class="pc-ch" src="art/${c.member}_${wear(c)}${c.expr}.webp" alt="" loading="lazy"></div>`;
 }
 function cardHtml(c){
   if (!has(c.id)) return `<button class="pc lock" data-pc="${c.id}" aria-label="아직 없는 카드"><div class="pc-art"><span class="pc-q">?</span></div><div class="pc-cap"><b>???</b><span>${c.sp ? '미니게임' : '아직 만나지 못한 추억'}</span></div></button>`;
