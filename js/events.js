@@ -158,7 +158,7 @@ function showChapterEnd(i){
 }
 
 /* ---------- 자유 시간 (장소 → 멤버 → 행동) ---------- */
-const PLACES = { dorm: ['숙소', 'dorm'], practice: ['연습실', 'practice'], office: ['회사', 'office'], cafe: ['단골 카페', 'cafe'], night: ['밤 연습실', 'night'] };
+const PLACES = { dorm: ['숙소', 'dorm'], practice: ['연습실', 'practice'], office: ['회사', 'office'], cafe: ['단골 카페', 'cafe'], night: ['밤 연습실', 'practice_night'] };
 const ACTIONS = {
   talk:  ['이야기하기', { cond: 2 }, 3],
   snack: ['간식 주기', { cond: 5 }, 2],

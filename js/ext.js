@@ -22,8 +22,8 @@ const SHIPPED = new Set([
   ...['normal','smile','sad','surprise','think'].map(e => `art/ceo_${e}.webp`),
   /* v17 배경 12장 (patch_P1_001~003, 1920×1080 → WebP) */
   ...['airport_departure','bakery_lab','car','convenience_store','festival_backstage','festival_stage','hotel_night','karaoke','meeting_room','overseas_city','park','restaurant',
-  /* v17.2 배경 14곳 · 주요 장면 그림 22장 (자체 제작) */
-  'dorm','office','practice','backstage','cafe','concert','stage','studio','recording','ytstudio','geoje','geoje_town','gyeongju','night'].map(k => `art/bg_${k}.webp`),
+  /* v17.2 배경 15곳 · 주요 장면 그림 22장 (자체 제작) */
+  'dorm','office','practice','backstage','cafe','concert','stage','studio','recording','ytstudio','geoje','geoje_town','gyeongju','night','practice_night'].map(k => `art/bg_${k}.webp`),
   ...['first_meet','debut_team','debut','loveattack','firstwin','party','geoje','litmet','gyaru_live','departure','overseas_stage','return_home','festival_singalong','cu_model','cu_release','concert','pulse',
   'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
@@ -515,7 +515,7 @@ const DUO = {
       { s:'minami', e:'smile', t:'신라갸루! 제나미 합체!' } ],
     c:[ { t:'"갸루 포즈 따라 하기"', then:[{ s:'zena', e:'smile', t:'(브이 포즈) …아니이, 생각보다 재밌는데예?' }] },
         { t:'"제나가 사투리 갸루 대사 만들기"', then:[{ s:'zena', e:'smile', t:'당당하게 살아야 된데이!' }, { s:'minami', e:'smile', t:'최고! 그게 갸루야!' }] } ] },
-  'may+zena': { bg:'night', lines:[
+  'may+zena': { bg:'practice_night', lines:[
       { t:'연습이 끝난 밤. 08년생 둘만 연습실에 남았다.' },
       { s:'zena', e:'normal', t:'메이야, 우리 막내즈잖아. 언니들 깜짝 선물 준비할래?' },
       { s:'may', e:'smile', t:'좋아. 예산은 얼마야? 계획부터 짜자.' } ],

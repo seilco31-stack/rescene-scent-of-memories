@@ -310,7 +310,7 @@ css.textContent = `
 @media (min-width:700px) and (min-height:700px){.text{font-size:calc(18px * var(--tz,1))}}
 @media (max-width:560px){.text{font-size:calc(15.5px * var(--tz,1))}}
 /* 넓은 화면에서 인물을 크게 */
-@media (min-width:700px){.ch{flex-basis:390px}}
+@media (min-width:700px){.ch{flex-basis:390px;margin:0 -20px}}
 .qbar{position:absolute;right:8px;top:-46px;display:flex;gap:6px;cursor:default}
 .qbar button{min-height:44px;min-width:44px;padding:0 11px;border:0;border-radius:12px;background:rgba(255,250,243,.9);color:var(--ink);font-size:13px;cursor:pointer}
 .qbar button.on{background:var(--accent);color:#fff}

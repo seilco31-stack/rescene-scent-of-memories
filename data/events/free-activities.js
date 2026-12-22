@@ -4,7 +4,7 @@
 RG_ACTS({
   "dorm":     { "name": "숙소 수다", "icon": "🛋", "bg": "dorm", "outfit": "pajama", "slots": ["eve", "night"], "fx": { "cond": 3 }, "trust": 3, "group": true, "desc": "컨디션 +3 · 신뢰 +3", "after": "별것 아닌 이야기로 한참 웃었다." },
   "practice": { "name": "연습실", "icon": "💃", "bg": "practice", "outfit": "practice", "slots": ["am", "pm", "eve"], "fx": { "skill": 3, "cond": -4 }, "trust": 2, "group": true, "desc": "실력 +3 · 컨디션 -4", "after": "거울 앞에서 같은 구간을 몇 번이고 맞췄다." },
-  "night":    { "name": "밤 연습실", "icon": "🌙", "bg": "night", "outfit": "practice", "slots": ["night"], "fx": { "skill": 4, "cond": -6 }, "trust": 3, "desc": "실력 +4 · 컨디션 -6", "after": "불 꺼진 복도에 발소리만 울렸다." },
+  "night":    { "name": "밤 연습실", "icon": "🌙", "bg": "practice_night", "outfit": "practice", "slots": ["night"], "fx": { "skill": 4, "cond": -6 }, "trust": 3, "desc": "실력 +4 · 컨디션 -6", "after": "불 꺼진 복도에 발소리만 울렸다." },
   "cafe":     { "name": "카페", "icon": "☕", "bg": "cafe", "slots": ["pm", "eve"], "fx": { "cond": 4 }, "trust": 2, "desc": "컨디션 +4", "after": "따뜻한 잔을 사이에 두고 이야기가 길어졌다." },
   "conv":     { "name": "편의점", "icon": "🏪", "bg": "convenience_store", "slots": ["am", "pm", "eve", "night"], "fx": { "cond": 2 }, "trust": 2, "desc": "컨디션 +2", "after": "봉지 하나 가득 간식을 사서 돌아왔다." },
   "meal":     { "name": "외식", "icon": "🍲", "bg": "restaurant", "slots": ["eve"], "fx": { "cond": 6 }, "trust": 3, "group": true, "desc": "컨디션 +6 · 신뢰 +3", "after": "배부르게 먹고 천천히 걸어서 돌아왔다." },

@@ -13,7 +13,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const MEMS = ['woni', 'liv', 'minami', 'may', 'zena'];
 const EXPR = ['smile', 'normal', 'surprise', 'sad'];
 const BG_ART = ['airport_departure', 'bakery_lab', 'car', 'convenience_store', 'festival_backstage', 'festival_stage', 'hotel_night', 'karaoke', 'meeting_room', 'overseas_city', 'park', 'restaurant',
-  'dorm', 'office', 'practice', 'backstage', 'cafe', 'concert', 'stage', 'studio', 'recording', 'ytstudio', 'geoje', 'geoje_town', 'gyeongju', 'night'];
+  'dorm', 'office', 'practice', 'backstage', 'cafe', 'concert', 'stage', 'studio', 'recording', 'ytstudio', 'geoje', 'geoje_town', 'gyeongju', 'night', 'practice_night'];
 
 /* ---------- 저장 ---------- */
 let first = false;

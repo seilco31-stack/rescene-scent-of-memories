@@ -3,7 +3,7 @@
 기준: v17.1(커밋 37cde2c). 기존 이벤트 ID, 해금 플래그, 저장 키와 형식은 그대로입니다. 새 역사 이벤트는 넣지 않았고, 검증 보류 이벤트(12-12 음악중심 포함)도 계속 제외했습니다.
 
 ## 1. 화면
-- **배경 14곳 교체** `art/bg_{dorm, office, practice, backstage, cafe, concert, stage, studio, recording, ytstudio, geoje, geoje_town, gyeongju, night}.webp` (1920×1080). 이전에는 단순 도형 배경이던 곳입니다. 3D로 직접 모델링해 만들었고 실제 장소 사진·로고·광고는 쓰지 않았습니다.
+- **배경 15곳 교체** `art/bg_{dorm, office, practice, backstage, cafe, concert, stage, studio, recording, ytstudio, geoje, geoje_town, gyeongju, night, practice_night}.webp` (1920×1080). `practice_night`(밤 연습실)는 새 이름입니다. 이전에는 단순 도형 배경이던 곳입니다. 3D로 직접 모델링해 만들었고 실제 장소 사진·로고·광고는 쓰지 않았습니다.
 - **주요 장면 그림 22장** `art/cg_*.webp` (1600×900). 기존 멤버 그림과 배경을 합성한 "기념사진"입니다. 이벤트에 `cg` 이름이 적혀 있으면 이야기 끝에 "오늘의 한 장"으로 나옵니다.
 - 넓은 화면에서 멤버를 더 크게, 장면 그림은 세로 화면에서도 잘리지 않게, 상단 표시의 글자 위치 수정.
 

@@ -120,7 +120,7 @@ window.RG = {
     eras: ['trainee', 'uhuh', 'loveattack', 'glowup', 'dejavu', 'lipbomb', 'runaway', 'prettygirl', 'pulse'],
     expressions: ['normal', 'smile', 'sad', 'surprise', 'think'],
     /* 새 장소의 그림이 없을 때 대신 보여 줄 기본 배경 */
-    bgFallback: { concert: 'stage', awards: 'stage', recording: 'studio', dorm_room: 'dorm', geoje_town: 'geoje', gyeongju: 'geoje',
+    bgFallback: { practice_night: 'night', concert: 'stage', awards: 'stage', recording: 'studio', dorm_room: 'dorm', geoje_town: 'geoje', gyeongju: 'geoje',
                   chiba: 'geoje', osaka: 'office', seongsu: 'cafe', fansign: 'studio', ytstudio: 'dorm' },
   },
 };
