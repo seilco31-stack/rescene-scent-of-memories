@@ -11,7 +11,7 @@
 const E = window.RG_ENGINE, META = RGX.META;
 const SLOTS = ['am', 'pm', 'eve', 'night'], SLOT_NM = { am: '오전', pm: '오후', eve: '저녁', night: '심야' };
 const SLOT_IC = { am: '🌤', pm: '☀️', eve: '🌇', night: '🌙' };
-const START = '2022-09-01', VERSION = '17.3';
+const START = '2022-09-01', VERSION = '17.3.1';
 const CAT_NM = { story: '스토리', album: '앨범', live: '라이브', content: '콘텐츠', anwon: '안원잘부', driving: '운전연수', radio: '라디오',
   festival: '대학축제', concert: '공연', overseas: '해외', ad: '광고', ambassador: '홍보대사', variety: '예능', birthday: '생일' };
 const ST_TXT = { verified: '✅ 공식·원본 확인', crossChecked: '✅ 여러 자료 교차 확인', secondarySource: '🔎 2차 자료', fan: '🔎 팬 자료',
@@ -426,7 +426,7 @@ step = function(){
   if (S && S.cal && (!S.queue || !S.queue.length) && $('panel').hidden && !S.replay){ openDay(); return; }
   return _step();
 };
-window.RG_CAL = { openDay, advance, afterChapter: () => advance(), newCal, replay, timeline, LINES, ACTS, VERSION, applyPackage, isDate, JOIN, DEBUT };
+window.RG_CAL = { eraAt, openDay, advance, afterChapter: () => advance(), newCal, replay, timeline, LINES, ACTS, VERSION, applyPackage, isDate, JOIN, DEBUT };
 
 /* ---------- 시작: 패치·업데이트 적용 ---------- */
 E.whenReady(() => {

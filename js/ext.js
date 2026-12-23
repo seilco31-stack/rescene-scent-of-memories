@@ -19,8 +19,8 @@ const pairKey = (a, b) => { const o = ['woni','liv','minami','may','zena']; retu
 /* ---------------- 1. 그림 자동 인식 ---------------- */
 const SHIPPED = new Set([
   ...['woni','liv','minami','may','zena'].flatMap(m => ['normal','smile','sad','surprise'].map(e => `art/${m}_${e}.webp`)),
-  /* v17.3 의상 4벌 (연습복·무대·잠옷·겨울옷 × 5명 × 표정 4) */
-  ...['woni','liv','minami','may','zena'].flatMap(m => ['practice','stage','pajama','winter'].flatMap(o => ['normal','smile','sad','surprise'].map(e => `art/${m}_${o}_${e}.webp`))),
+  /* v17.3 의상 (연습복·무대 3종·잠옷·겨울옷 × 5명 × 표정 4) */
+  ...['woni','liv','minami','may','zena'].flatMap(m => ['practice','stage','stage_dejavu','stage_pulse','pajama','winter'].flatMap(o => ['normal','smile','sad','surprise'].map(e => `art/${m}_${o}_${e}.webp`))),
   ...['normal','smile','sad','surprise','think'].map(e => `art/ceo_${e}.webp`),
   /* v17 배경 12장 (patch_P1_001~003, 1920×1080 → WebP) */
   ...['airport_departure','bakery_lab','car','convenience_store','festival_backstage','festival_stage','hotel_night','karaoke','meeting_room','overseas_city','park','restaurant',
@@ -48,12 +48,15 @@ const EXF = { normal:['normal'], smile:['smile'], sad:['sad'], surprise:['surpri
 function outfitKeys(){
   const o = S && S.outfit, e = S && S.era;
   const w = wearFor(o);
-  if (!o) return [e, w].filter(Boolean);
-  if (o === 'stage') return [e, w].filter(Boolean);
+  if (w === 'stage') return [e, STAGE_ERA[stageEra()], 'stage'].filter(Boolean);
+  if (!o || o === 'stage') return [e, w].filter(Boolean);
   return w && w !== o ? [o, w] : [o];
 }
 /* v17.3: 이야기에 의상이 따로 적혀 있지 않거나 전용 그림이 없는 의상일 때, 장소·시간·계절로 어울리는 옷을 고름.
    이야기 데이터와 저장 값(S.outfit)은 바꾸지 않고 보여 주는 그림만 정함 */
+/* 무대 의상은 활동 시기에 맞춤: Deja Vu = 네이비 체크, PULSE 이후 = 순백 깃털, 나머지 = 프릴 */
+const STAGE_ERA = { dejavu: 'stage_dejavu', pulse: 'stage_pulse' };
+function stageEra(){ const d = S.wearDate || (S.cal && S.cal.date); return d && window.RG_CAL ? RG_CAL.eraAt(d) : S.era; }
 const OUTDOOR = ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'];
 function wearFor(o){
   if (!S) return null;

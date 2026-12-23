@@ -69,8 +69,10 @@ const setDone = s => s.cards.length > 0 && s.cards.every(c => has(c.id));
 /* v17.3: 카드 속 옷도 그날 장소·계절에 맞춤 (카드 번호·보유 기록은 그대로) */
 function wear(c){
   const o = c.outfit, mon = String(c.date).slice(5, 7);
-  if (['practice','stage','pajama','winter'].includes(o)) return o + '_';
-  if (o === 'festival' || ['stage','concert','festival_stage'].includes(c.bg)) return 'stage_';
+  const era = window.RG_CAL && /^\d{4}-\d\d-\d\d$/.test(c.date) ? RG_CAL.eraAt(c.date) : '', st = { dejavu: 'stage_dejavu_', pulse: 'stage_pulse_' }[era] || 'stage_';
+  if (o === 'stage') return st;
+  if (['practice','pajama','winter'].includes(o)) return o + '_';
+  if (o === 'festival' || ['stage','concert','festival_stage'].includes(c.bg)) return st;
   if (['practice','practice_night'].includes(c.bg) && o !== 'casual') return 'practice_';
   if (['12','01','02'].includes(mon) && (!c.bg || ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'].includes(c.bg)) && (!o || o === 'casual' || o === 'airport')) return 'winter_';
   return '';
