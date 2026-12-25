@@ -19,6 +19,8 @@ const pairKey = (a, b) => { const o = ['woni','liv','minami','may','zena']; retu
 /* ---------------- 1. 그림 자동 인식 ---------------- */
 const SHIPPED = new Set([
   ...['woni','liv','minami','may','zena'].flatMap(m => ['normal','smile','sad','surprise'].map(e => `art/${m}_${e}.webp`)),
+  /* v17.4 포즈 (생각·인사·하트·응원, 평상복) */
+  ...['woni','liv','minami','may','zena'].flatMap(m => ['think','wave','heart','cheer'].map(e => `art/${m}_${e}.webp`)),
   /* v17.3 의상 (연습복·무대 3종·잠옷·겨울옷 × 5명 × 표정 4) */
   ...['woni','liv','minami','may','zena'].flatMap(m => ['practice','stage','stage_dejavu','stage_pulse','pajama','winter'].flatMap(o => ['normal','smile','sad','surprise'].map(e => `art/${m}_${o}_${e}.webp`))),
   ...['normal','smile','sad','surprise','think'].map(e => `art/ceo_${e}.webp`),
@@ -44,7 +46,12 @@ function pick(list, kind){
   for (const u of list){ const s = OK.get(u); if (s === true) return u; if (s === undefined) probe(u, kind); }
   return null;
 }
-const EXF = { normal:['normal'], smile:['smile'], sad:['sad'], surprise:['surprise'], think:['think','normal'] };
+const EXF = { normal:['normal'], smile:['smile'], sad:['sad'], surprise:['surprise'], think:['think','normal'],
+  wave:['wave','smile'], heart:['heart','smile'], cheer:['cheer','smile'] };
+/* v17.4: 웃는 대사 중 인사·고마움·응원이 뚜렷한 것만 어울리는 포즈로 바꿔 보여 줌. 이야기 데이터의 표정 값은 그대로.
+   포즈 그림은 평상복뿐이라, 연습복·무대 의상 등을 입은 장면에서는 그 옷의 웃는 얼굴이 나옴 (spriteList 순서) */
+const POSES = [['wave', /안녕|곤방와|반가워|다녀올게|다녀왔|내일 봐|또 봐/], ['heart', /사랑|고마워|고맙|감사/], ['cheer', /가자!|할 수 있어|화이팅|파이팅|열심히 하|최고!|힘내|해낼/]];
+window.RG_POSE = (e, t) => { if (e !== 'smile' || !t || /^["“]?…/.test(t)) return e; const p = POSES.find(x => x[1].test(t)); return p ? p[0] : e; };
 function outfitKeys(){
   const o = S && S.outfit, e = S && S.era;
   const w = wearFor(o);
@@ -75,7 +82,7 @@ function wearFor(o){
 const WARM = new Set();
 function warm(){
   if (!S || !S.on) return;
-  S.on.forEach(id => { if (!PORTRAIT.has(id)) return; ['normal','smile','sad','surprise'].forEach(x => { const u = pick(spriteList(id, x), 'ch'); if (u && !WARM.has(u)){ WARM.add(u); new Image().src = u; } }); });
+  S.on.forEach(id => { if (!PORTRAIT.has(id)) return; ['normal','smile','sad','surprise','think','wave','heart','cheer'].forEach(x => { const u = pick(spriteList(id, x), 'ch'); if (u && !WARM.has(u)){ WARM.add(u); new Image().src = u; } }); });
 }
 function spriteList(id, ex){
   const exs = EXF[ex] || ['normal'], L = [];
@@ -89,8 +96,8 @@ sd = function(id, e){
   if (ART[id]) return _sd(id, e);
   if (PORTRAIT.has(id)){
     const u = pick(spriteList(id, e || 'normal'), 'ch') || `art/${id}_${(EXF[e]||['normal']).slice(-1)[0]}.webp`;
-    // 의상 그림은 600px 이라 1.5배 밀도로 알려 평상복(400px)과 같은 크기로 보이게 함
-    return `<img src="${u}"${/_(practice|stage|pajama|winter)_\w+\.webp$/.test(u) ? ` srcset="${u} 1.5x"` : ''} alt="${CH[id].name}">`;
+    // 의상·포즈 그림은 600px 이라 1.5배 밀도로 알려 평상복(400px)과 같은 크기로 보이게 함
+    return `<img src="${u}"${/_(practice|stage|pajama|winter)_\w+\.webp$|_(think|wave|heart|cheer)\.webp$/.test(u) ? ` srcset="${u} 1.5x"` : ''} alt="${CH[id].name}">`;
   }
   if (id === 'ceo'){
     const ex = ['normal','smile','sad','surprise','think'].includes(e) ? e : 'normal';

@@ -735,9 +735,9 @@ function step(){
   if(n.endFinal){showFinal();return}
   if(n.sfx)SND.sfx(n.sfx);
   who=n.all?'all':n.s==='manager'?'me':(n.s||null);
-  if(n.all){drawStage(null,n.e,true);say('리센느',n.t,'#8a5cd6');return}
+  if(n.all){drawStage(null,window.RG_POSE?RG_POSE(n.e||'smile',n.t):n.e,true);say('리센느',n.t,'#8a5cd6');return}
   if(n.s==='manager'){drawStage();say('나 (매니저)',n.t,'#4b5566');return}
-  if(n.s){drawStage(n.s,n.e);say(CH[n.s].name,n.t,CH[n.s].color);return}
+  if(n.s){drawStage(n.s,window.RG_POSE?RG_POSE(n.e,n.t):n.e);say(CH[n.s].name,n.t,CH[n.s].color);return}
   if(n.t){drawStage();say(null,n.t,null,true);return}
   step();
 }
