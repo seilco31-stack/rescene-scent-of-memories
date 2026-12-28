@@ -29,9 +29,9 @@ RG_ADD([
     "rewards": { "items": ["마피아 카드"] }, "next": ["s3_radio"]
   },
   {
-    "id": "s3_radio", "date": "2025", "dateType": "virtual", "title": "온에어",
+    "id": "s3_radio", "date": "2025-01-11", "dateType": "real", "title": "온에어",
     "cast": ["woni", "may", "liv"], "npcs": ["dj"],
-    "source": { "status": "pending", "urls": [], "summary": "2025~2026년에 여러 라디오에 출연했다는 팬 캘린더 자료가 있음. 이 장면의 프로그램과 대화는 게임 창작." },
+    "source": { "status": "fan", "urls": [{ "url": "https://namu.wiki/w/RESCENE/%ED%99%9C%EB%8F%99", "label": "라디오 출연 목록 (나무위키)" }], "summary": "2025년 1월 11일 라디오 '배성재의 텐'에 원이·리브·메이 세 명이 출연한 기록이 있음(나무위키 라디오 출연 목록). 진행자의 말과 코너, 대화는 모두 게임 창작." },
     "bg": "recording", "outfit": "casual", "bgm": "warm",
     "script": [
       { "t": "라디오 부스. 'ON AIR' 불이 빨갛게 켜졌다." },
@@ -52,16 +52,16 @@ RG_ADD([
     "legacy": { "scene": "dejavu" }, "rewards": { "items": ["Dearest 향수 (비에 젖은 풀잎)"] }, "next": ["s3_project326"]
   },
   {
-    "id": "s3_project326", "date": "2025 여름", "dateType": "real", "title": "PROJECT 326",
+    "id": "s3_project326", "date": "2025-08-09", "dateType": "real", "title": "PROJECT 326",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["fan"],
-    "source": { "status": "fan", "urls": [{ "url": "https://reminder.io.kr/rescene/", "label": "2025 FAN-CON 'Project 326' 예매 일정 (팬 앱)" }],
-      "summary": "2025년 팬콘서트 'Project 326'. 7월 예매 일정만 확인, 공연 날짜와 내용은 미확인. 3월 26일 데뷔일을 딴 이름으로 보이지만 미확인." },
+    "source": { "status": "secondarySource", "urls": [{ "url": "https://sports.khan.co.kr/article/202508110820013", "label": "스포츠경향 · 팬콘서트 Project 326" }, { "url": "https://reminder.io.kr/rescene/", "label": "2025 FAN-CON 'Project 326' 예매 일정 (팬 앱)" }],
+      "summary": "2025년 8월 9일 오후 2시 성신여자대학교 운정그린캠퍼스 대강당에서 연 팬콘서트 'Project 326'(기사). 코너와 대사는 게임 창작." },
     "bg": "concert", "outfit": "stage", "bgm": "stage",
     "script": [
-      { "t": "팬콘서트 'PROJECT 326' 리허설. 객석은 아직 비어 있다." },
+      { "t": "2025년 8월 9일 오전, 성신여대 운정그린캠퍼스 대강당. 팬콘서트 'PROJECT 326' 리허설. 객석은 아직 비어 있다." },
       { "s": "woni", "e": "think", "t": "326… 우리 데뷔한 날이잖아. 그날 생각하면 아직도 떨려." },
       { "s": "zena", "e": "smile", "t": "그때보다 우리 팬이 훨씬 많아졌어예." },
-      { "on": ["woni", "liv", "minami", "may", "zena", "fan"], "t": "공연 당일. 객석이 리마인으로 가득 찼다." },
+      { "on": ["woni", "liv", "minami", "may", "zena", "fan"], "t": "오후 2시. 객석이 리마인으로 가득 찼다." },
       { "s": "fan", "e": "smile", "t": "(응원봉을 흔들며) 리센느! 리센느!" },
       { "c": [
         { "t": "멤버별 편지 낭독 코너를 넣는다", "fx": { "trustAll": 4, "fans": 1500 }, "then": [{ "s": "liv", "e": "sad", "t": "리마인, 우리 노래 들어 줘서 고마워요. 너도? …나도 울어." }] },

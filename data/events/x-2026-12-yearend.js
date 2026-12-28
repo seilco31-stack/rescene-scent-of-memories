@@ -51,10 +51,10 @@ RG_ADD([
     "date": "2026-12-19", "dateType": "real", "broadcastDate": "2026-12-19", "publishDate": "2026-12-19", "filmingDate": null,
     "title": "미나미의 〈날 위한 이별〉",
     "cast": ["minami", "woni", "liv", "may", "zena"],
-    "source": { "status": "verified", "urls": [
+    "source": { "status": "verified", "urls": [{ "url": "https://www.topstarnews.net/news/articleView.html?idxno=16305503", "label": "최고인기스타상 수상" }, 
         { "url": "https://m.imbc.com/VOD/VodView?broadcastID=1004711101389100004&progCode=1004711100000100000&type=Clip", "label": "iMBC · 놀면 뭐하니? 클립 '미나미 〈날 위한 이별〉' (2026-12-19)" },
         { "url": "https://enews.imbc.com/News/ViewAmp/528628", "label": "iMBC 연예 2026-12-19 · '95 서울가요제 특집 2부" }],
-      "summary": "2026년 12월 19일 MBC '놀면 뭐하니?' '95 서울가요제 특집 2부에서 미나미가 김혜림의 '날 위한 이별'을 부름(iMBC 공식 페이지·기사 기준). 촬영일과 경연 결과는 확인하지 못해 게임에 넣지 않음. 숙소에서 방송을 보는 장면은 게임 창작이며 실제 음원은 쓰지 않음." },
+      "summary": "2026년 12월 19일 MBC '놀면 뭐하니?' '95 서울가요제 특집 2부에서 미나미가 김혜림의 '날 위한 이별'을 부르고 최고인기스타상을 받음(iMBC 공식 페이지·기사). 촬영일은 확인하지 못함. 숙소에서 방송을 보는 장면은 게임 창작이며 실제 음원은 쓰지 않음." },
     "bg": "dorm", "outfit": "casual", "bgm": "warm",
     "script": [
       { "t": "토요일 저녁. 텔레비전 앞에 네 명이 먼저 앉고, 미나미는 소파 뒤에 숨었다." },
@@ -67,7 +67,7 @@ RG_ADD([
         { "t": "\"연습한 시간이 다 보였어\"", "fx": { "trust": { "minami": 4 }, "team": 2 }, "then": [{ "s": "minami", "e": "smile", "t": "매니저님이 그렇게 말해 주시면… 연습실에서 혼자 부르던 밤이 다 괜찮아져요." }] },
         { "t": "\"다음엔 다섯이서 같이 부르자\"", "fx": { "trustAll": 2 }, "then": [{ "s": "may", "e": "smile", "t": "화음 파트 나눠 볼게요. 미나미 언니가 메인이에요." }] } ] },
       { "s": "minami", "e": "smile", "t": "결과보다, 이 노래를 끝까지 부른 게 제일 기뻐요." },
-      { "t": "(경연 결과는 확인한 자료가 없어 적지 않았어요.)" }
+      { "t": "화면에 '최고인기스타상'이라는 글자가 떴다. 미나미보다 네 명이 먼저 소리를 질렀다." }
     ],
     "rewards": { "items": ["미나미의 가사 연습 노트 (게임 기념품)"], "flag": "minamiSolo" }
   },

@@ -255,8 +255,8 @@ E.H.evDone = n => { if (S && !S.replay && !S.evDone.includes(n.id)) S.money = (S
 /* ---------- 6. 원하는 시기부터 ---------- */
 const SPOTS = [
   ['s1_minami', '🌱', '연습생 시절', '미나미와 첫 만남부터'], ['s2_yoyo', '🎀', '데뷔', 'YoYo · UhUh · LOVE ATTACK'], ['s3_glowup', '🌸', '새로운 색', 'Glow Up · Dearest'],
-  ['s4_lipbomb', '💄', '핸들을 잡다', 'lip bomb · 운전연수 · 안원잘부'], ['s5_redray', '🏁', '달려 나가다', 'Runaway · 갸루 · 거제'], ['s6_dialect', '🔥', '다시 피어난 노래', 'LOVE ATTACK 역주행'],
-  ['s7_pretty', '🏆', '첫 1위', 'Pretty Girl · PULSE'], ['x26_cu_model', '🥐', '편의점 이야기', 'CU 모델 · 빵 출시'], ['@winter2026', '❄️', '2026년 12월', '데뷔 1000일과 겨울'], ['s8_rehearsal', '🔮', '콘서트와 결말', '가상 미래 · 엔딩 직전']
+  ['s4_lipbomb', '💄', '핸들을 잡다', 'lip bomb · 첫 차 · 안원잘부'], ['s5_gyaru', '🏁', '달려 나가다', '갸루 · Runaway · 거제'], ['s6_dialect', '🔥', '다시 피어난 노래', 'LOVE ATTACK 역주행'],
+  ['s7_pretty', '🏆', '첫 1위', 'Pretty Girl · PULSE'], ['x26_cu_meeting', '🥐', '편의점 이야기', '빵 취향 회의 · 빵 출시'], ['@winter2026', '❄️', '2026년 12월', '데뷔 1000일과 겨울'], ['s8_rehearsal', '🔮', '콘서트와 결말', '가상 미래 · 엔딩 직전']
 ];
 function spotEvent(id){ const T = C.timeline(); return id[0] === '@' ? T.find(e => e.series === id.slice(1)) : T.find(e => e.id === id); }
 function flagsIn(ev){

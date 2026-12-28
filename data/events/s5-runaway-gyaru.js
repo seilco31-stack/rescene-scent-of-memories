@@ -1,12 +1,12 @@
 /* 시즌 5 · 레드레이 · 장거리 운전 · 갸루 · Runaway · 거제의 딸 */
 RG_ADD([
   {
-    "id": "s5_redray", "date": "2026 봄", "dateType": "virtual", "title": "원이의 레드레이",
+    "id": "s5_redray", "date": "2025-12-12", "dateType": "real", "title": "원이의 레드레이",
     "cast": ["woni", "zena"], "npcs": [],
-    "source": { "status": "pending", "urls": [], "summary": "원이가 레드레이 차량을 샀다는 내용은 아직 원본 자료를 찾지 못함. 확인 전까지 게임 속 가상 장면으로 표시." },
+    "source": { "status": "secondarySource", "urls": [{ "url": "https://www.cosmopolitan.co.kr/article/1905071", "label": "코스모폴리탄 · 원이의 첫 차" }, { "url": "https://namu.wiki/w/%EC%9B%90%EC%9D%B4", "label": "나의 연수 아저씨 회차 목록 (나무위키)" }], "summary": "2025년 12월 12일 공개된 '나의 연수 아저씨' 회차에서 원이가 첫 차로 빨간색 레이를 삼(기사, 나무위키 회차 목록). 제나와 차를 보는 장면과 대사는 게임 창작." },
     "bg": "geoje_town", "outfit": "casual", "bgm": "bright",
     "script": [
-      { "on": ["woni", "zena"], "t": "(검증 대기 소재 · 게임용 가상 장면) 주차장. 빨간 경차 한 대 앞에 원이가 서 있다." },
+      { "on": ["woni", "zena"], "t": "주차장. 빨간 경차 한 대 앞에 원이가 서 있다." },
       { "s": "woni", "e": "smile", "t": "제나야, 소개할게. 내 첫 차, 레드레이!" },
       { "s": "zena", "e": "surprise", "t": "아니이~ 색깔 완전 원이 언니다. 빨갛고 씩씩하고." },
       { "s": "woni", "e": "think", "t": "연수 삼촌들이 그랬어. 차는 사는 것보다 아끼는 게 중요하다고." },
@@ -17,28 +17,28 @@ RG_ADD([
     "rewards": { "items": ["빨간 자동차 키링"], "flag": "redray" }, "next": ["s5_longdrive"]
   },
   {
-    "id": "s5_longdrive", "date": "2026 봄", "dateType": "virtual", "title": "거제까지 장거리 운전",
+    "id": "s5_longdrive", "date": "2026-01-02", "dateType": "real", "title": "거제까지 장거리 운전",
     "cast": ["woni", "minami"],
-    "source": { "status": "pending", "urls": [], "summary": "거제까지 직접 운전했다는 원본 자료는 아직 찾지 못함. 게임용 가상 장면." },
+    "source": { "status": "fan", "urls": [{ "url": "https://namu.wiki/w/%EC%9B%90%EC%9D%B4", "label": "나의 연수 아저씨 회차 목록 (나무위키)" }], "summary": "2026년 1월 2일 공개된 '나의 연수 아저씨' 회차에서 원이가 거제까지 왕복 8시간을 운전함(나무위키 회차 목록). 미나미가 함께 탔다는 자료는 없어, 둘이 나누는 장면과 대사는 게임 창작." },
     "requires": { "flags": ["driving1"] },
     "bg": "geoje", "outfit": "geoje", "bgm": "warm",
     "script": [
-      { "on": ["woni", "minami"], "t": "(검증 대기 소재 · 게임용 가상 장면) 고속도로 휴게소. 거제까지 아직 두 시간." },
+      { "on": ["woni", "minami"], "t": "거제 바닷가 쉼터. 서울에서 네 시간을 달려 막 도착했다." },
       { "s": "minami", "e": "smile", "t": "원이, 운전 진짜 잘한다! 처음 연수받던 사람 맞아?" },
       { "s": "woni", "e": "smile", "t": "삼촌들이 가르쳐 준 대로만 하는 거야. 두 시간마다 쉬기!" },
       { "t": "안전운전 미션 · 장거리" },
       { "c": [
-        { "t": "\"휴게소에서 20분 쉬고 가자.\"", "fx": { "cond": 6, "trust": { "woni": 3 } }, "then": [{ "s": "minami", "e": "smile", "t": "휴게소 간식! 이거 일본에도 있으면 좋겠다." }] },
+        { "t": "\"여기서 푹 쉬고 돌아가자.\"", "fx": { "cond": 6, "trust": { "woni": 3 } }, "then": [{ "s": "minami", "e": "smile", "t": "쉼터 간식! 바다 보면서 먹으니까 더 맛있다." }] },
         { "t": "\"졸리면 바로 교대 신호 보내기\"", "fx": { "skill": 2, "trust": { "minami": 3 } }, "then": [{ "s": "minami", "e": "normal", "t": "저는 아직 면허가 없으니까… 노래로 깨워 줄게요!" }] } ] },
-      { "t": "해 질 무렵, 바다가 보이기 시작했다." }
+      { "t": "해 질 무렵, 차는 다시 서울로 향했다. 왕복 여덟 시간짜리 운전이었다." }
     ],
     "rewards": { "items": ["휴게소 영수증"] }, "next": ["s5_gyaru"]
   },
   {
-    "id": "s5_gyaru", "date": "2026-04", "dateType": "real", "title": "갸루 마인드",
+    "id": "s5_gyaru", "date": "2026-03-06", "dateType": "real", "title": "갸루 마인드",
     "cast": ["minami", "zena", "woni"],
-    "source": { "status": "fan", "urls": [{ "url": "https://www.namu.moe/w/RESCENE/여담", "label": "2026년 4월부터 미나미·제나가 원이 채널에 출연, 갸루·사투리 콘텐츠" }],
-      "summary": "2026년 4월경부터 미나미와 제나가 안원잘부에 함께 나오며 갸루·사투리 콘텐츠가 이어졌다는 팬 자료. 원이의 갸루 별명 '미숫갸루'도 팬 자료. 특강 장면은 게임 창작." },
+    "source": { "status": "fan", "urls": [{ "url": "https://namu.wiki/w/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%EC%9B%90%EC%9D%B4%EC%9E%85%EB%8B%88%EB%8B%A4%EC%9E%98%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4", "label": "안원잘부 회차 목록 (나무위키)" }, { "url": "https://www.namu.moe/w/RESCENE/여담", "label": "2026년 4월부터 미나미·제나가 원이 채널에 출연, 갸루·사투리 콘텐츠" }],
+      "summary": "미나미의 갸루 회차는 2026년 3월 6일과 3월 20일 공개, 갸루 라이브는 4월 9일(나무위키 회차 목록). '거제 야호'는 3월 20일 회차에서 나온 말. 원이의 갸루 별명 '미숫갸루'도 팬 자료. 특강 장면과 대사는 게임 창작." },
     "bg": "ytstudio", "outfit": "gyaru", "bgm": "bright", "cg": "gyaru_live",
     "script": [
       { "on": ["minami", "woni", "zena"], "t": "[안원잘부] 오늘은 미나미 선생님의 갸루 특강." },
@@ -75,16 +75,16 @@ RG_ADD([
   {
     "id": "s5_geoje", "date": "2026-05-22", "dateType": "real", "title": "거제의 딸",
     "cast": ["woni", "minami", "liv", "may", "zena"],
-    "source": { "status": "verified", "urls": [
+    "source": { "status": "crossChecked", "urls": [{ "url": "https://www.viva100.com/article/20260523500039", "label": "브릿지경제 · 영상으로 진행한 위촉" }, 
         { "url": "https://geoje.go.kr/board/view.geoje?boardId=BBS_0000028&menuCd=DOM_000008902003004000&dataSid=306413707", "label": "거제시 홍보대사 위촉 (거제시청)" },
         { "url": "https://bangsongnote.com/info/rescene-woni-youtube-guide/", "label": "'갸루와 거제에 왔습니다 (거제 1편)' 2026-05-22 (회차 정리)" } ],
-      "summary": "2026년 5월 22일 리센느가 거제시 홍보대사로 위촉됨 (거제시청 게시물, 팬 자료 인용). 같은 날짜의 안원잘부 거제 편이 있다는 회차 정리 자료. '거제의 딸'은 원이 별명 (팬 자료). 위촉식·방파제 대사는 게임 창작." },
+      "summary": "2026년 5월 22일 리센느가 거제시 홍보대사로 위촉됨(거제시청, 기사). 행사를 따로 열지 않고 영상으로 위촉함. 같은 날 안원잘부 거제 1편도 공개. '거제의 딸'은 원이 별명(팬 자료). 방파제 장면과 대사는 게임 창작." },
     "bg": "geoje_town", "outfit": "geoje", "bgm": "warm", "cg": "geoje",
     "script": [
-      { "on": ["woni", "liv", "minami", "may", "zena"], "t": "거제시청. 홍보대사 위촉식." },
-      { "s": "woni", "e": "sad", "t": "제 고향에서 이런 자리를 하게 될 줄 몰랐어요. …울면 안 되는데." },
+      { "on": ["woni", "liv", "minami", "may", "zena"], "t": "5월 22일, 거제. 행사장 대신 휴대폰 화면 속 영상으로 위촉 소식이 전해졌다. 리센느, 거제시 홍보대사." },
+      { "s": "woni", "e": "sad", "t": "제 고향 홍보대사라니… 영상으로 보는데도 떨려요. …울면 안 되는데." },
       { "s": "liv", "e": "smile", "t": "언니, 울어도 돼. 너도 울어? 나도 울 것 같아." },
-      { "bg": "geoje", "on": ["woni", "minami"], "t": "위촉식이 끝나고, 방파제. 원이와 미나미가 바다 앞에 섰다." },
+      { "bg": "geoje", "on": ["woni", "minami"], "t": "그날 오후, 방파제. 원이와 미나미가 바다 앞에 섰다." },
       { "s": "minami", "e": "smile", "t": "원이, 그때 약속 지켰네. 거제 꼭 데려간다고." },
       { "c": [
         { "t": "\"둘이 신발 바꿔 신고 걸어 봐.\"", "fx": { "trust": { "woni": 4, "minami": 4 } }, "then": [{ "t": "두 사람은 신발을 한 짝씩 바꿔 신고 방파제를 걸었다." }, { "s": "woni", "e": "smile", "t": "발은 달라도 걸음은 똑같다!" }] },

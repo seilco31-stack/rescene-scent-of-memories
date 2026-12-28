@@ -1,10 +1,10 @@
 /* 시즌 8 · NOTES · 첫 단독 콘서트 (2027년 이후 = 가상 미래) */
 RG_ADD([
   {
-    "id": "s8_announce", "date": "2027-02-19 ~ 21", "dateType": "future", "title": "첫 단독 콘서트 발표",
+    "id": "s8_announce", "date": "2026-11-11", "dateType": "real", "title": "첫 단독 콘서트 발표",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
-    "source": { "status": "fan", "urls": [{ "url": "https://www.namu.moe/w/RESCENE", "label": "첫 단독 콘서트 'NOTES : BLOOMING' 2027-02-19~21 예정 (팬 자료)" }],
-      "summary": "2027년 2월 19~21일 첫 단독 콘서트 'NOTES : BLOOMING' 예정이라는 팬 자료. 아직 열리지 않은 공연이라 이후 내용은 모두 가상 시나리오." },
+    "source": { "status": "crossChecked", "urls": [{ "url": "https://www.kukinews.com/article/view/kuk202611110026", "label": "쿠키뉴스 · 첫 단독 콘서트 발표" }, { "url": "https://www.namu.moe/w/RESCENE", "label": "첫 단독 콘서트 'NOTES : BLOOMING' 2027-02-19~21 예정 (팬 자료)" }],
+      "summary": "2026년 11월 11일 첫 단독 콘서트 'NOTES : BLOOMING' 발표. 2027년 2월 19~21일 올림픽공원 올림픽홀(기사). 아직 열리지 않은 공연이라 이후 준비와 공연 내용은 모두 가상 시나리오이고, 발표를 듣는 장면도 게임 창작." },
     "bg": "office", "outfit": "casual", "bgm": "warm",
     "script": [
       { "on": ["ceo", "woni", "liv", "minami", "may", "zena"], "s": "ceo", "e": "smile", "t": "여러분, 발표할 게 있어요. 첫 단독 콘서트, NOTES : BLOOMING." },

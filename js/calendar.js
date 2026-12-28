@@ -11,7 +11,7 @@
 const E = window.RG_ENGINE, META = RGX.META;
 const SLOTS = ['am', 'pm', 'eve', 'night'], SLOT_NM = { am: '오전', pm: '오후', eve: '저녁', night: '심야' };
 const SLOT_IC = { am: '🌤', pm: '☀️', eve: '🌇', night: '🌙' };
-const START = '2022-09-01', VERSION = '17.4';
+const START = '2022-09-01', VERSION = '17.5';
 const CAT_NM = { story: '스토리', album: '앨범', live: '라이브', content: '콘텐츠', anwon: '안원잘부', driving: '운전연수', radio: '라디오',
   festival: '대학축제', concert: '공연', overseas: '해외', ad: '광고', ambassador: '홍보대사', variety: '예능', birthday: '생일' };
 const ST_TXT = { verified: '✅ 공식·원본 확인', crossChecked: '✅ 여러 자료 교차 확인', secondarySource: '🔎 2차 자료', fan: '🔎 팬 자료',
@@ -55,14 +55,26 @@ const _fresh = fresh;
 fresh = function(){ return Object.assign(_fresh(), { cal: null }); };
 function newCal(mode){
   S = fresh(); S.started = true; S.mode = mode; S.v = 16;
-  S.cal = { date: START, slot: 0, seen: [], visits: {}, chShown: [], skipped: [], bdDone: [], log: [] };
+  S.cal = { date: START, slot: 0, seen: [], visits: {}, chShown: [], skipped: [], bdDone: [], log: [], late: [] };
   S.era = 'trainee'; S.on = ['minami']; S.bg = 'office';
   $('choices').hidden = true; $('cg').hidden = true; liveOff(); // 앞 장면의 선택지·그림이 남지 않게
   $('panel').hidden = true; drawBg(); hud(); openDay();
 }
 function curSlot(){ return SLOTS[S.cal.slot]; }
 function eventsAt(date, slot){ return timeline().filter(e => e.gameDate === date && (e.slot || 'pm') === slot); }
-function pendingAt(date, slot){ return eventsAt(date, slot).filter(e => !S.evDone.includes(e.id) && !S.cal.skipped.includes(e.id)); }
+/* v17.5: 실제 날짜로 옮긴 이벤트의 예전 자리. 예전 저장은 새 날짜가 이미 지났을 수 있어서, 아직 못 본 것만 '밀린 일정'으로 이어서 보여 줌 */
+const MOVED = { s3_radio: ['2025-03-12', 'eve'], s3_project326: ['2025-08-23', 'eve'], s4_driving1: ['2026-01-10', 'am'], s4_bear: ['2026-02-12', 'pm'], s5_redray: ['2026-03-07', 'am'],
+  s5_longdrive: ['2026-03-21', 'am'], s5_gyaru: ['2026-04-03', 'pm'], x26_kcon: ['2026-05-09', 'pm'], s6_mazerunner: ['2026-06-07', 'am'], x26_cu_model: ['2026-07-20', 'pm'],
+  s7_graduation: ['2026-08-22', 'am'], s8_announce: ['2026-12-01', 'pm'] };
+function carryMoved(){
+  if (S.cal.late) return;
+  const now = key(S.cal.date, curSlot());
+  S.cal.late = Object.keys(MOVED).filter(id => E.EV[id] && key(...MOVED[id]) >= now && key(E.EV[id].gameDate, E.EV[id].slot) < now && !S.evDone.includes(id) && !S.cal.skipped.includes(id));
+}
+function pendingAt(date, slot){
+  const late = date === S.cal.date && slot === curSlot() ? timeline().filter(e => (S.cal.late || []).includes(e.id)) : [];
+  return late.concat(eventsAt(date, slot)).filter(e => !S.evDone.includes(e.id) && !S.cal.skipped.includes(e.id));
+}
 function nextEvent(){
   const now = key(S.cal.date, curSlot());
   return timeline().find(e => key(e.gameDate, e.slot) >= now && !S.evDone.includes(e.id) && !S.cal.skipped.includes(e.id));
@@ -71,6 +83,7 @@ function nextEvent(){
 /* ---------- 하루 화면 (홈) ---------- */
 function openDay(){
   if (!S.cal) return;
+  carryMoved();
   const date = S.cal.date, slot = curSlot();
   S.era = eraAt(date); S.day = `${date.slice(0, 4)}.${date.slice(5, 7)}.${date.slice(8)} ${SLOT_NM[slot]}`;
   S.bg = slot === 'night' ? 'night' : date < DEBUT ? 'practice' : slot === 'am' ? 'practice' : 'dorm';
@@ -86,7 +99,7 @@ function openDay(){
   let main;
   if (ev.length){
     const e = ev[0], st = (e.source && e.source.status) || 'fictional';
-    main = `<div class="mcard"><b>📅 역사 일정 · ${esc(e.title)}</b><span class="fine">${ST_TXT[st] || ''} · ${CAT_NM[e.category] || '스토리'}</span>
+    main = `<div class="mcard"><b>📅 ${e.gameDate === date ? '역사 일정' : `밀린 일정 (${pretty(e.gameDate)})`} · ${esc(e.title)}</b><span class="fine">${ST_TXT[st] || ''} · ${CAT_NM[e.category] || '스토리'}</span>
       ${e.source && e.source.summary ? `<p class="fine">${esc(e.source.summary).slice(0, 140)}${e.source.summary.length > 140 ? '…' : ''}</p>` : ''}</div>
       <button class="go" id="calGo">▶ 일정 시작</button>`;
   } else if (bd){

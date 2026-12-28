@@ -3,8 +3,8 @@ RG_ADD([
   {
     "id": "s7_pretty", "date": "2026-07-08", "dateType": "real", "title": "Pretty Girl",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
-    "source": { "status": "verified", "urls": [{ "url": "https://en.wikipedia.org/wiki/Rescene", "label": "Pretty Girl 2026-07-08" }],
-      "summary": "2026년 7월 8일 Pretty Girl 발매. 향기 콘셉트는 자몽(팬 자료). 컴백 라이브와 명대사 월드컵 장면은 게임 창작." },
+    "source": { "status": "verified", "urls": [{ "url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 방송 목록 (나무위키)" }, { "url": "https://en.wikipedia.org/wiki/Rescene", "label": "Pretty Girl 2026-07-08" }],
+      "summary": "2026년 7월 8일 Pretty Girl 발매. 같은 날 다섯 명이 '안원잘부 명대사 월드컵' 라이브를 진행함(라이브 방송 목록, 기사). 향기 콘셉트는 자몽(팬 자료). 숙소와 회의 장면의 대사는 게임 창작." },
     "legacy": { "scene": "pretty" }, "rewards": { "items": ["Pretty Girl 향수 (자몽)"] }, "next": ["s7_firstwin"]
   },
   {
@@ -16,42 +16,44 @@ RG_ADD([
     "rewards": { "items": ["첫 1위 트로피 미니어처"], "fans": 5000, "flag": "firstWin" }, "next": ["s7_graduation"]
   },
   {
-    "id": "s7_graduation", "date": "2026 여름", "dateType": "virtual", "title": "운전연수 졸업식",
+    "id": "s7_graduation", "date": "2026-07-03", "dateType": "real", "title": "운전연수 졸업식",
     "cast": ["woni", "may"], "npcs": ["seonmin", "youngwoo"],
-    "source": { "status": "pending", "urls": [], "summary": "'나의 연수 아저씨' 졸업 회차는 아직 원본을 찾지 못함. 게임용 가상 장면이며 삼촌들 대사는 실제 발언이 아님." },
+    "source": { "status": "secondarySource", "urls": [{ "url": "https://isplus.com/article/view/isp202607040031", "label": "일간스포츠 · 운전연수 졸업식" }], "summary": "2026년 7월 3일 공개된 '나의 연수 아저씨' 졸업 회차. 음악방송 세트장처럼 꾸민 곳에서 깜짝 졸업식을 열고 손편지와 케이크를 전함(기사). 졸업 시험은 없었음. 삼촌들과 메이의 말은 게임 창작이며 실제 발언이 아님." },
     "requires": { "flags": ["driving1"] },
-    "bg": "geoje_town", "outfit": "casual", "bgm": "warm",
+    "bg": "stage", "outfit": "casual", "bgm": "warm",
     "script": [
-      { "on": ["woni", "seonmin", "youngwoo"], "t": "(검증 대기 소재 · 게임용 가상 장면) 연수장 주차장. 현수막에 '졸업을 축하합니다'." },
-      { "s": "seonmin", "e": "smile", "t": "(게임 속 대사) 원이야, 마지막 시험이다. 후진 주차 한 번에 성공하면 졸업!" },
-      { "s": "woni", "e": "think", "t": "백미러, 사이드미러, 그리고… 우이! 깜빡이!" },
-      { "t": "졸업 시험 · 후진 주차" },
+      { "on": ["woni"], "t": "음악방송 세트장. 연수 촬영인 줄 알고 온 원이가 두리번거린다." },
+      { "s": "woni", "e": "surprise", "t": "어? 오늘 운전하는 날 아니에요? 왜 무대가 있어요?" },
+      { "on": ["woni", "seonmin", "youngwoo"], "s": "seonmin", "e": "smile", "t": "(게임 속 대사) 원이야, 오늘은 운전 말고 졸업식이다!" },
+      { "s": "youngwoo", "e": "smile", "t": "(게임 속 대사) 케이크도 있고, 직접 쓴 편지도 있어." },
+      { "s": "woni", "e": "sad", "t": "편지요…? 잠깐만요, 저 지금 읽으면 울어요." },
+      { "t": "졸업식 · 편지를 받은 원이에게" },
       { "c": [
-        { "t": "천천히, 미러를 번갈아 보며", "fx": { "skill": 3, "trust": { "woni": 4 } }, "then": [{ "t": "차가 선 안에 반듯하게 멈췄다." }, { "s": "youngwoo", "e": "smile", "t": "(게임 속 대사) 합격! 이제 삼촌들 없이도 되겠네." }] },
-        { "t": "한 번 빼서 다시 맞추기", "fx": { "cond": 3, "trust": { "woni": 2 } }, "then": [{ "t": "두 번째 시도에 딱 맞게 들어갔다." }, { "s": "seonmin", "e": "smile", "t": "(게임 속 대사) 다시 맞추는 게 진짜 안전운전이야. 합격!" }] } ] },
-      { "on": ["woni", "may", "seonmin", "youngwoo"], "s": "may", "e": "smile", "t": "언니, 이제 저 멀미 안 하게 운전해 줘요. 차멀메이 졸업할래요." },
-      { "s": "woni", "e": "smile", "t": "삼촌들, 그동안 감사했습니다! 안전운전 할게요. 우이!" }
+        { "t": "\"지금 천천히 읽어 보자.\"", "fx": { "skill": 3, "trust": { "woni": 4 } }, "then": [{ "t": "원이는 한 줄씩 천천히 읽었다. 끝까지 읽는 데 한참이 걸렸다." }, { "s": "woni", "e": "sad", "t": "처음엔 시동도 못 걸었는데… 다 삼촌들 덕분이에요." }] },
+        { "t": "\"먼저 케이크 촛불부터 끄자.\"", "fx": { "cond": 3, "trust": { "woni": 2 } }, "then": [{ "s": "woni", "e": "smile", "t": "소원은… 무사고! 평생 무사고요!" }, { "s": "seonmin", "e": "smile", "t": "(게임 속 대사) 그게 제일 좋은 소원이다." }] } ] },
+      { "on": ["woni", "may"], "day": "그날 밤 · 숙소", "bg": "dorm", "s": "may", "e": "smile", "t": "언니, 졸업 축하해요. 이제 저 멀미 안 하게 운전해 줘요. 차멀메이도 졸업할래요." },
+      { "s": "woni", "e": "smile", "t": "맡겨 둬. 안전운전 할게. 우이!" }
     ],
     "rewards": { "items": ["운전연수 졸업장"], "flag": "graduated" }, "next": ["s7_busy"]
   },
   {
-    "id": "s7_busy", "date": "2026-06 ~ 09", "dateType": "real", "title": "바쁜 여름",
+    "id": "s7_busy", "date": "2026-06 ~ 10", "dateType": "real", "title": "바쁜 여름",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["dj"],
-    "source": { "status": "fan", "urls": [
+    "source": { "status": "secondarySource", "urls": [{ "url": "https://www.khan.co.kr/article/202610261359001/", "label": "경향신문 · 거제시 명예시민증" }, 
         { "url": "https://youtu.be/r0UJwMtX97I", "label": "모바일 축구 게임 광고 '거제 폭격기' (원본 영상)" },
         { "url": "https://geoje.go.kr/board/view.geoje?boardId=BBS_0000028&menuCd=DOM_000008902003004000&dataSid=306413707", "label": "거제시 (홍보대사·명예시민 관련)" } ],
-      "summary": "2026년 여름 광고 촬영 여러 건, 6/14 박명수의 라디오쇼 전화 연결, 7/22 배성재의 텐(리브·메이), 9/9 거제시 명예시민(팬 자료). 광고 브랜드는 게임에서 일반 이름으로 바꿈. 방송 대사는 게임 창작." },
+      "summary": "2026년 여름 광고 촬영 여러 건, 7월 배성재의 텐(리브·메이). 9월 9일 거제시 명예시민으로 정해졌고, 10월 24일 한화리조트 거제 벨버디어에서 다섯 명 모두 증서를 받음(기사). 광고 브랜드는 게임에서 일반 이름으로 바꿈. 방송 대사는 게임 창작." },
     "bg": "office", "outfit": "casual", "bgm": "bright",
     "script": [
       { "on": ["woni", "liv", "minami", "may", "zena"], "t": "여름 일정표가 빈칸 없이 꽉 찼다." },
-      { "s": "may", "e": "think", "t": "광고 촬영, 라디오, 그리고 9월엔 거제 명예시민. 정리하면 이래요." },
+      { "s": "may", "e": "think", "t": "광고 촬영, 라디오, 그리고 오늘 들어온 거제 소식까지. 정리하면 이래요." },
       { "day": "라디오 · 7월 밤", "bg": "recording", "on": ["liv", "may", "dj"], "s": "dj", "e": "normal", "t": "(게임 속 진행 멘트) 오늘은 리브 씨, 메이 씨 두 분이 왔습니다!" },
       { "s": "liv", "e": "smile", "t": "리트와 메트 출장 왔어요! 너도? 나도!" },
       { "s": "may", "e": "normal", "t": "오늘은 대본대로… 아마 안 될 거예요." },
       { "day": "광고 촬영장", "bg": "studio", "on": ["woni", "zena"], "outfit": "stage", "s": "woni", "e": "smile", "t": "(게임 속 가상 광고) 게임 광고에서 '거제 폭격기'래! 공 차는 장면만 열 번 찍었어." },
       { "s": "zena", "e": "smile", "t": "언니 슛 진짜 세예. 카메라 감독님이 놀랐어예." },
-      { "day": "9월 · 거제", "bg": "geoje_town", "on": ["woni"], "outfit": "geoje", "t": "거제시 명예시민증을 받는 날. 원이는 고향 사람들 앞에서 고개를 숙였다." },
-      { "s": "woni", "e": "sad", "t": "홍보대사에 명예시민까지… 거제의 딸, 더 열심히 할게요." }
+      { "day": "9월 9일 · 거제에서 온 소식", "bg": "office", "on": ["woni", "liv", "minami", "may", "zena"], "outfit": "casual", "t": "거제시 명예시민으로 정해졌다는 소식이 왔다. 원이만이 아니라 다섯 명 모두다. 증서는 10월 24일 거제에서 받는다." },
+      { "s": "woni", "e": "sad", "t": "홍보대사에 명예시민까지… 이제 우리 다섯 명 다 거제 사람이네." }
     ],
     "rewards": { "items": ["거제 명예시민증", "광고 촬영 대본"] }, "next": ["s7_pulse"]
   },

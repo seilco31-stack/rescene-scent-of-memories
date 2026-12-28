@@ -1,9 +1,9 @@
 /* 시즌 6 · 사투리 특집 · LOVE ATTACK 역주행 · 메이즈 러너 · 리트와 메트 · 홍보대사 */
 RG_ADD([
   {
-    "id": "s6_dialect", "date": "2026 봄", "dateType": "virtual", "title": "사투리 특집 · 경상도 연합",
+    "id": "s6_dialect", "date": "2026-05-29", "dateType": "real", "title": "사투리 특집 · 경상도 연합",
     "cast": ["woni", "zena", "minami"], "npcs": [],
-    "source": { "status": "pending", "urls": [], "summary": "원이(거제)와 제나(경주)가 경상도 출신이고, 안원잘부에서 사투리 콘텐츠가 있었다는 팬 자료. 이 회차 구성과 대사는 게임 창작." },
+    "source": { "status": "fan", "urls": [{ "url": "https://namu.wiki/w/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%EC%9B%90%EC%9D%B4%EC%9E%85%EB%8B%88%EB%8B%A4%EC%9E%98%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4", "label": "안원잘부 회차 목록 (나무위키)" }], "summary": "안원잘부 사투리 편은 2026년 5월 1일, 사투리 2편은 5월 29일 공개(나무위키 회차 목록). 원이는 거제, 제나는 경주 출신. 문제 풀이 구성과 대사는 게임 창작." },
     "bg": "ytstudio", "outfit": "casual", "bgm": "bright",
     "script": [
       { "on": ["woni", "zena", "minami"], "t": "[안원잘부] 오늘의 주제: 경상도 연합 사투리 특집!" },
@@ -22,28 +22,28 @@ RG_ADD([
     "rewards": { "items": ["경상도 연합 배지"] }, "next": ["s6_reverse"]
   },
   {
-    "id": "s6_reverse", "date": "2026-05", "dateType": "real", "title": "LOVE ATTACK 역주행",
+    "id": "s6_reverse", "date": "2026-05-27 ~ 07-08", "dateType": "real", "title": "LOVE ATTACK 역주행",
     "cast": ["woni"], "npcs": ["ceo"],
-    "source": { "status": "fan", "urls": [{ "url": "https://www.namu.moe/w/RESCENE/여담", "label": "2026년 LOVE ATTACK 차트 역주행 (팬 자료)" }],
-      "summary": "2024년 곡 LOVE ATTACK이 2026년 차트에 다시 올라 역주행했다는 팬 자료. 2026-07-26 인기가요 1위는 LOVE ATTACK으로 기록됨(회차 정리). 라이브 대사와 채팅은 게임 창작." },
+    "source": { "status": "secondarySource", "urls": [{ "url": "https://mobile.newsis.com/view/NISX20260707_0003699839", "label": "뉴시스 · LOVE ATTACK 역주행" }, { "url": "https://www.namu.moe/w/RESCENE/여담", "label": "2026년 LOVE ATTACK 차트 역주행 (팬 자료)" }],
+      "summary": "2024년 곡 LOVE ATTACK이 2026년 5월 27일 멜론 일간 차트에 다시 들고(98위), 6월 1일 톱100 28위, 7월 8일 톱100 1위까지 오름(기사). 6월 2일은 게임이 정한 날이고, 긴급 라이브와 채팅은 게임 창작." },
     "bg": "office", "outfit": "casual", "legacy": { "scene": "anwon", "from": "매니저님!! 안원잘부" },
     "rewards": { "items": ["역주행 차트 캡처 액자"] }, "next": ["s6_mazerunner"]
   },
   {
-    "id": "s6_mazerunner", "date": "2026", "dateType": "real", "title": "메이즈 러너",
+    "id": "s6_mazerunner", "date": "2026-06-05 촬영 · 06-20 공개", "dateType": "real", "title": "메이즈 러너",
     "cast": ["may", "woni"], "npcs": [],
-    "source": { "status": "fan", "urls": [{ "url": "https://youtu.be/GACUxFNJMsg", "label": "메이즈 러너 영상 (원본 링크, 재생 시간은 미기록)" }],
-      "summary": "LOVE ATTACK이 멜론 TOP 100에 다시 들면 거제에서 3.26km를 뛰겠다는 공약을 지켰다는 팬 자료. 이후 6.25km 러닝 콘텐츠도 있었다고 함. 함께 뛴 외부 인물은 게임에 넣지 않음. 장면 대사는 게임 창작." },
+    "source": { "status": "secondarySource", "urls": [{ "url": "https://www.mt.co.kr/entertainment/2026/06/21/2026062112517275319", "label": "머니투데이 · 3.26km 공약 이행" }, { "url": "https://youtu.be/GACUxFNJMsg", "label": "메이즈 러너 영상 (원본 링크, 재생 시간은 미기록)" }],
+      "summary": "LOVE ATTACK이 멜론 톱100에 들면 거제에서 3.26km를 완주하겠다는 메이의 공약. 2026년 6월 5일 거제에서 촬영, 6월 20일 공개. 기사에는 걸어서 완주했다고 나옴. 함께한 외부 인물은 게임에 넣지 않음. 대사는 게임 창작." },
     "bg": "geoje", "outfit": "practice", "bgm": "bright",
     "script": [
       { "on": ["may", "woni"], "t": "거제의 아침 바닷길. 메이가 운동화 끈을 묶는다." },
-      { "s": "may", "e": "normal", "t": "공약은 공약이에요. 멜론 TOP 100에 들면 3.26km. 우리 데뷔일 숫자예요." },
+      { "s": "may", "e": "normal", "t": "공약은 공약이에요. 멜론 톱100에 들면 3.26km 완주. 우리 데뷔일 숫자예요." },
       { "s": "woni", "e": "smile", "t": "거제 길은 내가 다 알아! 오르막은 저 모퉁이 하나뿐이야." },
-      { "t": "러닝 미션 · 페이스를 정하자" },
+      { "t": "완주 미션 · 걸음 속도를 정하자" },
       { "c": [
-        { "t": "\"처음엔 천천히, 끝까지 일정하게.\"", "fx": { "cond": 4, "trust": { "may": 4 } }, "then": [{ "s": "may", "e": "smile", "t": "계획대로 가면 지치지 않아요. 좋아요." }, { "t": "메이는 같은 속도로 끝까지 달렸다." }] },
-        { "t": "\"처음부터 전력 질주!\"", "fx": { "fans": 1500, "cond": -6 }, "then": [{ "s": "may", "e": "surprise", "t": "헉… 헉… 이건… 계획에 없던… 거예요." }, { "s": "woni", "e": "smile", "t": "그래도 완주! 메이 최고!" }] } ] },
-      { "s": "may", "e": "smile", "t": "다음엔 더 길게 뛰어 볼래요. 공약은 지키라고 있는 거니까요." }
+        { "t": "\"처음엔 천천히, 끝까지 일정하게.\"", "fx": { "cond": 4, "trust": { "may": 4 } }, "then": [{ "s": "may", "e": "smile", "t": "계획대로 가면 지치지 않아요. 좋아요." }, { "t": "메이는 같은 속도로 3.26km를 끝까지 걸었다." }] },
+        { "t": "\"처음부터 빠른 걸음으로!\"", "fx": { "fans": 1500, "cond": -6 }, "then": [{ "s": "may", "e": "surprise", "t": "헉… 헉… 이건… 계획에 없던… 거예요." }, { "s": "woni", "e": "smile", "t": "그래도 완주! 메이 최고!" }] } ] },
+      { "s": "may", "e": "smile", "t": "다음엔 더 멀리 가 볼래요. 공약은 지키라고 있는 거니까요." }
     ],
     "rewards": { "items": ["3.26km 완주 메달"], "flag": "mazerunner" }, "next": ["s6_litmet"]
   },
@@ -73,10 +73,10 @@ RG_ADD([
         { "url": "https://suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20260624100424916", "label": "수원시 홍보대사 2026-06-24 (수원시청)" },
         { "url": "https://gyeongju.go.kr/news/page.do?mnu_uid=1334&parm_bod_uid=323335&step=258", "label": "경주시 홍보대사 2026-06-26 (경주시청)" },
         { "url": "https://goyang.go.kr/news/user/bbs/BD_selectBbs.do?q_bbsCode=1090&q_bbscttSn=20260703150417624&q_estnColumn1=All", "label": "고양시 홍보대사 2026-07-02 (고양시청)" } ],
-      "summary": "2026년 6~7월 수원시(6/24), 경주시(6/26), 고양시(7/2) 홍보대사로 위촉됨 (각 시청 게시물). 위촉식 대사는 게임 창작." },
+      "summary": "2026년 수원시(6월 24일 발표), 경주시(6월 26일 위촉, 위촉식은 나중에 열기로 함), 고양시(7월 2일 위촉) 홍보대사가 됨(각 시청 게시물). 회의 장면과 대사는 게임 창작." },
     "bg": "office", "outfit": "casual", "bgm": "warm",
     "script": [
-      { "on": ["woni", "liv", "minami", "may", "zena"], "t": "6월 말. 일정표에 '홍보대사 위촉식'이 세 번이나 적혀 있다." },
+      { "on": ["woni", "liv", "minami", "may", "zena"], "t": "6월 말. 일정표에 '홍보대사'라는 말이 세 번이나 적혀 있다." },
       { "s": "may", "e": "think", "t": "6월 24일 수원, 26일 경주, 7월 2일 고양. 열흘 사이에 세 도시예요." },
       { "s": "woni", "e": "smile", "t": "거제까지 하면 네 도시! 우리 진짜 전국구 됐다." },
       { "c": [
@@ -89,10 +89,10 @@ RG_ADD([
     "id": "s6_silla", "date": "2026-06-26", "dateType": "real", "title": "신라공주",
     "cast": ["zena", "may"], "npcs": [],
     "source": { "status": "fan", "urls": [{ "url": "https://gyeongju.go.kr/news/page.do?mnu_uid=1334&parm_bod_uid=323335&step=258", "label": "경주시 홍보대사 위촉 (경주시청)" }],
-      "summary": "제나의 별명 '신라공주'는 팬 자료(경주 출신에서 유래). 경주시 홍보대사 위촉은 경주시청 게시물로 확인. 첨성대 장면은 게임 창작." },
+      "summary": "경주시 홍보대사 위촉은 2026년 6월 26일(경주시청 게시물). 위촉식은 그때 열리지 않고 나중에 하기로 함. 제나의 별명 '신라공주'는 팬 자료(경주 출신에서 유래). 첨성대 장면은 게임 창작." },
     "bg": "gyeongju", "outfit": "casual", "bgm": "warm",
     "script": [
-      { "on": ["zena", "may"], "t": "위촉식 다음 날, 경주. 첨성대 앞 잔디밭." },
+      { "on": ["zena", "may"], "t": "경주시 홍보대사가 됐다는 소식을 듣고 찾은 경주. 첨성대 앞 잔디밭." },
       { "s": "zena", "e": "smile", "t": "메이야, 여기가 내 고향이야. 어릴 때 여기서 자전거 탔어." },
       { "s": "may", "e": "smile", "t": "그래서 신라공주구나. 오늘은 공주님 가이드 따라갈게." },
       { "c": [

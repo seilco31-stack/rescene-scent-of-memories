@@ -226,15 +226,15 @@ RG_ADD([
   },
   {
     "id": "x25_poppop", "gameDate": "2025-06-07", "slot": "pm", "category": "overseas", "series": "us2025",
-    "date": "2025-06-07", "dateType": "real", "title": "LA 소식 (검증 대기)",
+    "date": "2025-06-07", "dateType": "virtual", "title": "미뤄진 LA 무대",
     "cast": ["may", "woni"], "npcs": [],
-    "source": { "status": "pending", "urls": [{ "url": "https://sports.khan.co.kr/article/202503241004003", "label": "스포츠경향 · 6월 7~8일 LA 'POP POP FEST' 라인업" }],
-      "summary": "2025년 3월 기사에 6월 7~8일 미국 LA 베니스 비치 'POP POP FEST' 라인업으로 소개됨. 실제 공연 여부·내용은 아직 확인 못 해 검증 대기. 장면은 소식만 다루는 게임 창작." },
+    "source": { "status": "secondarySource", "urls": [{ "url": "https://ameblo.jp/sukage0725/entry-12903514930.html", "label": "행사 연기 안내를 옮긴 글" }, { "url": "https://sports.khan.co.kr/article/202503241004003", "label": "스포츠경향 · 6월 7~8일 LA 'POP POP FEST' 라인업" }],
+      "summary": "6월 7~8일 미국 LA 베니스 비치 'POP POP FEST' 라인업에 올랐지만(2025년 3월 기사), 5월에 주최 측 사정으로 연기됨. 새 날짜와 공연 기록은 찾지 못해 공연 장면은 넣지 않음. 장면은 게임 창작." },
     "bg": "office", "outfit": "casual", "bgm": "warm",
     "script": [
-      { "s": "may", "e": "think", "t": "언니, 미국 LA 페스티벌 라인업에 우리 이름이 있대요." },
-      { "s": "woni", "e": "smile", "t": "미국까지?! 해외 지도에 점이 하나씩 늘어난다." },
-      { "t": "(이 이벤트는 실제 공연 기록을 확인하면 출국·공연 장면으로 확장될 예정이에요.)" }
+      { "s": "may", "e": "think", "t": "언니, 원래대로면 오늘 LA 페스티벌 무대에 서는 날이었어요. 행사가 미뤄졌지만요." },
+      { "s": "woni", "e": "smile", "t": "아쉽다. 그래도 미국에서 우리 이름을 불러 줬다는 거잖아. 다음에 꼭 가자." },
+      { "t": "메이는 해외 지도의 LA 자리에 점 대신 작은 동그라미를 그려 두었다." }
     ]
   },
   {

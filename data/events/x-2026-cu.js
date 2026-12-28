@@ -3,11 +3,11 @@
    CU는 실제 브랜드라 로고·광고 이미지는 쓰지 않고, 장소는 '편의점'으로 그림. */
 RG_ADD([
   {
-    "id": "x26_kcon", "gameDate": "2026-05-09", "slot": "pm", "category": "overseas", "series": "kcon2026",
+    "id": "x26_kcon", "gameDate": "2026-05-08", "slot": "pm", "category": "overseas", "series": "kcon2026",
     "date": "2026-05-08 ~ 10", "dateType": "real", "title": "다시 KCON JAPAN",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["fan"],
-    "source": { "status": "secondarySource", "urls": [{ "url": "https://x.com/RESCENEGLOBAL/status/2031880508985004098", "label": "KCON JAPAN 2026 X STAGE Showcase (5/8~10) 출연 공지 (팬 계정 게시물)" }],
-      "summary": "KCON JAPAN 2026(5월 8~10일) X STAGE 쇼케이스 출연(팬 계정 게시물, 공식 공지 교차 확인 필요). 무대 날짜·내용은 미확인이라 장면은 게임 창작. 1년 전 첫 KCON을 떠올리는 회상 장면." },
+    "source": { "status": "crossChecked", "urls": [{ "url": "https://www.topstarnews.net/news/articleView.html?idxno=16056978", "label": "톱스타뉴스 · KCON JAPAN 2026" }, { "url": "https://x.com/RESCENEGLOBAL/status/2031880508985004098", "label": "KCON JAPAN 2026 X STAGE Showcase (5/8~10) 출연 공지 (팬 계정 게시물)" }],
+      "summary": "KCON JAPAN 2026(5월 8~10일, 마쿠하리 멧세). 5월 8일 X STAGE 쇼케이스, 9일 프리쇼 무대에 오름(기사). 무대 뒤 장면과 대사는 게임 창작. 1년 전 첫 KCON을 떠올리는 회상 장면." },
     "bg": "concert", "outfit": "stage", "bgm": "stage",
     "script": [
       { "t": "1년 만에 다시 선 KCON JAPAN의 무대 뒤." },
@@ -24,11 +24,11 @@ RG_ADD([
     "rewards": { "items": ["KCON JAPAN 2026 출연자 패스 (게임 기념품)"], "fans": 2500 }
   },
   {
-    "id": "x26_cu_model", "gameDate": "2026-07-20", "slot": "pm", "category": "ad", "series": "cu",
-    "date": "2026-07", "dateType": "real", "title": "편의점에서 온 연락",
+    "id": "x26_cu_model", "gameDate": "2026-07-01", "slot": "pm", "category": "ad", "series": "cu",
+    "date": "2026-07-01", "dateType": "real", "title": "편의점에서 온 연락",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo", "brand"],
-    "source": { "status": "crossChecked", "urls": [{ "url": "https://news.tf.co.kr/read/economy/2365806.htm", "label": "더팩트 2026-09-15 · 7월 브랜드 전속 모델" }, { "url": "https://www.segye.com/newsView/20260921505204", "label": "세계일보 2026-09-21" }],
-      "summary": "2026년 7월 CU가 리센느를 브랜드 모델로 선정(여러 기사). 기사에는 '편의점 업계 최초로 K-팝 아이돌 그룹을 전속 모델로 발탁'이라는 설명이 있음. 정확한 일자와 연락받는 장면은 게임 창작." },
+    "source": { "status": "crossChecked", "urls": [{ "url": "https://www.insight.co.kr/news/561070", "label": "인사이트 · 브랜드 모델 발표" }, { "url": "https://news.tf.co.kr/read/economy/2365806.htm", "label": "더팩트 2026-09-15 · 7월 브랜드 전속 모델" }, { "url": "https://www.segye.com/newsView/20260921505204", "label": "세계일보 2026-09-21" }],
+      "summary": "2026년 7월 1일 CU가 리센느를 브랜드 모델로 발표(여러 기사). 연락받는 장면은 게임 창작." },
     "bg": "office", "outfit": "casual", "bgm": "bright", "cg": "cu_model",
     "script": [
       { "s": "ceo", "e": "smile", "t": "여러분, 편의점 브랜드 전속 모델 제안이 왔어요." },

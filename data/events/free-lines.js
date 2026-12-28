@@ -157,7 +157,7 @@ RG_LINES([
     { "t": "미나미는 하늘 사진을 열 장쯤 찍었다." } ] },
   { "id": "d_exercise_may", "act": "exercise", "who": ["may"], "from": "2024-03-26", "nodes": [
     { "s": "may", "e": "normal", "t": "오늘은 3킬로미터만 뛸게요. 페이스 일정하게." },
-    { "ifFlag": "mazerunner", "yes": [{ "s": "may", "e": "smile", "t": "거제에서 3.26킬로 뛴 뒤로 이 정도는 산책 같아요." }], "no": [{ "s": "may", "e": "sad", "t": "…2킬로에서 멈췄어요. 계획 수정할게요." }] } ] },
+    { "ifFlag": "mazerunner", "yes": [{ "s": "may", "e": "smile", "t": "거제에서 3.26킬로 걸은 뒤로 이 정도는 산책 같아요." }], "no": [{ "s": "may", "e": "sad", "t": "…2킬로에서 멈췄어요. 계획 수정할게요." }] } ] },
   { "id": "d_photo_minami_zena", "act": "photo", "who": ["minami", "zena"], "from": "2024-03-26", "nodes": [
     { "s": "minami", "e": "smile", "t": "제나, 이 각도! 고개 살짝, 브이는 볼 옆에! 갸루 포즈!" },
     { "s": "zena", "e": "surprise", "t": "언니, 이거 신라공주 포즈랑 너무 달라예!" },
