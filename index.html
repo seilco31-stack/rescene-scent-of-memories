@@ -735,7 +735,7 @@ function step(){
   if(n.endFinal){showFinal();return}
   if(n.sfx)SND.sfx(n.sfx);
   who=n.all?'all':n.s==='manager'?'me':(n.s||null);
-  if(n.all){drawStage(null,window.RG_POSE?RG_POSE(n.e||'smile',n.t):n.e,true);say('리센느',n.t,'#8a5cd6');return}
+  if(n.all){drawStage(null,window.RG_POSE?RG_POSE(n.e||'smile',n.t):n.e,true);say(S.on.filter(x=>MEM.includes(x)).length<MEM.length?'다 같이':'리센느',n.t,'#8a5cd6');return}
   if(n.s==='manager'){drawStage();say('나 (매니저)',n.t,'#4b5566');return}
   if(n.s){drawStage(n.s,window.RG_POSE?RG_POSE(n.e,n.t):n.e);say(CH[n.s].name,n.t,CH[n.s].color);return}
   if(n.t){drawStage();say(null,n.t,null,true);return}
@@ -910,34 +910,40 @@ const TBD={
   may:{door:'메이가 연습 일지를 들고 돌아오자, 거울 앞에 연습생들이 일렬로 서 있었다.',react:'이건… 일지에 없던 일정인데요? 근데 제일 좋은 일정이에요.',end:'오늘 날짜는 일지 맨 위에 크게 적어 둘게요. 생일 연습생 메이, 출석!'},
   zena:{door:'"언니들 어데 갔노…" 하며 들어온 제나. 연습실 불이 꺼지고 작은 초 하나가 켜졌다.',react:'아 진짜, 이거 반칙 아이가! 나 울면 연습 못 한다!',end:'경주에서 올라와서 처음 맞는 생일인데, 하나도 안 외롭다. 진짜 고마워요.'},
 };
+/* 생일 당일 기준: 그때 있던 멤버, 그 시기에 맞는 말 (data/events/birthday-lines.js 의 early·trainee) */
+const bdDate=()=>S.cal&&S.cal.date||'';
+const bdNow=()=>{const d=bdDate();return d&&window.RG_CAL?MEM.filter(x=>RG_CAL.JOIN[x]<=d):MEM.slice()};
+function bdx(m,trainee){const B=window.RG_BDAY||{},d=bdDate(),e=(B.early||{})[m],t=(B.trainee||{})[m];return Object.assign({},BDX[m],e&&d&&d<e.until?e:{},trainee&&t?t:{})}
 function bdParty(m,trainee){
-  const p=bdPal(m),o=MEM.filter(x=>x!==m),eld=m==='woni'?'liv':'woni';
-  const yo=o.find(x=>x!==eld&&x!==p)||p;
+  /* v17.6.1: 그날 회사에 있던 멤버만 나옴 */
+  const now=bdNow(),X=bdx(m,trainee),o=now.filter(x=>x!==m);
+  const p=o.includes(bdPal(m))?bdPal(m):o[o.length-1],eld=o.find(x=>x===(m==='woni'?'liv':'woni'))||o.find(x=>x!==p)||p;
+  const yo=o.find(x=>x!==eld&&x!==p);
   const sd=bdSeed(),T=trainee?TBD[m]:null;
   return [
     {bg:trainee?'night':'dorm',on:o},
     {t:trainee?`${BD[m]}, ${nm(m)}의 생일. 연습이 끝난 밤, ${nm(m)}가 탈의실에 간 사이 연습생들이 몰래 모였다. 편의점 케이크 하나가 전부지만 다들 진지하다.`:`${BD[m]}, 오늘은 ${nm(m)}의 생일. ${nm(m)}가 스케줄 정리하러 나간 사이, 멤버들이 숙소 거실에 모였다.`},
     {s:eld,e:'smile',t:bdv(BDV.plan,sd)(refOf(eld,p),p)},
     {s:p,e:'smile',t:bdv(BDV.pal,sd,1)(refOf(p,m))},
-    {s:yo,e:'smile',t:trainee?BDV.tdeco[MEM.indexOf(m)%BDV.tdeco.length]:bdv(BDV.deco,sd,2)},
-    {t:(T?T.door:(BDX[m].door||'철컥, 문 열리는 소리. 불이 꺼졌다.'))},
-    {on:MEM,all:true,e:'smile',cg:`birthday_${m}|birthday`,t:bdv([`생일 축하합니다~ 생일 축하합니다~ 사랑하는 우리 ${nm(m)}~ 🎂`,`해피 버스데이 투 유~ 해피 버스데이 디어 ${nm(m)}~ 🎂`,`(박자가 하나도 안 맞는 생일 노래) …사랑하는 우리 ${nm(m)}~ 🎂`],sd)},
-    {s:m,e:'surprise',t:(T?T.react:(BDX[m].react||'뭐야 뭐야! 다들 언제 준비했어?!'))},
-    ...(trainee?[]:[{t:BDX[m].funny}]),
+    ...(yo?[{s:yo,e:'smile',t:trainee?BDV.tdeco[MEM.indexOf(m)%BDV.tdeco.length]:bdv(BDV.deco,sd,2)}]:[]),
+    {t:(T?T.door:(X.door||'철컥, 문 열리는 소리. 불이 꺼졌다.'))},
+    {on:now,all:true,e:'smile',cg:`birthday_${m}|birthday`,t:bdv([`생일 축하합니다~ 생일 축하합니다~ 사랑하는 우리 ${nm(m)}~ 🎂`,`해피 버스데이 투 유~ 해피 버스데이 디어 ${nm(m)}~ 🎂`,`(박자가 하나도 안 맞는 생일 노래) …사랑하는 우리 ${nm(m)}~ 🎂`],sd)},
+    {s:m,e:'surprise',t:(T?T.react:(X.react||'뭐야 뭐야! 다들 언제 준비했어?!'))},
+    ...(trainee?[]:[{t:X.funny}]),
     {c:[
-      {t:`"${BDX[m].gift}" 선물 건네기 (매니저 선물)`,fx:{trust:{[m]:6}},then:[{s:m,e:'smile',t:(BDX[m].giftThanks||'매니저님까지… 이거 진짜 저 주는 거예요? 아껴서 오래 쓸게요!')}]},
-      {t:'"멤버들 롤링페이퍼 읽어 주자"',fx:{trustAll:2,team:5},then:[{s:p,e:'smile',t:`"${callOf(p,m)}, 늘 옆에 있어 줘서 고마워. 내년에도, 내후년에도 같이 축하하자."`},{s:m,e:'sad',t:bdv(BDV.tear,sd,3)}]},
-      {t:'"소원 빌고 촛불 끄자!"',fx:{trust:{[m]:3},cond:5},then:[{s:m,e:'smile',t:`소원은… ${BDX[m].wish}`},{sfx:'trust',t:bdv(BDV.candle,sd)}]},
+      {t:`"${X.gift}" 선물 건네기 (매니저 선물)`,fx:{trust:{[m]:6}},then:[{s:m,e:'smile',t:(X.giftThanks||'매니저님까지… 이거 진짜 저 주는 거예요? 아껴서 오래 쓸게요!')}]},
+      {t:trainee?'"다 같이 쓴 롤링페이퍼 읽어 주자"':'"멤버들 롤링페이퍼 읽어 주자"',fx:{trust:Object.fromEntries(now.map(x=>[x,2])),team:5},then:[{s:p,e:'smile',t:`"${callOf(p,m)}, 늘 옆에 있어 줘서 고마워. 내년에도, 내후년에도 같이 축하하자."`},{s:m,e:'sad',t:bdv(BDV.tear,sd,3)}]},
+      {t:'"소원 빌고 촛불 끄자!"',fx:{trust:{[m]:3},cond:5},then:[{s:m,e:'smile',t:`소원은… ${X.wish}`},{sfx:'trust',t:bdv(BDV.candle,sd)}]},
     ]},
-    {s:m,e:'smile',t:(T?T.end:(BDX[m].end||'오늘 진짜 최고의 생일이야. 다들 고마워!'))},
+    {s:m,e:'smile',t:(T?T.end:(X.end||'오늘 진짜 최고의 생일이야. 다들 고마워!'))},
   ];
 }
 function bdLive(m){
-  const p=bdPal(m),sd=bdSeed();
+  const X=bdx(m),p=bdPal(m),sd=bdSeed();
   return [
     {bg:'dorm',on:[m],liveOn:{title:`🎂 ${nm(m)} 생일 라이브`,viewers:3000+Math.floor(S.fans/8),topic:'bday'},chat:[`리마인: ${nm(m)} 생일 축하해!!🎂`,'별빛: 0시 땡 하자마자 들어옴','하루: HBD🎉🎉']},
-    {s:m,e:'smile',t:(BDX[m].liveHi||'리마인 안녕! 오늘 제 생일이라 기습으로 켰어요~ 다들 축하해 주러 온 거 맞죠?')},
-    {s:m,e:'surprise',chat:['소나기: 생일카페 다녀왔어요!','리마인: 태어나 줘서 고마워ㅠㅠ'],t:(BDX[m].liveFast||'와, 댓글 너무 빨라서 못 읽겠어! 천천히, 천천히~')},
+    {s:m,e:'smile',t:(X.liveHi||'리마인 안녕! 오늘 제 생일이라 기습으로 켰어요~ 다들 축하해 주러 온 거 맞죠?')},
+    {s:m,e:'surprise',chat:['소나기: 생일카페 다녀왔어요!','리마인: 태어나 줘서 고마워ㅠㅠ'],t:(X.liveFast||'와, 댓글 너무 빨라서 못 읽겠어! 천천히, 천천히~')},
     {c:[
       {t:'"멤버들을 몰래 들여보내자" (매니저 사인)',fx:{fans:1500,trust:{[m]:3,[p]:2}},then:[
         {on:[m,p],s:p,e:'smile',chat:['노을: 헐 누구 들어옴?!','리마인: 멤버 등장ㅋㅋㅋ'],t:`${callOf(p,m)}, 생일 축하해! 케이크 배달 왔습니다~`},
@@ -947,23 +953,23 @@ function bdLive(m){
         {s:m,e:'smile',t:bdv(BDV.wishRead,sd)},
         {s:m,e:'sad',chat:['리마인: 아프지 말고 행복하자','봄비: 늘 지금처럼만 웃어 줘'],t:bdv(BDV.wishFeel,sd,1)}]},
     ]},
-    {s:m,e:'smile',t:`올해 소원은요, ${BDX[m].wish}`},
-    {liveOff:true,t:(BDX[m].liveEnd||'라이브가 끝난 뒤에도 생일 축하 해시태그가 한참 동안 실시간 트렌드에 머물렀다.')},
+    {s:m,e:'smile',t:`올해 소원은요, ${X.wish}`},
+    {liveOff:true,t:(X.liveEnd||'라이브가 끝난 뒤에도 생일 축하 해시태그가 한참 동안 실시간 트렌드에 머물렀다.')},
   ];
 }
 function bdCafe(m){
-  const p=bdPal(m),sd=bdSeed();
+  const X=bdx(m),p=bdPal(m),sd=bdSeed();
   return [
     {bg:'cafe',on:[m,p]},
     {t:`팬들이 ${nm(m)}의 생일을 맞아 연 생일카페. 컵홀더와 포스터마다 ${nm(m)}의 사진이 가득하다. 모자와 마스크로 꽁꽁 가리고 ${nm(p)}와 함께 찾아왔다.`},
-    {s:m,e:'surprise',t:(BDX[m].cafeWow||'헐, 컵홀더에 내 얼굴이… 너무 부끄러운데 너무 좋다!')},
+    {s:m,e:'surprise',t:(X.cafeWow||'헐, 컵홀더에 내 얼굴이… 너무 부끄러운데 너무 좋다!')},
     {s:p,e:'smile',t:`${callOf(p,m)}, 저기 포토존도 있어! 같이 찍자.`},
     {c:[
       {t:'"방명록에 몰래 손편지 남기기"',fx:{trust:{[m]:4},fans:800},then:[{s:m,e:'smile',t:bdv(['"리마인 덕분에 행복한 생일이에요. 고마워요!" …이렇게 쓰면 될까?','"오늘 여기 다녀간 거 비밀이에요. 근데 고마운 건 비밀 아니에요!" 어때?','"컵홀더 하나 가져가요. 대신 무대로 갚을게요." 이렇게 쓸래.'],sd)},{t:bdv(['다음 날, 방명록 사진이 SNS에 퍼졌다. "진짜 다녀갔다고?!"','며칠 뒤, 카페 운영 팬이 방명록 사진을 올렸다. 댓글이 끝없이 달렸다.','방명록 한쪽의 짧은 손글씨는 그 주 내내 팬들 사이에서 이야기됐다.'],sd,1)}]},
       {t:'"카페에 있는 팬들에게 깜짝 인사하기"',fx:{fans:1500,trust:{[m]:3},cond:-3},then:[{t:bdv(BDV.cafeHush,sd)},{s:m,e:'smile',t:bdv(BDV.cafeHi,sd,1)}]},
       {t:'"컵홀더 멤버 수만큼 챙겨 가기"',fx:{team:4,trust:{[p]:3}},then:[{s:p,e:'smile',t:bdv(['내 생일 때도 이렇게 같이 와 줘야 돼! 약속!','컵홀더 하나는 내 거다? 내가 먼저 찜했어.','이거 다섯 개 모으면 우리 숙소 컵 세트 완성이다!'],sd)},{s:m,e:'smile',t:bdv(['당연하지. 숙소 냉장고에 다섯 개 다 붙여 놓자.','좋아, 숙소 가서 다 같이 나눠 갖자.','하나도 안 구겨지게 가방 맨 위에 넣어야지.'],sd)}]},
     ]},
-    {s:m,e:'smile',t:(BDX[m].cafeEnd||'오늘 받은 사랑, 무대에서 다 갚을게요.')},
+    {s:m,e:'smile',t:(X.cafeEnd||'오늘 받은 사랑, 무대에서 다 갚을게요.')},
   ];
 }
 function openBday(m,p){

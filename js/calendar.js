@@ -11,7 +11,7 @@
 const E = window.RG_ENGINE, META = RGX.META;
 const SLOTS = ['am', 'pm', 'eve', 'night'], SLOT_NM = { am: '오전', pm: '오후', eve: '저녁', night: '심야' };
 const SLOT_IC = { am: '🌤', pm: '☀️', eve: '🌇', night: '🌙' };
-const START = '2022-09-01', VERSION = '17.6';
+const START = '2022-09-01', VERSION = '17.6.1';
 const CAT_NM = { story: '스토리', album: '앨범', live: '라이브', content: '콘텐츠', anwon: '안원잘부', driving: '운전연수', radio: '라디오',
   festival: '대학축제', concert: '공연', overseas: '해외', ad: '광고', ambassador: '홍보대사', variety: '예능', birthday: '생일' };
 const ST_TXT = { verified: '✅ 공식·원본 확인', crossChecked: '✅ 여러 자료 교차 확인', secondarySource: '🔎 2차 자료', fan: '🔎 팬 자료',
@@ -171,7 +171,12 @@ function runBirthday(m){
   S.cal.bdDone.push(yr + m);
   S.cal.bdType = S.cal.bdType || {}; const used = S.cal.bdType[m] = S.cal.bdType[m] || [];
   const B = window.RG_BDAY || {}; if (B.more) Object.keys(B.more).forEach(k => Object.assign(BDX[k], B.more[k]));
-  const left = (trainee ? ['party'] : ['party', 'live', 'cafe']).filter(k => !used.includes(k));
+  /* v17.6.1: 아직 혼자이던 때(2022년 미나미)는 매니저와 대표가 축하하는 장면. 연습생 때는 해마다 파티를 볼 수 있게 함 */
+  if (members(S.cal.date).length === 1 && B.solo && B.solo[m]){
+    S.queue = [{ day: `연습생 · ${yr}년 · 🎂 ${CH[m].name} 생일` }, ...JSON.parse(JSON.stringify(B.solo[m])), { ext: 'calNext' }];
+    $('panel').hidden = true; step(); return;
+  }
+  const left = trainee ? ['party'] : ['party', 'live', 'cafe'].filter(k => !used.includes(k));
   if (!left.length){
     // 세 가지 생일 장면을 다 봤으면, 그해에만 있는 짧은 생일 장면
     const line = B.years && B.years[m] && B.years[m][yr];
@@ -184,7 +189,7 @@ function runBirthday(m){
   openBday(m, { label: (trainee ? '연습생 · ' : '') + yr + '년' });
   $('sheet').querySelectorAll('.card').forEach(b => {
     if (!left.includes(b.dataset.k)){ b.disabled = true; b.style.opacity = .45; b.querySelector('span').textContent = '지난 생일에 했어요'; return; }
-    const h = b.onclick; b.onclick = () => { used.push(b.dataset.k); h(); const i = S.queue.findIndex(n => n.pick); if (i >= 0) S.queue.splice(i, 1, { ext: 'calNext' }); };
+    const h = b.onclick; b.onclick = () => { used.includes(b.dataset.k) || used.push(b.dataset.k); h(); const i = S.queue.findIndex(n => n.pick); if (i >= 0) S.queue.splice(i, 1, { ext: 'calNext' }); };
   });
 }
 
