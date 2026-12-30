@@ -201,9 +201,9 @@ E.whenReady(() => {
 const HB = [{ k: 'bean', n: '달빛 단팥', i: '🫘' }, { k: 'veg', n: '초록 야채', i: '🥬' }, { k: 'pizza', n: '노을 피자', i: '🍕' }];
 const SLOTS = [{ k: 'top', n: '윗칸', d: '어른 눈높이' }, { k: 'mid', n: '가운데 칸', d: '계산대 옆, 제일 잘 보이는 자리' }, { k: 'low', n: '아랫칸', d: '아이 눈높이' }];
 const CASES = [
-  { ans: { bean: 'low', veg: 'top', pizza: 'mid' }, hints: ['원이: 아이들은 달콤한 걸 제일 먼저 찾더라. 손 닿는 데 있으면 좋겠어.', '메이: 퇴근길 어른들은 든든한 야채를 고르세요. 눈높이가 맞아야 해요.', '제나: 처음 보는 맛은 제일 잘 보이는 데 둬야지예.'] },
+  { ans: { bean: 'low', veg: 'top', pizza: 'mid' }, hints: ['원이: 아이들은 달콤한 걸 제일 먼저 찾더라. 손 닿는 데 있으면 좋겠어.', '메이: 퇴근길 어른들은 든든한 야채를 고르세요. 눈높이가 맞아야 해요.', '제나: 처음 보는 맛은 제일 잘 보이는 데 둬야죠.'] },
   { ans: { bean: 'mid', veg: 'low', pizza: 'top' }, hints: ['리브: 호빵 하면 단팥이지! 제일 잘 보이는 자리는 단팥. 너도 그렇게 생각하지? 나도!', '미나미: 야채는 아이들이 고르기 쉽게 낮은 데 두면 좋겠어요. 편식 탈출!', '원이: 피자 맛은 어른들이 야식으로 찾을 것 같아. 눈높이에.'] },
-  { ans: { bean: 'top', veg: 'mid', pizza: 'low' }, hints: ['메이: 통계상 단팥은 어른 손님이 많이 사세요. 윗칸이 맞아요.', '제나: 피자 맛은 아이들이 제일 좋아합니더. 손 닿는 아랫칸에예.', '리브: 그럼 계산대 옆엔 야채! 줄 서 있다가 하나 더 집게.'] }
+  { ans: { bean: 'top', veg: 'mid', pizza: 'low' }, hints: ['메이: 통계상 단팥은 어른 손님이 많이 사세요. 윗칸이 맞아요.', '제나: 피자 맛은 아이들이 제일 좋아한다 아입니까. 손 닿는 아랫칸이요.', '리브: 그럼 계산대 옆엔 야채! 줄 서 있다가 하나 더 집게.'] }
 ];
 const game = document.createElement('div'); game.id = 'hbGame'; game.hidden = true; document.body.appendChild(game);
 function openHoppang(done){
@@ -234,7 +234,7 @@ E.H.hoppang = () => {
   openHoppang(r => {
     const replay = (typeof S !== 'undefined' && !!S && !!S.replay);
     if (!replay){ S.fans += 300 * r.score; grantSp(r.card); if (typeof hud === 'function') hud(); }
-    const line = r.score === 3 ? { s: 'zena', e: 'smile', t: '세 칸 다 맞았네예! 매니저님, 진열에 소질 있습니더.' }
+    const line = r.score === 3 ? { s: 'zena', e: 'smile', t: '와, 세 칸 다 맞았다! 매니저님, 진열에 소질 있으시네요.' }
       : r.score > 0 ? { s: 'woni', e: 'smile', t: `${r.score}칸 맞았어요. 따끈할 때 놓은 게 제일 중요하죠!` }
       : { s: 'liv', e: 'surprise', t: '하나도 안 맞았어?! 괜찮아, 김은 제일 예쁘게 났어. 너도 봤지? 나도!' };
     S.queue.unshift({ t: `진열 결과: 세 칸 중 ${r.score}칸.${replay ? ' (다시보기라 보상은 그대로예요)' : ''}` }, line);

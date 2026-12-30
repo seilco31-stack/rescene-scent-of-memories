@@ -97,16 +97,16 @@ window.RG = {
   CHANNEL: { name: '안녕하세요원이입니다잘부탁드립니다 (안원잘부)', url: 'https://www.youtube.com/@helloiamwoninicetomeetyou', tag: 'fan' },
   OFFICIAL_CHANNEL: 'https://www.youtube.com/@RESCENE_official',
 
-  /* 실제 제목이 확인된 안원잘부 영상 (방송노트 표 기준, 업로드 날짜는 미확인)
+  /* 실제 제목이 확인된 안원잘부 영상 (방송노트 표 기준, 상황은 2026-12-30에 영상 자막으로 확인, 대사는 게임 창작)
      게임 속 내용은 제목을 바탕으로 한 게임용 재구성이에요. */
   EPISODES: [
     { id: 'bear',    title: '원이의 팁 - 곰 대처법',            cast: ['woni'],                     outfit: 'casual', bg: 'ytstudio' },
-    { id: 'yankee',  title: '양키의 하루 배워보기',              cast: ['woni', 'minami'],           outfit: 'casual', bg: 'ytstudio' },
+    { id: 'yankee',  title: '양키의 하루 배워보기',              cast: ['woni', 'minami'],           outfit: 'casual', bg: 'restaurant' },
     { id: 'yaho',    title: "진짜 '야호' 하는지 물어봤습니다",    cast: ['woni', 'minami'],           outfit: 'casual', bg: 'overseas_city' },
     { id: 'comment', title: '갑자기 떡상해서 찍는 댓글읽기',      cast: ['liv', 'may'],               outfit: 'casual', bg: 'ytstudio' },
-    { id: 'wearere', title: '저희도 리센느입니다...',            cast: ['liv', 'may'],               outfit: 'casual', bg: 'ytstudio' },
+    { id: 'wearere', title: '저희도 리센느입니다...',            cast: ['liv', 'may'],               outfit: 'casual', bg: 'cafe' },
     { id: 'minami1', title: '미나미의 본모습',                  cast: ['minami', 'woni'],           outfit: 'casual', bg: 'dorm' },
-    { id: 'minami2', title: '미나미의 뿌리를 찾아서',            cast: ['minami', 'woni'],           outfit: 'japan',  bg: 'chiba' },
+    { id: 'minami2', title: '미나미의 뿌리를 찾아서',            cast: ['minami', 'woni'],           outfit: 'japan',  bg: 'park' },
     { id: 'gyeongju',title: '경주에서 올라온 아이돌',            cast: ['zena', 'woni'],             outfit: 'silla',  bg: 'gyeongju' },
     { id: 'unaired', title: '안원잘부 미방분',                  cast: ['woni', 'minami', 'zena'],   outfit: 'casual', bg: 'ytstudio' },
   ],
