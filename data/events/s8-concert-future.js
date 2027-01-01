@@ -71,7 +71,7 @@ RG_ADD([
     "rewards": { "items": ["NOTES 콘서트 응원봉"], "flag": "concertDone" }, "next": ["s8_epilogue"]
   },
   {
-    "id": "s8_epilogue", "date": "2027 이후", "dateType": "future", "title": "SCENT OF MEMORIES",
+    "id": "s8_epilogue", "cg": "epilogue", "date": "2027 이후", "dateType": "future", "title": "SCENT OF MEMORIES",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": [],
     "source": { "status": "future", "urls": [], "summary": "가상 엔딩. 선택과 수치에 따라 엔딩이 달라짐." },
     "bg": "dorm", "outfit": "pajama", "bgm": "night",

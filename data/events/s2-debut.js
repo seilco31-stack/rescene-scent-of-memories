@@ -1,7 +1,7 @@
 /* 시즌 2 · 데뷔 (YoYo · UhUh · LOVE ATTACK · 자체 예능) */
 RG_ADD([
   {
-    "id": "s2_yoyo", "date": "2024-02-29", "dateType": "real", "title": "YoYo 선공개",
+    "id": "s2_yoyo", "cg": "yoyo", "date": "2024-02-29", "dateType": "real", "title": "YoYo 선공개",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
     "source": { "status": "verified", "urls": [{ "url": "https://en.wikipedia.org/wiki/Rescene", "label": "Yoyo 선공개 2024-02-29" }],
       "summary": "2024년 2월 29일 선공개 싱글 Yoyo 공개." },

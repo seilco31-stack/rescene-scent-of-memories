@@ -1,7 +1,7 @@
 /* 시즌 7 · Pretty Girl · 첫 1위 · 운전연수 졸업식 · 바쁜 여름 · PULSE */
 RG_ADD([
   {
-    "id": "s7_pretty", "date": "2026-07-08", "dateType": "real", "title": "Pretty Girl",
+    "id": "s7_pretty", "cg": "prettygirl", "date": "2026-07-08", "dateType": "real", "title": "Pretty Girl",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
     "source": { "status": "verified", "urls": [{ "url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 방송 목록 (나무위키)" }, { "url": "https://en.wikipedia.org/wiki/Rescene", "label": "Pretty Girl 2026-07-08" }],
       "summary": "2026년 7월 8일 Pretty Girl 발매. 같은 날 다섯 명이 '안원잘부 명대사 월드컵' 라이브를 진행함(라이브 방송 목록, 기사). 향기 콘셉트는 자몽(팬 자료). 숙소와 회의 장면의 대사는 게임 창작." },

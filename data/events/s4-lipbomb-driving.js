@@ -76,7 +76,7 @@ RG_ADD([
     "rewards": { "items": ["안전운전 배지"], "flag": "driving2" }, "next": ["s4_anwon_start"]
   },
   {
-    "id": "s4_anwon_start", "date": "2026-02-04", "dateType": "real", "title": "안원잘부, 시작",
+    "id": "s4_anwon_start", "cg": "anwon_start", "date": "2026-02-04", "dateType": "real", "title": "안원잘부, 시작",
     "cast": ["woni"], "npcs": ["ceo"],
     "source": { "status": "fan", "urls": [{ "url": "https://namu.wiki/w/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%EC%9B%90%EC%9D%B4%EC%9E%85%EB%8B%88%EB%8B%A4%EC%9E%98%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4", "label": "채널 개설일과 회차 목록 (나무위키)" }, { "url": "https://www.youtube.com/@helloiamwoninicetomeetyou", "label": "안원잘부 채널" }, { "url": "https://bangsongnote.com/info/rescene-woni-youtube-guide/", "label": "안원잘부 회차 정리" }],
       "summary": "원이의 개인 채널 '안녕하세요원이입니다잘부탁드립니다'. 2026년 2월 4일 개설(나무위키). 채널 이름을 정하는 회의 장면은 게임 창작." },

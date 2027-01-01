@@ -29,6 +29,8 @@ const SHIPPED = new Set([
   /* v17.2 배경 15곳 · 주요 장면 그림 22장 (자체 제작) */
   'dorm','office','practice','backstage','cafe','concert','stage','studio','recording','ytstudio','geoje','geoje_town','gyeongju','night','practice_night'].map(k => `art/bg_${k}.webp`),
   ...['first_meet','debut_team','debut','loveattack','firstwin','party','geoje','litmet','gyaru_live','gyaru_class','departure','overseas_stage','return_home','festival_singalong','cu_model','cu_release','concert','pulse',
+  /* v17.7 장면 그림 8장 (ChatGPT로 그림) */
+  'yoyo','dejavu','project326','anwon_start','runaway','reverse','prettygirl','epilogue',
   'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
 let redrawT = null;
@@ -320,7 +322,7 @@ function bindMenu(){
   B.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => { closeMenu(); const r = REPLAY[b.dataset.replay]; S = fresh(); S.started = true; S.replay = true; S.trust = { woni:60, liv:60, minami:60, may:60, zena:60 }; S.skill = 70; S.fans = r[1]; $('panel').hidden = true; load(r[0]); });
 }
 const REPLAY = { trainee:['prologue',300], uhuh:['debut',3000], loveattack:['loveattack',8000], glowup:['glowup',9000], dejavu:['dejavu',10000], lipbomb:['lipbomb',11000], runaway:['runaway',12000], prettygirl:['pretty',60000], pulse:['pulse',90000] };
-const ERA_CG = { trainee:'debut_team', uhuh:'debut', loveattack:'loveattack', prettygirl:'firstwin', pulse:'pulse' };
+const ERA_CG = { trainee:'debut_team', uhuh:'debut', loveattack:'loveattack', dejavu:'dejavu', runaway:'runaway', prettygirl:'firstwin', pulse:'pulse' };
 function playSide(nodes){
   S = fresh(); S.started = true; S.replay = true; S.era = 'runaway'; S.fans = 60000; S.trust = { woni:60, liv:60, minami:60, may:60, zena:60 };
   $('panel').hidden = true; S.queue = [...nodes, { ext:'toTitle' }]; step();

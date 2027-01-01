@@ -49,13 +49,13 @@ RG_ADD([
     "rewards": { "items": ["ON AIR 스티커"] }, "next": ["s3_dejavu"]
   },
   {
-    "id": "s3_dejavu", "date": "2025-07-02", "dateType": "real", "title": "Dearest · Deja Vu",
+    "id": "s3_dejavu", "cg": "dejavu", "date": "2025-07-02", "dateType": "real", "title": "Dearest · Deja Vu",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
     "source": { "status": "verified", "urls": [{ "url": "https://en.wikipedia.org/wiki/Rescene", "label": "Dearest 2025-07-02" }], "summary": "2025년 7월 2일 싱글 앨범 Dearest, 리드곡 Deja Vu." },
     "legacy": { "scene": "dejavu" }, "rewards": { "items": ["Dearest 향수 (비에 젖은 풀잎)"] }, "next": ["s3_project326"]
   },
   {
-    "id": "s3_project326", "date": "2025-08-09", "dateType": "real", "title": "PROJECT 326",
+    "id": "s3_project326", "cg": "project326", "date": "2025-08-09", "dateType": "real", "title": "PROJECT 326",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["fan"],
     "source": { "status": "secondarySource", "urls": [{ "url": "https://sports.khan.co.kr/article/202508110820013", "label": "스포츠경향 · 팬콘서트 Project 326" }, { "url": "https://reminder.io.kr/rescene/", "label": "2025 FAN-CON 'Project 326' 예매 일정 (팬 앱)" }],
       "summary": "2025년 8월 9일 오후 2시 성신여자대학교 운정그린캠퍼스 대강당에서 연 팬콘서트 'Project 326'(기사). 코너와 대사는 게임 창작." },

@@ -65,7 +65,7 @@ RG_ADD([
     "rewards": { "items": ["반짝이 갸루 파우치"] }, "next": ["s5_runaway"]
   },
   {
-    "id": "s5_runaway", "date": "2026-04-08", "dateType": "real", "title": "Runaway",
+    "id": "s5_runaway", "cg": "runaway", "date": "2026-04-08", "dateType": "real", "title": "Runaway",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
     "source": { "status": "verified", "urls": [{ "url": "https://en.wikipedia.org/wiki/Rescene", "label": "Runaway 2026-04-08" }], "summary": "2026년 4월 8일 디지털 싱글 Runaway." },
     "bg": "office", "outfit": null, "bgm": "bright",

@@ -23,7 +23,7 @@ RG_ADD([
     "rewards": { "items": ["경상도 연합 배지"] }, "next": ["s6_reverse"]
   },
   {
-    "id": "s6_reverse", "date": "2026-05-27 ~ 07-08", "dateType": "real", "title": "LOVE ATTACK 역주행",
+    "id": "s6_reverse", "cg": "reverse", "date": "2026-05-27 ~ 07-08", "dateType": "real", "title": "LOVE ATTACK 역주행",
     "cast": ["woni"], "npcs": ["ceo"],
     "source": { "status": "secondarySource", "urls": [{ "url": "https://mobile.newsis.com/view/NISX20260707_0003699839", "label": "뉴시스 · LOVE ATTACK 역주행" }, { "url": "https://www.namu.moe/w/RESCENE/여담", "label": "2026년 LOVE ATTACK 차트 역주행 (팬 자료)" }],
       "summary": "2024년 곡 LOVE ATTACK이 2026년 5월 27일 멜론 일간 차트에 다시 들고(98위), 6월 1일 톱100 28위, 7월 8일 톱100 1위까지 오름(기사). 6월 2일은 게임이 정한 날이고, 긴급 라이브와 채팅은 게임 창작." },
