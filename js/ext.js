@@ -23,6 +23,9 @@ const SHIPPED = new Set([
   ...['woni','liv','minami','may','zena'].flatMap(m => ['think','wave','heart','cheer'].map(e => `art/${m}_${e}.webp`)),
   /* v17.3 의상 (연습복·무대 3종·잠옷·겨울옷 × 5명 × 표정 4) */
   ...['woni','liv','minami','may','zena'].flatMap(m => ['practice','stage','stage_dejavu','stage_pulse','pajama','winter'].flatMap(o => ['normal','smile','sad','surprise'].map(e => `art/${m}_${o}_${e}.webp`))),
+  /* v17.9 이야기 전용 의상 (ChatGPT로 그림): 거제 나들이 · 갸루 · 리트와 메트 · 일본 · 신라공주와 하인 */
+  ...['woni_geoje','liv_geoje','minami_geoje','may_geoje','zena_geoje','woni_gyaru','minami_gyaru','zena_gyaru','liv_lit','may_met','woni_japan','minami_japan','woni_silla','zena_silla']
+    .flatMap(k => ['normal','smile','sad','surprise'].map(e => `art/${k}_${e}.webp`)),
   ...['normal','smile','sad','surprise','think'].map(e => `art/ceo_${e}.webp`),
   /* v17.8 주변 인물 8명 (ChatGPT로 그림, 실제 사람과 무관한 창작 얼굴) */
   ...['seonmin','youngwoo','dj','trainer','pd','stylist','fan','brand'].flatMap(m => ['normal','smile','surprise'].map(e => `art/npc_${m}_${e}.webp`)),
@@ -75,7 +78,7 @@ function wearFor(o){
   if (o === 'stage' && ['office','dorm','night','meeting_room'].includes(S.bg)) return null;   // 앞 장면의 무대 의상이 회의실·숙소까지 이어지지 않게
   if (o === 'practice' || o === 'pajama' || o === 'stage' || o === 'winter') return o;
   if (o === 'festival') return 'stage';
-  if (o && !['casual','trainee','airport'].includes(o)) return null;   // 거제·교복 같은 전용 의상은 평상복으로
+  if (o && !['casual','trainee','airport'].includes(o)) return null;   // 거제·갸루 같은 전용 의상은 그 그림을 그대로(v17.9), 그림이 없는 멤버는 평상복으로
   const bg = S.bg, c = S.cal, date = S.wearDate || (c && c.date) || '', mon = date.slice(5, 7);
   if ((bg === 'practice' || bg === 'practice_night') && o !== 'casual') return 'practice';
   if (!o && ['stage','concert','festival_stage','backstage','festival_backstage'].includes(bg)) return 'stage';
@@ -103,7 +106,7 @@ sd = function(id, e){
   if (PORTRAIT.has(id)){
     const u = pick(spriteList(id, e || 'normal'), 'ch') || `art/${id}_${(EXF[e]||['normal']).slice(-1)[0]}.webp`;
     // 의상·포즈 그림은 600px 이라 1.5배 밀도로 알려 평상복(400px)과 같은 크기로 보이게 함
-    return `<img src="${u}"${/_(practice|stage|pajama|winter)_\w+\.webp$|_(think|wave|heart|cheer)\.webp$/.test(u) ? ` srcset="${u} 1.5x"` : ''} alt="${CH[id].name}">`;
+    return `<img src="${u}"${/_(practice|stage|pajama|winter|geoje|gyaru|lit|met|japan|silla)_\w+\.webp$|_(think|wave|heart|cheer)\.webp$/.test(u) ? ` srcset="${u} 1.5x"` : ''} alt="${CH[id].name}">`;
   }
   if (id === 'ceo'){
     const ex = ['normal','smile','sad','surprise','think'].includes(e) ? e : 'normal';
@@ -765,7 +768,11 @@ showFinal = function(){
 /* 기존 장면에 새 CG 연결 */
 (function(){
   const gy = POOLS.live && POOLS.live.find(sc => JSON.stringify(sc).includes('갸루 라이브'));
-  if (gy && gy[0]) gy[0].cg = gy[0].cg || 'gyaru_live';
+  if (gy && gy[0]) { gy[0].cg = gy[0].cg || 'gyaru_live'; gy[0].outfit = 'gyaru'; gy.push({ outfit: null }); }
+  // v17.9: 거제 촬영과 갸루 특강 스케줄도 이야기와 같은 옷으로 (끝나면 평소 옷)
+  const V = POOLS.vlog || [], gj = V.find(sc => sc[0] && sc[0].bg === 'geoje'), gk = V.find(sc => JSON.stringify(sc).includes('기획: 갸루 특강'));
+  if (gj) { gj[0].outfit = 'geoje'; gj.push({ outfit: null }); }
+  const on = gk && gk.find(n => n.c), pick = on && on.c.find(c => c.t.includes('원이도 갸루')); if (pick) { pick.then[0].outfit = 'gyaru'; gk.push({ outfit: null }); }
   const la = SCRIPT.loveattack.find(n => n.t && n.t.includes('Love Attack 안무 연습')); if (la) la.cg = 'loveattack';
   const la2 = SCRIPT.loveattack.find(n => n.bg === 'night'); if (la2) la2.cg = false;
 })();

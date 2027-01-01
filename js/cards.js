@@ -72,6 +72,8 @@ function wear(c){
   const era = window.RG_CAL && /^\d{4}-\d\d-\d\d$/.test(c.date) ? RG_CAL.eraAt(c.date) : '', st = { dejavu: 'stage_dejavu_', pulse: 'stage_pulse_' }[era] || 'stage_';
   if (o === 'stage') return st;
   if (['practice','pajama','winter'].includes(o)) return o + '_';
+  const k = o === 'lit' && c.member === 'may' ? 'met' : o;   // v17.9 이야기 전용 의상
+  if (k && window.RGX && RGX.OK.get(`art/${c.member}_${k}_${c.expr}.webp`) === true) return k + '_';
   if (o === 'festival' || ['stage','concert','festival_stage'].includes(c.bg)) return st;
   if (['practice','practice_night'].includes(c.bg) && o !== 'casual') return 'practice_';
   if (['12','01','02'].includes(mon) && (!c.bg || ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'].includes(c.bg)) && (!o || o === 'casual' || o === 'airport')) return 'winter_';

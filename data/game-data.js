@@ -102,9 +102,9 @@ window.RG = {
   EPISODES: [
     { id: 'bear',    title: '원이의 팁 - 곰 대처법',            cast: ['woni'],                     outfit: 'casual', bg: 'ytstudio' },
     { id: 'yankee',  title: '양키의 하루 배워보기',              cast: ['woni', 'minami'],           outfit: 'casual', bg: 'restaurant' },
-    { id: 'yaho',    title: "진짜 '야호' 하는지 물어봤습니다",    cast: ['woni', 'minami'],           outfit: 'casual', bg: 'overseas_city' },
+    { id: 'yaho',    title: "진짜 '야호' 하는지 물어봤습니다",    cast: ['woni', 'minami'],           outfit: 'gyaru',  bg: 'overseas_city' },
     { id: 'comment', title: '갑자기 떡상해서 찍는 댓글읽기',      cast: ['liv', 'may'],               outfit: 'casual', bg: 'ytstudio' },
-    { id: 'wearere', title: '저희도 리센느입니다...',            cast: ['liv', 'may'],               outfit: 'casual', bg: 'cafe' },
+    { id: 'wearere', title: '저희도 리센느입니다...',            cast: ['liv', 'may'],               outfit: 'lit',    bg: 'cafe' },
     { id: 'minami1', title: '미나미의 본모습',                  cast: ['minami', 'woni'],           outfit: 'casual', bg: 'dorm' },
     { id: 'minami2', title: '미나미의 뿌리를 찾아서',            cast: ['minami', 'woni'],           outfit: 'japan',  bg: 'park' },
     { id: 'gyeongju',title: '경주에서 올라온 아이돌',            cast: ['zena', 'woni'],             outfit: 'silla',  bg: 'gyeongju' },
