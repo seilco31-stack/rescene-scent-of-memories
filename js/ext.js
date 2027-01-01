@@ -310,16 +310,17 @@ function tabChem(){
       <span class="fine">${nmx(a)} × ${nmx(b)}${P[k].also ? ` · 다른 이름: ${P[k].also}` : ''}</span><div class="bar"><i style="width:${v}%"></i></div>
       <span class="fine">${got ? '이벤트 봤어요' : '아직 못 본 이벤트'}</span></div>`; }).join('')}</div>`;
 }
+const epDay = d => d.replace(/-/g, '.');
 function tabAnwon(){
   const C = D.CHANNEL || {}, onTitle = !S || !S.started || S.replay;
-  return `<p><b>안원잘부</b>는 원이의 개인 유튜브 채널이에요. 아래 제목은 실제 영상 제목이고${tagChip('fan')}, 게임 속 장면은 제목을 바탕으로 한 게임용 재구성이에요${tagChip('game')}.</p>
+  return `<p><b>안원잘부</b>는 원이의 개인 유튜브 채널이에요. 아래 목록은 실제 영상이 공개된 순서이고${tagChip('fan')}, 게임 속 장면은 제목을 바탕으로 한 게임용 재구성이에요${tagChip('game')}.</p>
   <p><a href="${C.url}" target="_blank" rel="noopener">▶ 실제 안원잘부 채널에서 보기</a> · <a href="${D.OFFICIAL_CHANNEL}" target="_blank" rel="noopener">리센느 공식 채널</a></p>
   ${onTitle ? '' : '<p class="fine">게임 중에는 4장 이후 스케줄의 <b>안원잘부 촬영</b> 카드로 찍을 수 있어요. 타이틀 화면의 외전 메뉴에서는 언제든 바로 볼 수 있어요.</p>'}
   <div class="grid2">${(D.EPISODES||[]).map(ep => { const got = META.ep.includes(ep.id);
     return `<div class="mcard"><b style="font-family:var(--display);font-weight:400;font-size:17px">${ep.title}</b>
-      <span class="fine">출연 ${ep.cast.map(nmx).join(' · ')} ${got ? '· ✔ 촬영 완료' : ''}</span>
+      <span class="fine">${epDay(ep.date)} 공개 · 출연 ${ep.cast.map(nmx).join(' · ')} ${got ? '· ✔ 촬영 완료' : ''}</span>
       ${onTitle ? `<button class="mini btn44" data-ep="${ep.id}">외전으로 보기</button>` : ''}</div>`; }).join('')}</div>
-  <details><summary class="fine">조사 목록에 있었지만 아직 확인되지 않은 제목</summary><p class="fine">${(D.EPISODES_UNVERIFIED||[]).join(' · ')}</p></details>`;
+  <details><summary class="fine">외전 장면이 없는 다른 회차 (공개 순서, 일부)</summary><p class="fine">${(D.EPISODES_OTHER||[]).map(([d, t]) => `${epDay(d)} ${t}`).join('<br>')}</p></details>`;
 }
 function tabMemory(){
   return `<p>앨범 활동을 마치면 그 시기의 향기와 추억이 열려요. 향기 콘셉트는 조사 자료 기준이에요${tagChip('fan')}.</p>
@@ -421,7 +422,7 @@ function openEpPick(p){
   const eps = D.EPISODES || [];
   $('sheet').innerHTML = `<div class="eyebrow">안원잘부 촬영 · ${p.label}</div><h2>이번 주 촬영 아이템은?</h2>
     <p class="fine">실제 영상 제목을 바탕으로 한 게임용 재구성이에요.</p>
-    <div class="cards">${eps.map(e => `<button class="card" data-ep="${e.id}"><b>${e.title}${S.epDone.includes(e.id)?' ✔':''}</b><span>출연 ${e.cast.map(nmx).join(' · ')}</span></button>`).join('')}</div>`;
+    <div class="cards">${eps.map(e => `<button class="card" data-ep="${e.id}"><b>${e.title}${S.epDone.includes(e.id)?' ✔':''}</b><span>${epDay(e.date)} 공개 · 출연 ${e.cast.map(nmx).join(' · ')}</span></button>`).join('')}</div>`;
   $('sheet').querySelectorAll('[data-ep]').forEach(b => b.onclick = () => { const ep = eps.find(e => e.id === b.dataset.ep); openGuest(p, ep); });
 }
 function openGuest(p, ep){

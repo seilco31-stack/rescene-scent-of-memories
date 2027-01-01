@@ -99,20 +99,31 @@ window.RG = {
 
   /* 실제 제목이 확인된 안원잘부 영상 (방송노트 표 기준, 상황은 2026-12-30에 영상 자막으로 확인, 대사는 게임 창작)
      게임 속 내용은 제목을 바탕으로 한 게임용 재구성이에요. */
+  /* v17.11: 실제 공개일 순서 (나무위키 회차 목록, 곰 대처법을 뺀 8편은 영상에서도 날짜 확인) */
   EPISODES: [
-    { id: 'bear',    title: '원이의 팁 - 곰 대처법',            cast: ['woni'],                     outfit: 'casual', bg: 'ytstudio' },
-    { id: 'yankee',  title: '양키의 하루 배워보기',              cast: ['woni', 'minami'],           outfit: 'casual', bg: 'restaurant' },
-    { id: 'yaho',    title: "진짜 '야호' 하는지 물어봤습니다",    cast: ['woni', 'minami'],           outfit: 'gyaru',  bg: 'overseas_city' },
-    { id: 'comment', title: '갑자기 떡상해서 찍는 댓글읽기',      cast: ['liv', 'may'],               outfit: 'casual', bg: 'ytstudio' },
-    { id: 'wearere', title: '저희도 리센느입니다...',            cast: ['liv', 'may'],               outfit: 'lit',    bg: 'cafe' },
-    { id: 'minami1', title: '미나미의 본모습',                  cast: ['minami', 'woni'],           outfit: 'casual', bg: 'dorm' },
-    { id: 'minami2', title: '미나미의 뿌리를 찾아서',            cast: ['minami', 'woni'],           outfit: 'japan',  bg: 'park' },
-    { id: 'gyeongju',title: '경주에서 올라온 아이돌',            cast: ['zena', 'woni'],             outfit: 'silla',  bg: 'gyeongju' },
-    { id: 'unaired', title: '안원잘부 미방분',                  cast: ['woni', 'minami', 'zena'],   outfit: 'casual', bg: 'ytstudio' },
+    { id: 'bear', date: '2026-02-10',    title: '원이의 팁 - 곰 대처법',            cast: ['woni'],                     outfit: 'casual', bg: 'ytstudio' },
+    { id: 'wearere', date: '2026-06-12', title: '저희도 리센느입니다...',            cast: ['liv', 'may'],               outfit: 'lit',    bg: 'cafe' },
+    { id: 'yaho', date: '2026-06-19',    title: "진짜 '야호' 하는지 물어봤습니다",    cast: ['woni', 'minami'],           outfit: 'gyaru',  bg: 'overseas_city' },
+    { id: 'comment', date: '2026-06-26', title: '갑자기 떡상해서 찍는 댓글읽기',      cast: ['liv', 'may'],               outfit: 'casual', bg: 'ytstudio' },
+    { id: 'minami1', date: '2026-06-28', title: '미나미의 본모습',                  cast: ['minami', 'woni'],           outfit: 'casual', bg: 'dorm' },
+    { id: 'minami2', date: '2026-07-03', title: '미나미의 뿌리를 찾아서',            cast: ['minami', 'woni'],           outfit: 'japan',  bg: 'park' },
+    { id: 'yankee', date: '2026-07-10',  title: '양키의 하루 배워보기',              cast: ['woni', 'minami'],           outfit: 'casual', bg: 'restaurant' },
+    { id: 'unaired', date: '2026-07-17', title: '안원잘부 미방분',                  cast: ['woni', 'minami', 'zena'],   outfit: 'casual', bg: 'ytstudio' },
+    { id: 'gyeongju', date: '2026-08-07',title: '경주에서 올라온 아이돌',            cast: ['zena', 'woni'],             outfit: 'silla',  bg: 'gyeongju' },
   ],
-  /* 조사 목록에는 있었지만 아직 확인되지 않은 제목 (게임에 넣지 않음) */
-  EPISODES_UNVERIFIED: ['하루종일 사투리만 써봤습니다', '갸루와 거제에 왔습니다', '떡상 전 성수나들이', '제나야 말 좀 해라', '고윤정을 좋아하세요?',
-    '제나의 트로트 메들리', '오사카에서 생긴 일', '언니 나 빼고 촬영 갔어?', '4인조 걸그룹 리센느', '원이를 찾아서'],
+  /* 외전 장면이 없는 다른 회차 (제목·공개일은 나무위키 회차 목록 기준, 공개 순서) */
+  EPISODES_OTHER: [
+    ['2026-05-01', '하루종일 사투리만 써봤습니다'],
+    ['2026-05-22', '갸루와 거제에 왔습니다'],
+    ['2026-05-29', '떡상 전 성수나들이'],
+    ['2026-08-11', '제나야 말 좀 해라'],
+    ['2026-08-21', '고윤정을 좋아하세요?'],
+    ['2026-09-18', '제나의 트로트 메들리'],
+    ['2026-10-04', '오사카에서 생긴 일'],
+    ['2026-10-17', '언니 나 빼고 촬영 갔어?'],
+    ['2026-10-25', '4인조 걸그룹 리센느'],
+    ['2026-11-01', '원이를 찾아서'],
+  ],
 
   /* 그림 규칙 */
   IMAGE: {
