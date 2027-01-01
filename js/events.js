@@ -35,7 +35,7 @@ const _sd2 = sd;
 sd = function(id, e){
   if (!NPC[id]) return _sd2(id, e);
   // 그 표정 그림이 없으면 비슷한 표정, 그다음 기본 표정으로 (인사·하트·응원 포즈는 웃는 얼굴)
-  const ex = e || 'normal', exs = [...new Set([ex, ...(['wave','heart','cheer'].includes(ex) ? ['smile'] : []), 'normal'])];
+  const ex = e || 'normal', exs = [...new Set([ex, ...(['wave','heart','cheer','sing','dance','moved','wink'].includes(ex) ? ['smile'] : []), 'normal'])];
   const L = exs.flatMap(x => [`art/npc_${id}_${x}.png`, `art/npc_${id}_${x}.webp`]);
   const u = L.find(x => RGX.OK.get(x) === true);
   L.forEach(x => { if (!RGX.PROBE){ if (!RGX.OK.has(x)){ RGX.OK.set(x, false); missing(x); } } else if (!RGX.OK.has(x)){ RGX.OK.set(x, 'p'); const im = new Image(); im.onload = () => RGX.OK.set(x, true); im.onerror = () => { RGX.OK.set(x, false); missing(x); }; im.src = x; } });
