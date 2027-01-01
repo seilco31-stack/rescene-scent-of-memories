@@ -729,7 +729,7 @@ SCRIPT.pulse = [
   { s: 'zena', e: 'smile', t: '그때 문 앞에서 떨던 저도 이제 무대에서 덜 떨어요.' },
   { c: [ { t: '"With라는 제목처럼, 앞으로도 함께하자."', fx: { trustAll: 4 }, then: [{ all: true, e: 'smile', t: '"리센느, 함께!"' }] },
          { t: '"지금까지 중에 제일 기억나는 장면은?"', fx: { team: 5 }, then: [{ s: 'woni', e: 'smile', t: '저는 거제 방파제요.' }, { s: 'may', e: 'smile', t: '저는 첫 1위. 그립감이 제일 좋았어요.' }] } ] },
-  { day: 'PULSE · 컴백 무대', bg: 'stage', on: MEM, t: '조명이 켜지고, With의 전주가 흐른다.' },
+  { day: 'PULSE · 컴백 무대', bg: 'stage', outfit: 'stage', on: MEM, t: '조명이 켜지고, With의 전주가 흐른다.' },
   { all: true, e: 'smile', t: '"안녕하세요, 리센느입니다!"' },
   { s: 'woni', e: 'smile', t: '리마인, 오늘도 우리 향기 기억해 줄 거죠?' },
   { ext: 'finishEra', id: 'pulse' },
