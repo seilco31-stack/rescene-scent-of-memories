@@ -134,7 +134,7 @@ const TURN = {
     talk: [['zena', 'smile', '콘서트 오실 분들 사연을 모으고 있어요. 벌써 상자가 꽉 찼습니다.'], ['liv', 'smile', '그거 무대에서 읽자. 울 준비 됐어? 나도!']],
     even: [['woni', 'normal', '돌아보니까 어느 한 장면도 안 버렸더라고요, 우리.'], ['zena', 'smile', '그럼 콘서트에 다 넣으면 되겠네요.']] }
 };
-const seasonEnd = i => { const A = E.allChapters(), c = A[i], n = A[i + 1]; return c && (!n || n.season !== c.season) ? c.season : 0; };
+const seasonEnd = i => { const A = E.allChapters(), O = E.playOrder(), c = A[i], n = A[O[O.indexOf(i) + 1]]; return c && (!n || n.season !== c.season) ? c.season : 0; };
 const _chapEnd = E.H.chapEnd;
 E.H.chapEnd = n => {
   const no = seasonEnd(n.i), T = TURN[no], q = Q(), w = lead();

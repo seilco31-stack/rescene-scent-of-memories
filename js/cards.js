@@ -38,7 +38,9 @@ function catalogue(){
   if (CAT) return CAT;
   const sets = [], byId = {}, where = {};
   const chapters = E.allChapters();
-  chapters.forEach(ch => (ch.events || []).forEach((id, i, arr) => { if (!where[id]) where[id] = { season: ch.season, seasonTitle: ch.seasonTitle, last: i === arr.length - 1 }; }));
+  /* 카드 묶음은 처음 만든 구성(key 5개씩) 그대로: 챕터 순서가 바뀌어도 이미 완성한 묶음과 칭호가 사라지지 않게 함 (v17.11) */
+  const home = ch => { const n = Math.ceil(ch.key / 5), s = E.SEASONS.find(x => x.no === n); return { season: n, seasonTitle: s ? s.title : '' }; };
+  chapters.forEach(ch => (ch.events || []).forEach((id, i, arr) => { if (!where[id]) where[id] = { ...home(ch), last: i === arr.length - 1 }; }));
   const getSet = (key, name, col, title) => { let s = sets.find(x => x.key === key); if (!s){ s = { key, name, col, title, cards: [] }; sets.push(s); } return s; };
   const evs = Object.values(E.EV).slice().sort((a, b) => String(a.gameDate || '9999').localeCompare(String(b.gameDate || '9999')));
   const seasonSets = {};

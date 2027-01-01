@@ -120,7 +120,15 @@ H.ending = () => showEnding();
 H.setFlag = n => { S.flags[n.flag] = true; step(); };
 
 /* ---------- 챕터 진행 ---------- */
-function allChapters(){ return SEASONS.flatMap(s => s.chapters.map(c => Object.assign({ season: s.no, seasonTitle: s.title }, c))); }
+/* allChapters() 의 자리(i)는 저장에 쓰이는 고정 번호(key - 1), playOrder() 는 실제로 진행하는 날짜순 (v17.11) */
+function playOrder(){ return SEASONS.flatMap(s => s.chapters.map(c => c.key - 1)); }
+function allChapters(){ const out = []; SEASONS.forEach(s => s.chapters.forEach(c => { out[c.key - 1] = Object.assign({ season: s.no, seasonTitle: s.title }, c); })); return out; }
+/* 다음 챕터: 날짜순으로 아직 안 본 첫 챕터. 예전 순서로 하던 저장도 건너뛴 이야기 없이 이어짐 */
+function nextChapter(i){
+  const C = allChapters(), O = playOrder();
+  const k = O.find(k => k !== i && C[k].events.some(id => EV[id] && !S.evDone.includes(id) && reqOk(EV[id])));
+  return k === undefined ? -1 : k;
+}
 function runChapter(i){
   const C = allChapters(), ch = C[i];
   if (!ch){ showEnding(); return; }
@@ -153,9 +161,9 @@ function showChapterEnd(i){
     }
   }
   $('sheet').innerHTML = `<div class="eyebrow">시즌 ${ch.season} · 챕터 ${ch.no} 완료</div><h2>${ch.title}</h2>${res}${trustRows()}
-    <button class="go" id="chNext">${allChapters()[i + 1] ? '다음 챕터 · ' + allChapters()[i + 1].title : '엔딩 보기'}</button>`;
+    <button class="go" id="chNext">${nextChapter(i) >= 0 ? '다음 챕터 · ' + allChapters()[nextChapter(i)].title : '엔딩 보기'}</button>`;
   $('panel').hidden = false; SND.sfx('ok');
-  $('chNext').onclick = () => { $('panel').hidden = true; if (S.cal && window.RG_CAL) RG_CAL.afterChapter(i); else runChapter(i + 1); };
+  $('chNext').onclick = () => { $('panel').hidden = true; if (S.cal && window.RG_CAL) RG_CAL.afterChapter(i); else runChapter(nextChapter(i)); };
   if (S.cal) $('chNext').textContent = '달력으로 돌아가기';
 }
 
@@ -263,15 +271,16 @@ title = function(){
     const C = allChapters();
     seg.innerHTML = SEASONS.map(s => `<button data-season="${s.no}">시즌 ${s.no}</button>`).join('');
     seg.previousElementSibling && (seg.previousElementSibling.textContent = '시즌 골라서 하기 (역사 모드)');
-    seg.querySelectorAll('[data-season]').forEach(b => b.onclick = () => { SND.init(); const i = C.findIndex(c => c.season === +b.dataset.season); newGame('history', i); });
+    seg.querySelectorAll('[data-season]').forEach(b => b.onclick = () => { SND.init(); const i = playOrder().find(k => C[k].season === +b.dataset.season); newGame('history', i); });
   }); }
 };
 function newGame(mode, i){
   S = fresh(); S.started = true; S.mode = mode;
-  if (i){ // 앞 챕터를 본 것으로 처리 (플래그만, 아이템은 주지 않음)
-    allChapters().slice(0, i).forEach(c => (c.events || []).forEach(id => { const ev = EV[id]; if (!ev) return; S.evDone.push(id); if (ev.rewards && ev.rewards.flag) S.flags[ev.rewards.flag] = true; }));
+  const at = playOrder().indexOf(i || 0);
+  if (at > 0){ // 앞 챕터를 본 것으로 처리 (플래그만, 아이템은 주지 않음)
+    playOrder().slice(0, at).map(k => allChapters()[k]).forEach(c => (c.events || []).forEach(id => { const ev = EV[id]; if (!ev) return; S.evDone.push(id); if (ev.rewards && ev.rewards.flag) S.flags[ev.rewards.flag] = true; }));
   }
-  if (i){ const lv = Math.min(4, Math.floor(i / 8)); MEM.forEach(m => S.trust[m] = 30 + lv * 8); S.skill = 40 + lv * 6; S.fans = [300, 3000, 9000, 20000, 60000][lv]; if (S.evDone.includes('s4_bear')) S.flags.anwonOpen = true; if (S.evDone.includes('s6_reverse')) S.flags.reverse = true; }
+  if (at > 0){ const lv = Math.min(4, Math.floor(at / 8)); MEM.forEach(m => S.trust[m] = 30 + lv * 8); S.skill = 40 + lv * 6; S.fans = [300, 3000, 9000, 20000, 60000][lv]; if (S.evDone.includes('s4_bear')) S.flags.anwonOpen = true; if (S.evDone.includes('s6_reverse')) S.flags.reverse = true; }
   $('panel').hidden = true; runChapter(i || 0);
 }
 
@@ -293,6 +302,6 @@ RGX.TABFN.story = () => {
     <div class="mcard"><b>이번 플레이에서 못 찾은 그림 ${miss.length}개</b><p class="fine">없는 그림은 기본 의상·기본 표정·SVG 배경으로 대신 보여 줘요. 이 파일명으로 그림을 만들어 art 폴더에 넣으면 바로 바뀌어요.</p>
     <textarea readonly style="width:100%;min-height:8em;font-size:12px">${miss.join('\n')}</textarea></div>`;
 };
-window.RG_ENGINE = { EV, SEASONS, NPC, MISS, allChapters, runChapter, reqOk, evNodes, rewards, showChapterEnd, whenReady, newGame: (m, i) => newGame(m, i), H, saveMeta, showEnding };
+window.RG_ENGINE = { EV, SEASONS, NPC, MISS, allChapters, playOrder, nextChapter, runChapter, reqOk, evNodes, rewards, showChapterEnd, whenReady, newGame: (m, i) => newGame(m, i), H, saveMeta, showEnding };
 whenReady(() => { if (!S || !S.started) title(); });
 })();
