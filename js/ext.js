@@ -39,6 +39,8 @@ const SHIPPED = new Set([
   ...['first_meet','debut_team','debut','loveattack','firstwin','party','geoje','litmet','gyaru_live','gyaru_class','departure','overseas_stage','return_home','festival_singalong','cu_model','cu_release','concert','pulse',
   /* v17.7 장면 그림 8장 (ChatGPT로 그림) */
   'yoyo','dejavu','project326','anwon_start','runaway','reverse','prettygirl','epilogue',
+  /* v17.11 새 이야기 장면 그림 (ChatGPT로 그림) */
+  'withwin','mma','gayo',
   'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
 let redrawT = null;

@@ -3,7 +3,7 @@
    실제 수상 소감, 방송 화면, 음원, 로고는 옮기지 않음. 확인하지 못한 날짜는 null. */
 RG_ADD([
   {
-    "id": "x26_with_win", "gameDate": "2026-11-10", "slot": "eve", "category": "album", "series": "awards2026",
+    "id": "x26_with_win", "cg": "withwin", "gameDate": "2026-11-10", "slot": "eve", "category": "album", "series": "awards2026",
     "date": "2026-11-10", "dateType": "real", "broadcastDate": "2026-11-10", "filmingDate": null,
     "title": "With, 다시 1위",
     "cast": ["woni", "liv", "minami", "may", "zena"],
@@ -26,7 +26,7 @@ RG_ADD([
     "rewards": { "items": ["두 번째 1위 대기실 번호표 (게임 기념품)"], "flag": "withWin", "fans": 3000 }
   },
   {
-    "id": "x26_mma", "gameDate": "2026-11-14", "slot": "eve", "category": "content", "series": "awards2026",
+    "id": "x26_mma", "cg": "mma", "gameDate": "2026-11-14", "slot": "eve", "category": "content", "series": "awards2026",
     "date": "2026-11-14", "dateType": "real", "actualEventDate": "2026-11-14",
     "title": "세 번 불린 이름, MMA",
     "cast": ["woni", "liv", "minami", "may", "zena"],
@@ -108,7 +108,7 @@ RG_ADD([
     "rewards": { "items": ["빈칸 없는 좌석표 (게임 기념품)"], "flag": "soldOut", "fans": 2000 }
   },
   {
-    "id": "x26_gayo", "gameDate": "2026-12-24", "slot": "eve", "category": "content", "series": "awards2026",
+    "id": "x26_gayo", "cg": "gayo", "gameDate": "2026-12-24", "slot": "eve", "category": "content", "series": "awards2026",
     "date": "2026-12-24", "dateType": "real", "broadcastDate": "2026-12-24", "actualEventDate": "2026-12-24",
     "title": "크리스마스이브의 네 무대",
     "cast": ["woni", "liv", "minami", "may", "zena"],
