@@ -34,10 +34,12 @@ function whenReady(f){ ready ? f() : waiters.push(f); }
 const _sd2 = sd;
 sd = function(id, e){
   if (!NPC[id]) return _sd2(id, e);
-  const ex = e || 'normal', L = [`art/npc_${id}_${ex}.png`, `art/npc_${id}_${ex}.webp`, `art/npc_${id}_normal.png`, `art/npc_${id}_normal.webp`];
+  // 그 표정 그림이 없으면 비슷한 표정, 그다음 기본 표정으로 (인사·하트·응원 포즈는 웃는 얼굴)
+  const ex = e || 'normal', exs = [...new Set([ex, ...(['wave','heart','cheer'].includes(ex) ? ['smile'] : []), 'normal'])];
+  const L = exs.flatMap(x => [`art/npc_${id}_${x}.png`, `art/npc_${id}_${x}.webp`]);
   const u = L.find(x => RGX.OK.get(x) === true);
   L.forEach(x => { if (!RGX.PROBE){ if (!RGX.OK.has(x)){ RGX.OK.set(x, false); missing(x); } } else if (!RGX.OK.has(x)){ RGX.OK.set(x, 'p'); const im = new Image(); im.onload = () => RGX.OK.set(x, true); im.onerror = () => { RGX.OK.set(x, false); missing(x); }; im.src = x; } });
-  if (u) return `<img src="${u}" alt="${NPC[id].name}">`;
+  if (u) return `<img src="${u}" srcset="${u} 1.5x" alt="${NPC[id].name}">`;   // 600px 그림을 멤버와 같은 크기로
   const c = NPC[id].color || '#8f84a3';
   return `<svg viewBox="0 0 200 300" role="img" aria-label="${NPC[id].name}"><ellipse cx="100" cy="110" rx="52" ry="58" fill="${c}" opacity=".85"/><path d="M28 300 Q28 190 100 186 Q172 190 172 300Z" fill="${c}" opacity=".85"/><text x="100" y="126" text-anchor="middle" font-size="44" fill="#fff" font-family="sans-serif">${NPC[id].icon || NPC[id].name.slice(0,1)}</text></svg>`;
 };
@@ -284,7 +286,7 @@ RGX.TABFN.story = () => {
     return `<li value="${c.no}" style="margin:.2em 0">${done ? '' : '<span class="fine">🔒</span> '}<b>${c.title}</b> <span class="fine">${c.sub || ''}</span><br>${evs.map(e => {
       const st = (e.source && e.source.status) || 'fiction', u = (e.source && e.source.urls) || [];
       return `<span class="fine">${ST_ICON[st] || ''} ${e.date} · ${e.title}${u.length ? ' · ' + u.map(x => `<a href="${x.url}" target="_blank" rel="noopener">자료</a>`).join(' ') : ''}</span>`; }).join('<br>')}</li>`; }).join('')}</ol></div>`).join('');
-  const npcs = Object.keys(NPC).map(k => `<li><b>${NPC[k].name}</b> <span class="fine">${NPC[k].role} · ${NPC[k].source === 'game' ? '게임 인물' : '실존 인물 · 대사는 게임 창작'}</span></li>`).join('');
+  const npcs = Object.keys(NPC).map(k => `<li><b>${NPC[k].name}</b> <span class="fine">${NPC[k].role} · ${NPC[k].source === 'game' ? '게임 인물' : '실존 인물 · 대사와 얼굴 그림은 게임 창작'}</span></li>`).join('');
   const miss = [...MISS].sort();
   return `<p class="fine">✅ 실제 확인 · 🔎 팬 자료 · ⏳ 검증 대기 · 🔮 가상 미래(2027년 이후). 자료 링크는 원본 확인용이에요.</p>${seasons}
     <div class="mcard"><b>등장 NPC</b><ul style="margin:.4em 0 0 1.2em;padding:0">${npcs}</ul></div>

@@ -24,6 +24,9 @@ const SHIPPED = new Set([
   /* v17.3 의상 (연습복·무대 3종·잠옷·겨울옷 × 5명 × 표정 4) */
   ...['woni','liv','minami','may','zena'].flatMap(m => ['practice','stage','stage_dejavu','stage_pulse','pajama','winter'].flatMap(o => ['normal','smile','sad','surprise'].map(e => `art/${m}_${o}_${e}.webp`))),
   ...['normal','smile','sad','surprise','think'].map(e => `art/ceo_${e}.webp`),
+  /* v17.8 주변 인물 8명 (ChatGPT로 그림, 실제 사람과 무관한 창작 얼굴) */
+  ...['seonmin','youngwoo','dj','trainer','pd','stylist','fan','brand'].flatMap(m => ['normal','smile','surprise'].map(e => `art/npc_${m}_${e}.webp`)),
+  ...['seonmin_sad','seonmin_think','seonmin_cheer','youngwoo_sad','youngwoo_think'].map(k => `art/npc_${k}.webp`),
   /* v17 배경 12장 (patch_P1_001~003, 1920×1080 → WebP) */
   ...['airport_departure','bakery_lab','car','convenience_store','festival_backstage','festival_stage','hotel_night','karaoke','meeting_room','overseas_city','park','restaurant',
   /* v17.2 배경 15곳 · 주요 장면 그림 22장 (자체 제작) */
@@ -84,7 +87,8 @@ function wearFor(o){
 const WARM = new Set();
 function warm(){
   if (!S || !S.on) return;
-  S.on.forEach(id => { if (!PORTRAIT.has(id)) return; ['normal','smile','sad','surprise','think','wave','heart','cheer'].forEach(x => { const u = pick(spriteList(id, x), 'ch'); if (u && !WARM.has(u)){ WARM.add(u); new Image().src = u; } }); });
+  S.on.forEach(id => { SHIPPED.forEach(u => { if (u.startsWith(`art/npc_${id}_`) && !WARM.has(u)){ WARM.add(u); new Image().src = u; } });
+    if (!PORTRAIT.has(id)) return; ['normal','smile','sad','surprise','think','wave','heart','cheer'].forEach(x => { const u = pick(spriteList(id, x), 'ch'); if (u && !WARM.has(u)){ WARM.add(u); new Image().src = u; } }); });
 }
 function spriteList(id, ex){
   const exs = EXF[ex] || ['normal'], L = [];
