@@ -18,12 +18,12 @@ RG_ADD([
     "rewards": { "items": ["콘서트 발표 포스터"], "flag": "concertAnnounced" }, "next": ["s8_setlist"]
   },
   {
-    "id": "s8_setlist", "date": "2026-12", "dateType": "future", "title": "세트리스트 회의",
+    "id": "s8_setlist", "date": "2026-12", "dateType": "virtual", "title": "세트리스트 회의",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": [],
-    "source": { "status": "future", "urls": [], "summary": "가상 시나리오. 실제 세트리스트가 아님." },
+    "source": { "status": "fictional", "urls": [], "summary": "게임 창작. 실제 회의나 세트리스트가 아님." },
     "bg": "practice", "outfit": "practice", "bgm": "warm",
     "script": [
-      { "t": "🔮 가상 미래 · 연습실 화이트보드에 노래 제목이 빼곡하다." },
+      { "t": "✏️ 게임 창작 · 연습실 화이트보드에 노래 제목이 빼곡하다." },
       { "s": "may", "e": "normal", "t": "오프닝을 정해야 해요. 첫 곡이 공연 전체 분위기를 정하니까요." },
       { "c": [
         { "t": "오프닝: 데뷔곡으로 시작", "fx": { "trustAll": 2, "flag": "openDebut" }, "then": [{ "s": "woni", "e": "smile", "t": "처음 시작한 노래로 처음 단독 무대를 여는 거. 좋다." }] },
@@ -49,7 +49,7 @@ RG_ADD([
       { "present": { "ask": "부딪친 이유를 찾자. 어떤 단서가 도움이 될까?", "answer": "diary",
         "ok": [{ "s": "manager", "t": "\"연습 일지 봐. 이 8카운트에만 바를 정 자가 다섯 개야. 원래부터 어려운 구간이었어.\"" }, { "s": "may", "e": "smile", "t": "그럼 동선을 반 박자 일찍 출발하면 돼요." }, { "s": "liv", "e": "smile", "t": "메트 천재! 다시 해 보자!" }],
         "ng": [{ "s": "may", "e": "think", "t": "음… 그건 상관없는 것 같아요. 일단 한 번 더 맞춰 볼게요." }] } },
-      { "on": ["woni", "liv", "minami", "may", "zena"], "s": "woni", "e": "smile", "t": "다들 고생했어. 내일 진짜 무대에서 보자." }
+      { "on": ["woni", "liv", "minami", "may", "zena"], "s": "woni", "e": "smile", "t": "다들 고생했어. 나흘 뒤, 진짜 무대에서 보자." }
     ],
     "rewards": { "items": ["리허설 큐시트"] }, "next": ["s8_concert"]
   },
@@ -76,7 +76,7 @@ RG_ADD([
     "source": { "status": "future", "urls": [], "summary": "가상 엔딩. 선택과 수치에 따라 엔딩이 달라짐." },
     "bg": "dorm", "outfit": "pajama", "bgm": "night",
     "script": [
-      { "t": "🔮 가상 미래 · 콘서트가 끝난 밤. 숙소 거실에 향수병 아홉 개가 나란히 놓여 있다." },
+      { "t": "🔮 가상 미래 · 콘서트가 끝난 밤. 숙소 거실에 향수병 여덟 개가 나란히 놓여 있다." },
       { "s": "may", "e": "smile", "t": "연습생 때부터 지금까지, 앨범마다 향기가 하나씩. 다 모았네요." },
       { "s": "woni", "e": "smile", "t": "매니저님, 그동안 같이 와 줘서 고마워요. 다음 장면도 같이 가요." },
       { "all": true, "e": "smile", "t": "\"우리는 리센느! 향기로 기억될 장면!\"" },

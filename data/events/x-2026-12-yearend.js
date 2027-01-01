@@ -6,11 +6,11 @@
 RG_ADD([
   {
     "id": "x26_mama", "gameDate": "2026-12-14", "slot": "eve", "category": "content", "series": "winter2026",
-    "date": "2026-12-14", "dateType": "real", "publishDate": "2026-12-14", "filmingDate": null, "actualEventDate": null,
+    "date": "2026-12-14", "dateType": "real", "publishDate": "2026-12-14", "filmingDate": null, "actualEventDate": "2026-11-20",
     "title": "MY FIRST MAMA 본편 공개",
     "cast": ["woni", "liv", "minami", "may", "zena"],
     "source": { "status": "verified", "urls": [{ "url": "https://www.mnetplus.world/contents/ko/shows/6b0fcc369a142df79dbb33fc/videos", "label": "Mnet Plus · MY FIRST MAMA 영상 목록 (본편 1-1, 1-2 · 2026-12-14)" }],
-      "summary": "Mnet Plus 'MY FIRST MAMA' 리센느 본편 1-1, 1-2가 2026년 12월 14일 공개(공식 영상 목록 기준). 촬영일과 실제 무대 날짜는 확인하지 못해 비워 둠. 숙소에서 함께 보는 장면과 대사는 게임 창작이며, 본편 내용을 옮긴 것이 아님." },
+      "summary": "Mnet Plus 'MY FIRST MAMA' 리센느 본편 1-1, 1-2가 2026년 12월 14일 공개(공식 영상 목록 기준). 실제 시상식은 2026년 11월 20일 오사카에서 열림(기사). 촬영일은 확인하지 못해 비워 둠. 숙소에서 함께 보는 장면과 대사는 게임 창작이며, 본편 내용을 옮긴 것이 아님." },
     "bg": "dorm", "outfit": "casual", "bgm": "warm",
     "script": [
       { "t": "저녁 6시. 숙소 거실에 담요 다섯 장이 깔렸다. 오늘은 우리가 나온 본편이 올라오는 날." },

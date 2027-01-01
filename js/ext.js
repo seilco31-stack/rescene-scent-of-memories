@@ -87,7 +87,7 @@ function outfitKeys(){
 /* 무대 의상은 활동 시기에 맞춤: Deja Vu = 네이비 체크, PULSE 이후 = 순백 깃털, 나머지 = 프릴 */
 const STAGE_ERA = { dejavu: 'stage_dejavu', pulse: 'stage_pulse' };
 function stageEra(){ const d = S.wearDate || (S.cal && S.cal.date); return d && window.RG_CAL ? RG_CAL.eraAt(d) : S.era; }
-const OUTDOOR = ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'];
+const OUTDOOR = ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','convenience_store'];   // 해외 도시(대만)는 겨울에도 따뜻해서 뺌(v17.11)
 function wearFor(o){
   if (!S) return null;
   if (o === 'stage' && ['office','dorm','night','meeting_room'].includes(S.bg)) return null;   // 앞 장면의 무대 의상이 회의실·숙소까지 이어지지 않게
@@ -383,7 +383,7 @@ title = function(){
 };
 /* 장 고르기 목록 확장 */
 CHAPTERS.splice(0, CHAPTERS.length,
-  ['prologue','1장 · 연습생'], ['debut','2장 · 데뷔 UhUh'], ['loveattack','3장 · Love Attack'],
+  ['prologue','1장 · 연습생'], ['debut','2장 · 데뷔 UhUh'], ['loveattack','3장 · LOVE ATTACK'],
   ['glowup','3-2 · Glow Up'], ['dejavu','3-3 · Deja Vu'], ['lipbomb','3-4 · lip bomb'], ['runaway','3-5 · Runaway'],
   ['anwon','4장 · 안원잘부'], ['pretty','5장 · Pretty Girl'], ['pulse','6장 · PULSE']);
 const LV = { prologue:0, debut:1, loveattack:2, glowup:2, dejavu:2, lipbomb:3, runaway:3, anwon:3, pretty:4, pulse:4 };
@@ -635,7 +635,7 @@ SCRIPT.prologue = [
   { s: 'minami', e: 'smile', t: '거제? 바다 있는 곳? 나도 바다 좋아해요!' },
   { s: 'woni', e: 'smile', t: '바다라면 자신 있지! 언젠가 거제 꼭 데려갈게.' },
   { c: [ { t: '"원이가 언니니까 미나미 잘 챙겨 줘."', fx: { trust: { woni: 3, minami: 2 } }, then: [{ s: 'woni', e: 'smile', t: '맡겨 주세요. 맏이 체질이에요, 제가.' }] },
-         { t: '"둘이 오늘부터 연습 짝꿍이야."', fx: { team: 4 }, then: [{ s: 'minami', e: 'smile', t: '짝꿍! 원이, 이 동작 같이 해요!' }] } ] },
+         { t: '"둘이 오늘부터 연습 짝꿍이야."', fx: { team: 4 }, then: [{ s: 'minami', e: 'smile', t: '짝꿍! 원이 언니, 이 동작 같이 해요!' }] } ] },
   { day: '2023년 5월', bg: 'practice', on: ['minami', 'woni', 'zena'], t: '봄. 세 번째 연습생은 문 앞에서 한참을 망설였다.' },
   { s: 'zena', e: 'normal', t: '…안녕하세요. 제나입니다. 경주에서 왔어요.' },
   { s: 'woni', e: 'smile', t: '경주! 나 거제야. 우리 경상도 동지네?' },
@@ -736,8 +736,8 @@ SCRIPT.runaway = albumChapter({ era: 'runaway', title: 'Runaway', chapter: '3-5 
          { s: 'liv', e: 'smile', t: '좋아! 너도? 나도! 한 번에 가자!' },
          { c: [ { t: '"둘이 화음 칭찬하기"', fx: { trust: { liv: 3, minami: 3 } }, then: [{ s: 'minami', e: 'smile', t: '동갑이라 숨 쉬는 타이밍도 같아요!' }] },
                 { t: '"한 번 더, 더 완벽하게"', fx: { skill: 4, cond: -3 }, then: [{ s: 'liv', e: 'normal', t: '…좋아요. 이번엔 진짜 완벽하게.' }] } ] } ],
-  dance: [ { s: 'woni', e: 'smile', t: '얘들아, 요즘 나 개인 채널 하나 해 볼까 생각 중이야.' },
-           { s: 'may', e: 'think', t: '언니라면 잘할 것 같아요. 진행이 이미 예능이에요.' } ],
+  dance: [ { s: 'woni', e: 'smile', t: '얘들아, 나 요즘 카메라만 켜지면 말이 술술 나온다.' },
+           { s: 'may', e: 'think', t: '알고 있어요. 언니 진행은 이미 예능이에요.' } ],
   shootOn: ['woni', 'zena'],
   shoot: [ { s: 'zena', e: 'normal', t: '이번엔 달리는 장면이 많아요. 저 달리기는 자신 있어요.' },
            { s: 'woni', e: 'smile', t: '제나 진짜 빠르다! 카메라가 못 따라가!' } ],
@@ -791,11 +791,7 @@ showFinal = function(){
 (function(){
   const gy = POOLS.live && POOLS.live.find(sc => JSON.stringify(sc).includes('갸루 라이브'));
   if (gy && gy[0]) { gy[0].cg = gy[0].cg || 'gyaru_live'; gy[0].outfit = 'gyaru'; gy.push({ outfit: null }); }
-  // v17.9: 거제 촬영과 갸루 특강 스케줄도 이야기와 같은 옷으로 (끝나면 평소 옷)
-  const V = POOLS.vlog || [], gj = V.find(sc => sc[0] && sc[0].bg === 'geoje'), gk = V.find(sc => JSON.stringify(sc).includes('기획: 갸루 특강'));
-  if (gj) { gj[0].outfit = 'geoje'; gj.push({ outfit: null }); }
-  const on = gk && gk.find(n => n.c), pick = on && on.c.find(c => c.t.includes('원이도 갸루')); if (pick) { pick.then[0].outfit = 'gyaru'; gk.push({ outfit: null }); }
-  const la = SCRIPT.loveattack.find(n => n.t && n.t.includes('Love Attack 안무 연습')); if (la) la.cg = 'loveattack';
+  const la = SCRIPT.loveattack.find(n => n.t && n.t.includes('LOVE ATTACK 안무 연습')); if (la) la.cg = 'loveattack';
   const la2 = SCRIPT.loveattack.find(n => n.bg === 'night'); if (la2) la2.cg = false;
 })();
 

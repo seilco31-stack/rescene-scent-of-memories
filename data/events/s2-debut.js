@@ -3,22 +3,22 @@ RG_ADD([
   {
     "id": "s2_yoyo", "cg": "yoyo", "date": "2024-02-29", "dateType": "real", "title": "YoYo 선공개",
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
-    "source": { "status": "verified", "urls": [{ "url": "https://en.wikipedia.org/wiki/Rescene", "label": "Yoyo 선공개 2024-02-29" }],
-      "summary": "2024년 2월 29일 선공개 싱글 Yoyo 공개." },
+    "source": { "status": "verified", "urls": [{ "url": "https://en.wikipedia.org/wiki/Rescene", "label": "YoYo 선공개 2024-02-29" }],
+      "summary": "2024년 2월 29일 선공개 싱글 YoYo 공개." },
     "bg": "dorm", "outfit": "casual", "bgm": "night",
     "script": [
       { "day": "2024.02.29 · 밤 11시 55분", "t": "숙소 거실. 다섯 명이 휴대폰 하나를 가운데 두고 둘러앉았다." },
       { "s": "liv", "e": "surprise", "t": "5분 남았어. 너도 떨려? 나도!" },
-      { "s": "zena", "e": "normal", "t": "아니이… 저 손에 땀 나요." },
+      { "s": "zena", "e": "normal", "t": "아니이… 나 손에 땀 난다." },
       { "s": "minami", "e": "smile", "t": "카운트다운 해요! 당당하게!" },
       { "all": true, "e": "surprise", "t": "\"3, 2, 1…!\"" },
-      { "t": "자정. 첫 노래 Yoyo가 세상에 나왔다." },
+      { "t": "자정. 첫 노래 YoYo가 세상에 나왔다." },
       { "c": [
         { "t": "\"다 같이 처음부터 끝까지 들어 보자.\"", "fx": { "trustAll": 3, "team": 4 }, "then": [{ "s": "woni", "e": "sad", "t": "…우리 목소리가 진짜 음원으로 나온다. 실감이 안 나." }] },
         { "t": "\"첫 댓글 같이 읽어 볼까?\"", "fx": { "fans": 300, "trust": { "may": 3 } }, "then": [{ "s": "may", "e": "smile", "t": "\"목소리 좋다\"… 이거 캡처해도 돼요? 평생 간직할래요." }] } ] },
       { "s": "ceo", "e": "smile", "on": ["ceo"], "t": "(메시지) 다들 수고했어요. 한 달 뒤, 진짜 데뷔예요." }
     ],
-    "rewards": { "items": ["Yoyo 첫 재생 기록"] }, "next": ["s2_showcase"]
+    "rewards": { "items": ["YoYo 첫 재생 기록"] }, "next": ["s2_showcase"]
   },
   {
     "id": "s2_showcase", "date": "2024-03-26", "dateType": "real", "title": "UhUh 데뷔 쇼케이스",
@@ -56,7 +56,7 @@ RG_ADD([
       { "s": "may", "e": "normal", "t": "목소리가 너무 커요, 언니. 다 들렸어요." },
       { "s": "zena", "e": "smile", "t": "아니이~ 벌칙 당첨이네." },
       { "c": [
-        { "t": "\"벌칙은 사투리로 애교 3종\"", "fx": { "fans": 800, "trust": { "zena": 3, "minami": 2 } }, "then": [{ "s": "minami", "e": "surprise", "t": "제가 사투리를? 제나, 가르쳐 줘!" }, { "s": "zena", "e": "smile", "t": "따라 하세요. \"오빠야~\" 아니고 \"리마인아~\"" }] },
+        { "t": "\"벌칙은 사투리로 애교 3종\"", "fx": { "fans": 800, "trust": { "zena": 3, "minami": 2 } }, "then": [{ "s": "minami", "e": "surprise", "t": "제가 사투리를? 제나, 가르쳐 줘!" }, { "s": "zena", "e": "smile", "t": "따라 해 봐라. \"오빠야~\" 아니고 \"리마인아~\"" }] },
         { "t": "\"벌칙은 매니저가 대신 받기\"", "fx": { "trustAll": 2, "team": 4 }, "then": [{ "all": true, "e": "smile", "t": "\"매니저님 최고!\"" }, { "t": "매니저의 어설픈 춤이 이날 최고의 장면이 됐다." }] } ] },
       { "s": "pd", "e": "smile", "t": "이거 반응 좋겠는데요? 다음에도 찍어요." }
     ],

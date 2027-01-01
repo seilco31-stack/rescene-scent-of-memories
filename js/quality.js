@@ -180,7 +180,7 @@ const STAGE_SCENE = {
 };
 const EPI = {
   woni: ['원이와 바다 사진', [['t', '모두 잠든 뒤, 원이가 거제 바다 사진이 담긴 액자를 들고 왔다.'], ['woni', 'normal', '맏이라서 괜찮은 척하던 거, 매니저님한텐 한 번도 안 통했죠?'], ['woni', 'smile', '다음엔 매니저님이 힘들 때 제가 먼저 물어볼게요. 약속! 우이!']]],
-  liv: ['리브의 마지막 농담', [['t', '리브가 불 꺼진 거실에서 대본 뒷면을 펼쳤다. 빼곡한 메모 끝에 한 줄이 남아 있었다.'], ['liv', 'normal', '"분위기 띄우는 사람도 누가 띄워 줘야 한다." 이거 매니저님이 해 준 말이야.'], ['liv', 'smile', '나 그 말로 여기까지 왔어. 고마웠지? 너도? …나도!']]],
+  liv: ['리브의 마지막 농담', [['t', '리브가 불 꺼진 거실에서 대본 뒷면을 펼쳤다. 빼곡한 메모 끝에 한 줄이 남아 있었다.'], ['liv', 'normal', '"분위기 띄우는 사람도 누가 띄워 줘야 한다." 이거 매니저님이 해 주신 말이에요.'], ['liv', 'smile', '저 그 말로 여기까지 왔어요. 고마워요, 매니저님. 너도? …나도!']]],
   minami: ['미나미의 새 단어', [['t', '미나미의 단어장 마지막 장에는 오늘 날짜가 적혀 있었다.'], ['minami', 'normal', '오늘 배운 말은요, "우리 집". 일본에도 있고, 여기에도 있어요.'], ['minami', 'smile', '갸루는 울어도 당당해요. 매니저님, 앞으로도 잘 부탁드려요. 야호!']]],
   may: ['메이의 동선 표', [['t', '메이가 접힌 종이 한 장을 내밀었다. 연습생 때 그린 첫 동선 표였다.'], ['may', 'normal', '다섯 점 옆에 점이 하나 더 있죠. 무대 옆, 매니저님 자리예요. 처음부터 그려 놨어요.'], ['may', 'smile', '기회는 그립감이 좋다. 근데 사람은… 온기가 좋네요.']]],
   zena: ['제나의 첫 가사', [['t', '제나가 노트를 등 뒤에 숨기고 한참을 서 있었다.'], ['zena', 'surprise', '저 가사 하나 썼는데요… 아니이, 웃지 마세요!'], ['zena', 'smile', '제목은 "문 앞"이에요. 그날 문 열어 준 사람한테 제일 먼저 보여 주고 싶었어요.']]],
@@ -325,8 +325,22 @@ css.textContent = `
 .cg{overflow:hidden}.cg img{position:absolute;inset:0;height:calc(100% - 96px);object-position:50% 60%}
 .cg img.cgb{height:100%;object-fit:cover;filter:blur(22px) brightness(.62);transform:scale(1.15)}
 @media (max-aspect-ratio:1/1){.cg img:not(.cgb){height:100%;object-fit:contain;object-position:50% 36%}}
-#pcPop{top:auto;bottom:calc(50% - 30px)}`;
+#pcPop{top:auto;bottom:calc(50% - 30px)}
+/* v17.11: 폰에서 세 명 이상이 함께 나오면 앞줄·뒷줄로 세워 크게. 얼굴은 읽기 단추 위로 올라옴 */
+@media (max-width:560px){.stage[data-rows] .ch{position:absolute;margin:0;height:auto;align-items:flex-start}
+.stage[data-rows] .ch img{max-height:none;width:100%}
+.stage[data-rows] .ch.b{z-index:0;-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%)}.stage[data-rows] .ch.f{z-index:1}}`;
 document.head.appendChild(css);
+/* 자리: [왼쪽 %, 너비 %, 아래 px, 앞줄인지] */
+const ROWS = { 3: [[20, 60, 150, 0], [-7, 62, 0, 1], [45, 62, 0, 1]], 4: [[-3, 57, 165, 0], [46, 57, 165, 0], [-7, 62, 0, 1], [45, 62, 0, 1]],
+  5: [[-9, 51, 165, 0], [24.5, 51, 185, 0], [58, 51, 165, 0], [-3, 60, 0, 1], [43, 60, 0, 1]], 6: [[-9, 51, 150, 0], [24.5, 51, 165, 0], [58, 51, 150, 0], [-9, 52, 0, 1], [24, 52, 0, 1], [57, 52, 0, 1]] };
+const _rowStage = drawStage;
+drawStage = function(...a){ _rowStage(...a);
+  const st = $id('stage'), ch = [...st.querySelectorAll('.ch')], r = ROWS[ch.length];
+  if (!r || ch.some(c => c.classList.contains('talk')) || (document.querySelector('.game.is-live') && innerHeight < 800)){ delete st.dataset.rows; return; }
+  st.dataset.rows = ch.length;
+  ch.forEach((c, i) => { const [l, w, b, f] = r[i]; c.classList.add(f ? 'f' : 'b'); if (innerWidth <= 560) c.style.cssText = `left:${l}%;width:${w}%;bottom:${b}px`; });
+};
 applyPref();
 window.RG_QUALITY = { ending, openShop, openSpots, startSpot, wayOf, lead, closest, pickEnd, setMode, LOG, PREF, SEEN, SPOTS, spotEvent };
 E.whenReady(() => { if (!S || !S.started) title(); });

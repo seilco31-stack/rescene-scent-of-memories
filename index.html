@@ -320,7 +320,7 @@ const CHAT={
   geoje:['거제! 야호~','거제 또 가줘ㅠ','방파제 컵라면 먹고 싶다','갸루 미나미 레전드','거제 시민입니다 환영해요ㅋㅋ','야호 떼창 준비 완료'],
   dialect:['제나 사투리 한 번만!!','신라공주님 등장','경상도 억양 귀여워','"머라카노" 해줘ㅋㅋ'],
   gyaru:['갸루귀신 등판','당당함이 갸루 마인드!','미나미 메이크업 알려줘'],
-  chart:['Love Attack 역주행 실화냐','차트 보고 소리 질렀어','1위 가자!!!','스밍 돌리는 중🔥'],
+  chart:['LOVE ATTACK 역주행 실화냐','차트 보고 소리 질렀어','1위 가자!!!','스밍 돌리는 중🔥'],
   worldcup:['너도? 나도! 무조건','오이쉬에 가즈아','기회는 그립감이 좋다 명언임','PD니무ㅋㅋㅋㅋ','결승 대진 미쳤다'],
   pokemon:['원이 파이리 인정','제나 꼬부기 찰떡','미나미 이상해씨ㅋㅋㅋ','뮤 자청하는 거 귀여워'],
 };
@@ -378,7 +378,7 @@ const POOLS={
        {t:'"무대 끝나고 다 같이 고기 먹자!"',fx:{trustAll:2,team:3},then:[{all:true,e:'smile',t:'"고기!!!"'}]}]}],
  ],
  cf:[
-  [{bg:'studio',on:['zena','woni','liv']},{t:'가상 브랜드 "할리데이 커피"의 가을 디저트 광고 촬영장.'},{s:'zena',e:'think',t:'감독님이 "따뜻하게"라고 하셨는데 표정이 너무 딱딱한 것 같아요.'},
+  [{bg:'studio',on:['zena','woni','liv']},{t:'가상 브랜드 "할리데이 커피"의 새 디저트 광고 촬영장.'},{s:'zena',e:'think',t:'감독님이 "따뜻하게"라고 하셨는데 표정이 너무 딱딱한 것 같아요.'},
    {c:[{t:'"멤버들이랑 장난치면서 찍어 봐."',fx:{trust:{zena:4},team:3,fans:600},then:[{s:'woni',e:'smile',t:'제나야, 롤케이크 한 입만! 진짜 한 입만!'},{s:'zena',e:'smile',t:'푸핫, 하지 마~!'},{t:'감독: "그거예요! 지금 그 표정!"'}]},
        {t:'"모니터 같이 보면서 각도를 찾자."',fx:{trust:{zena:6}},then:[{s:'zena',e:'smile',t:'이쪽이 훨씬 자연스럽네요. 같이 보니까 달라요.'}]}]}],
   [{bg:'studio',on:['minami','may']},{t:'피자 광고 촬영. 치즈가 길게 늘어나는 컷을 찍어야 한다.'},{s:'minami',e:'surprise',t:'치즈가 자꾸 끊어져요! 벌써 열두 번째예요!'},
@@ -392,17 +392,17 @@ const POOLS={
        {t:'직접 손으로 신호를 준다',fx:{trustAll:1},then:[{t:'두 번 만에 성공. 감독님이 엄지를 들었다.'}]}]}],
  ],
  vlog:[
-  [{bg:'geoje',on:['woni','minami'],outfit:'casual'},{t:'안원잘부 촬영. 바닷바람이 부는 방파제.'},{s:'woni',e:'smile',t:'여러분, 여기가 제 고향 거제예요! 오늘은 방파제에서 컵라면 먹을 거예요.'},{s:'minami',e:'surprise',t:'바다 보면서 라면이라니, 사치다!'},
-   {c:[{t:'"신발 벗고 방파제 걸어 볼래?"',fx:{trust:{woni:3,minami:3},fans:800},then:[{t:'두 사람은 신발을 한 짝씩 바꿔 신고 손을 잡고 걸었다.',cg:'geoje'},{s:'minami',e:'smile',t:'이 장면 평생 기억할 것 같아요.'}]},
-       {t:'"동네 어르신께 인사드리는 장면 찍자."',fx:{fans:1200,trust:{woni:4}},then:[{t:'어르신: "아이고, TV 나오는 아가씨네! 밥은 묵었나?"'},{s:'woni',e:'smile',t:'네! 라면 먹었어요! 거제 최고예요!'}]}]}],
+  [{bg:'dorm',on:['woni','minami'],outfit:'casual'},{t:'안원잘부 기획: 냉장고에 남은 재료로 한 끼 만들기.'},{s:'woni',e:'smile',t:'여러분, 숙소 냉장고 공개합니다! …달걀 세 개랑 김치뿐인데요?'},{s:'minami',e:'surprise',t:'언니, 이걸로 다섯 명이 먹어요? 마술이다!'},
+   {c:[{t:'"둘이 눈 안 보고 동시에 재료 하나씩 골라 봐."',fx:{trust:{woni:3,minami:3},fans:800},then:[{t:'두 사람이 동시에 내민 건 똑같이 김치였다.'},{s:'minami',e:'smile',t:'마음이 통했다! 오늘 메뉴는 김치, 더하기 김치예요!'}]},
+       {t:'"원이 어머니 비법을 떠올려 보자."',fx:{fans:1200,trust:{woni:4}},then:[{t:'원이가 달걀말이를 세 번 만에 성공했다. 김이 모락모락 올라왔다.'},{s:'woni',e:'smile',t:'됐다! 모양은 좀 그래도 맛은 집 맛이에요!'}]}]}],
   [{bg:'dorm',on:['zena','woni']},{t:'안원잘부 기획: 사투리 봉인해제 편.'},{s:'woni',e:'smile',t:'제나야, 오늘은 사투리 마음껏 써도 돼. 봉인해제!'},{s:'zena',e:'think',t:'갑자기 쓰라니까 오히려 안 나오는데…'},
-   {c:[{t:'"경주 친구랑 통화한다고 생각해 봐."',fx:{trust:{zena:5},fans:1500},then:[{s:'zena',e:'smile',t:'…니 밥 뭇나? 아 진짜 나와 버렸다!'},{t:'이 영상은 나중에 조회수 200만을 넘었다.'}]},
+   {c:[{t:'"경주 친구랑 통화한다고 생각해 봐."',fx:{trust:{zena:5},fans:1500},then:[{s:'zena',e:'smile',t:'…니 밥 뭇나? 아 진짜 나와 버렸다!'},{t:'이 영상 댓글 창은 며칠 동안 전국 사투리로 가득 찼다.'}]},
        {t:'"원이가 먼저 거제 사투리로 시작해."',fx:{trust:{woni:3,zena:3},fans:1000},then:[{s:'woni',e:'smile',t:'마, 제나야~ 이리 와 봐라~'},{s:'zena',e:'surprise',t:'그건 사투리가 아니고 그냥 웃긴 거잖아!'}]}]}],
-  [{bg:'dorm',on:['minami','woni']},{t:'안원잘부 기획: 갸루 특강.'},{s:'minami',e:'smile',t:'갸루의 핵심은요, 당당함이에요! 메이크업은 그다음!'},{s:'woni',e:'surprise',t:'너 지금 이렇게 하고 거제 가잖아? 거제 시민들한테 혼나!'},
-   {c:[{t:'미나미에게 받아쳐 보라고 눈짓한다',fx:{trust:{minami:5},fans:2000,flag:'yaho'},then:[{s:'minami',e:'smile',t:'거제! 야호~!'},{t:'이 한 마디가 나중에 전국적인 밈이 될 줄은 아무도 몰랐다.',sfx:'trust'}]},
-       {t:'"원이도 갸루 해 보자."',fx:{trust:{woni:3,minami:3},fans:900},then:[{s:'woni',e:'smile',t:'어때요? 저 갸루 원이예요!'},{s:'minami',e:'smile',t:'합격! 갸루 원이 언니 탄생!'}]}]}],
-  [{bg:'office',on:['woni']},{t:'안원잘부 편집 회의. 다음 영상 주제를 정해야 한다.'},{s:'woni',e:'normal',t:'멤버 포켓몬 닮은꼴 Q&A 어때요? 저는 파이리, 제나는 꼬부기!'},
-   {c:[{t:'"미나미는 이상해씨 아니야?"',fx:{trust:{woni:3},fans:700},then:[{s:'woni',e:'smile',t:'ㅋㅋㅋ 미나미가 질색하면서 자기는 뮤래요!'}]},
+  [{bg:'dorm',on:['minami','woni']},{t:'안원잘부 기획: 서로의 말 하나씩 가르쳐 주기.'},{s:'woni',e:'smile',t:'오늘의 거제 말은 "단디". 정신 똑바로 차리고 야무지게, 그런 뜻이야.'},{s:'minami',e:'think',t:'단디… 짧은데 뜻이 길다! 그럼 저는 치바에서 쓰던 말 알려 드릴게요.'},
+   {c:[{t:'"배운 말로 바로 한 문장씩!"',fx:{trust:{minami:5},fans:2000},then:[{s:'minami',e:'smile',t:'언니, 카메라 단디 봐요!'},{t:'원이가 손뼉을 치며 웃었다. 그날 숙소 유행어는 "단디"가 되었다.',sfx:'trust'}]},
+       {t:'"몸짓만으로 맞혀 보자."',fx:{trust:{woni:3,minami:3},fans:900},then:[{s:'woni',e:'surprise',t:'그건 춤이야, 말이야?'},{s:'minami',e:'smile',t:'둘 다예요! 정답은 "힘내"!'}]}]}],
+  [{bg:'office',on:['woni']},{t:'안원잘부 편집 회의. 다음 영상 주제를 정해야 한다.'},{s:'woni',e:'normal',t:'멤버 닮은 동물 Q&A 어때요? 저는 강아지, 제나는 거북이!'},
+   {c:[{t:'"미나미는 다람쥐 아니야?"',fx:{trust:{woni:3},fans:700},then:[{s:'woni',e:'smile',t:'ㅋㅋㅋ 미나미가 질색하면서 자기는 표범이래요!'}]},
        {t:'"팬들 투표로 정하자."',fx:{fans:1100,trustAll:1},then:[{s:'woni',e:'smile',t:'좋아요! 댓글로 받아 볼게요.'}]}]}],
  ],
  live:[
@@ -416,7 +416,7 @@ const POOLS={
    {chat:['갸루입문: 제나 갸루 대박','신라팬: 신라공주가 갸루라니','야호요정: 거제! 야호~']},
    {c:[{t:'💬 "신라공주가 갸루라니"',fx:{trust:{zena:4},fans:900},then:[{s:'zena',e:'smile',t:'신라 갸루, 오늘부터 시작입니더!'}]},
        {t:'💬 "거제! 야호~"',fx:{trust:{minami:4},fans:1100},then:[{s:'minami',e:'smile',t:'거제! 야호~! 이거 하면 다들 따라 해요!'}]}]},
-   {liveOff:true,t:'라이브 종료. "갸루 제나"가 실시간 검색어에 올랐다.'}],
+   {liveOff:true,t:'라이브 종료. "갸루 제나"가 실시간 트렌드에 올랐다.'}],
   [{liveOn:{title:'새벽 기습 라이브',viewers:2100,topic:'base'},bg:'night',on:['liv','may']},{s:'liv',e:'smile',t:'쉿, 다들 자요. 저희만 몰래 켰어요.'},
    {chat:['새벽세시: 이 시간에 라이브라니ㅠ','리마인_03: 자라 얘들아ㅋㅋ','민트초코: 무슨 노래 듣고 있어요?']},
    {c:[{t:'💬 "자라 얘들아ㅋㅋ"',fx:{cond:5,trust:{liv:2,may:2}},then:[{s:'may',e:'smile',t:'네~ 10분만 하고 잘게요! 약속!'}]},
@@ -492,9 +492,9 @@ const SCRIPT={
       {t:'"원이 생각은 어때? 부담되면 말해도 돼."',fx:{trust:{woni:10}},then:[{s:'woni',e:'sad',t:'솔직히 떨려요. 근데… 해 볼게요. 다들 있으니까.'}]}]},
   {go:'debut'}],
  debut:[
-  {chapter:'2장 · 데뷔',sub:'선공개 Yoyo, 그리고 데뷔곡 UhUh'},
+  {chapter:'2장 · 데뷔',sub:'선공개 YoYo, 그리고 데뷔곡 UhUh'},
   {day:'데뷔 쇼케이스',bg:'backstage',on:MEM,outfit:'stage'},
-  {t:'데뷔 쇼케이스 대기실. 선공개곡 Yoyo가 나간 지 한 달, 드디어 오늘이다.'},
+  {t:'데뷔 쇼케이스 대기실. 선공개곡 YoYo가 나간 지 한 달, 드디어 오늘이다.'},
   {s:'may',e:'sad',t:'손이 떨려요. 무대에서 넘어지면 어떡하죠?'},
   {s:'zena',e:'normal',t:'메이야, 숨 크게 쉬어. 나도 떨려.'},
   {c:[{t:'다 같이 손을 모으고 구호를 외치자고 한다',fx:{team:6,trustAll:2},then:[{s:'woni',e:'smile',t:'하나, 둘, 셋! 리센느!'},{all:true,e:'smile',t:'"향기로 기억될 리센느!"'}]},
@@ -511,9 +511,9 @@ const SCRIPT={
   {pick:{label:'데뷔 3주차',options:['show','sign','rest','meal']}},
   {go:'loveattack'}],
  loveattack:[
-  {chapter:'3장 · Love Attack',sub:'노래는 좋은데, 아직 아무도 모른다'},
-  {day:'Love Attack 활동',bg:'practice',on:['minami','may','zena'],outfit:'practice'},
-  {t:'새 앨범 Scenedrome. 타이틀곡 Love Attack 안무 연습이 한창이다.'},
+  {chapter:'3장 · LOVE ATTACK',sub:'노래는 좋은데, 아직 아무도 모른다'},
+  {day:'LOVE ATTACK 활동',bg:'practice',on:['minami','may','zena'],outfit:'practice'},
+  {t:'새 앨범 SCENEDROME. 타이틀곡 LOVE ATTACK 안무 연습이 한창이다.'},
   {t:'새벽 2시. 미나미가 혼자 같은 구간만 반복하고 있다.',on:['minami'],bg:'practice_night'},
   {s:'minami',e:'surprise',t:'앗, 매니저님! 저는 괜찮아요. 조금만 더 맞춰 보고 싶어서요.'},
   {clue:'diary'},{clue:'sheet'},
@@ -522,8 +522,8 @@ const SCRIPT={
     ng:[{s:'minami',e:'normal',t:'아… 그건 상관없어요. 그냥 제 욕심이에요.'},{t:'미나미는 웃었지만 진짜 이유는 말하지 않았다.'}]}},
   {bg:'office',on:['ceo']},
   {s:'ceo',e:'sad',t:'음원 성적이 기대만큼은 아니네요. 그래도 이 노래, 언젠가 사람들이 알아줄 거예요.'},
-  {pick:{label:'Love Attack 1주차',options:['show','practice','live','rest']}},
-  {pick:{label:'Love Attack 2주차',options:['show','sign','cf','meal']}},
+  {pick:{label:'LOVE ATTACK 1주차',options:['show','practice','live','rest']}},
+  {pick:{label:'LOVE ATTACK 2주차',options:['show','sign','cf','meal']}},
   {bg:'dorm',on:MEM,t:'활동 마지막 날 밤, 숙소.'},
   {s:'liv',e:'sad',t:'우리 노래 좋은데… 왜 사람들이 몰라 줄까요.'},
   {c:[{t:'"좋은 노래는 결국 돌아와. 기다려 보자."',fx:{trustAll:3,flag:'believe'},then:[{s:'woni',e:'smile',t:'맞아요. 우리끼리라도 계속 좋아하자.'}]},
@@ -544,11 +544,11 @@ const SCRIPT={
   {bg:'office',on:['ceo','woni']},
   {s:'ceo',e:'surprise',t:'매니저님!! 안원잘부 영상 조회수가 계속 올라가요. 구독자도 매일 늘고 있어요!'},
   {s:'woni',e:'surprise',t:'진짜요? 저 그냥 재밌게 찍은 건데…'},
-  {s:'ceo',e:'surprise',t:'그리고 이거 봐요. Love Attack이… 차트에 다시 올라왔어요.'},
+  {s:'ceo',e:'surprise',t:'그리고 이거 봐요. LOVE ATTACK이… 차트에 다시 올라왔어요.'},
   {clue:'chart'},
   {day:'역주행 긴급 라이브',liveOn:{title:'🔥 역주행 기념 긴급 라이브',viewers:18000,topic:'chart'},bg:'dorm',on:MEM},
   {s:'woni',e:'surprise',t:'여러분… 이게 무슨 일이에요? 2년 전 노래가 차트에 있어요!'},
-  {chat:['거제사람: 거제! 야호~','리마인_03: 우리가 처음부터 말했잖아 명곡이라고','스밍요정: 스밍 돌리는 중🔥','향기수집가: Love Attack 역주행 실화냐']},
+  {chat:['거제사람: 거제! 야호~','리마인_03: 우리가 처음부터 말했잖아 명곡이라고','스밍요정: 스밍 돌리는 중🔥','향기수집가: LOVE ATTACK 역주행 실화냐']},
   {s:'liv',e:'sad',t:'울 것 같아요… 우리 노래를 이제라도 들어 주셔서 고마워요.'},
   {c:[{t:'💬 "우리가 처음부터 말했잖아 명곡이라고"',fx:{trustAll:3,fans:3000},then:[{s:'may',e:'smile',t:'처음부터 있어 준 리마인, 진짜 고마워요.'}]},
       {t:'💬 "거제! 야호~"',fx:{fans:4000,trust:{minami:3,woni:3}},then:[{all:true,e:'smile',t:'"거제! 야호~!!"'},{t:'시청자 수가 순식간에 2만 명을 넘었다.'}]}]},
@@ -568,11 +568,11 @@ const SCRIPT={
       {t:'🏆 원이 "오이쉬에"',fx:{trust:{woni:5}},then:[{s:'woni',e:'smile',t:'오이쉬에~! 매니저님 최고!'},{t:'하지만 최종 멤버 투표 우승은 리브의 "너도? 나도!"였다.'}]},
       {t:'🏆 메이 "기회는 그립감이 좋다"',fx:{trust:{may:5}},then:[{s:'may',e:'smile',t:'역시 매니저님은 뭘 좀 아셔!'},{t:'최종 멤버 투표 우승은 리브의 "너도? 나도!"였다.'}]},
       {t:'🏆 미나미 "PD니무"',fx:{trust:{minami:5}},then:[{s:'minami',e:'smile',t:'PD니무~! 감사합니다!'},{t:'최종 멤버 투표 우승은 리브의 "너도? 나도!"였다.'}]}]},
-  {s:'liv',e:'smile',t:'멤버들이랑 케미가 잘 맞아서 뽑힌 것 같아요. 너도? 나도!'},
+  {s:'liv',e:'smile',t:'이 말은 저 혼자 완성 못 해요. 누가 꼭 대답해 줘야 하거든요. 너도? 나도!'},
   {liveOff:true,t:'3만 명이 함께한 라이브가 끝났다.'},
   {pick:{label:'컴백 1주차',options:['show','cf','live','rest']}},
   {pick:{label:'컴백 2주차',options:['show','cf','sign','meal']}},
-  {day:'금요일 밤',bg:'night',on:['liv']},
+  {day:'월요일 밤',bg:'night',on:['liv']},
   {t:'내일은 음악방송 1위 후보 무대. 숙소 옥상에 리브가 혼자 앉아 있다.'},
   {s:'liv',e:'sad',t:'저는 늘 분위기 띄우는 역할인데, 무대에서도 보탬이 되고 있는지 모르겠어요.'},
   {clue:'letter'},
@@ -647,12 +647,13 @@ function soundPanel(back){
    <div class="label">배경음악</div>
    <div class="seg"><button id="mBase" class="${SND.custom?'':'on'}">게임 기본 음악</button><button id="mMine" class="${SND.custom?'on':''}">내 음악 파일${customName?' · '+customName.slice(0,18):''}</button></div>
    <label class="mini" for="musicFile" style="justify-self:start">🎵 음악 파일 고르기</label><input type="file" id="musicFile" accept="audio/*" hidden>
+   <p class="fine">게임 기본 음악 8곡과 효과음은 이 게임을 위해 새로 만든 소리예요. 소리 설정은 이 기기에 기억돼요.</p>
    <p class="fine">리센느 음원은 저작권 때문에 게임에 직접 넣을 수 없어요. 갖고 계신 음원 파일(MP3 등)을 고르면 이 브라우저에서만 배경음악으로 반복 재생돼요. 파일은 어디에도 올라가지 않아요.</p>
    <button class="go" id="sDone">닫기</button>`;
   $('sOn').onclick=()=>{SND.init();SND.setOn(true);SND.sfx('choice');soundPanel(back)};
   $('sOff').onclick=()=>{SND.setOn(false);soundPanel(back)};
-  $('vOn').onclick=()=>{SND.voice=true;SND.init();SND.blip('woni');soundPanel(back)};
-  $('vOff').onclick=()=>{SND.voice=false;soundPanel(back)};
+  $('vOn').onclick=()=>{SND.voice=true;SND.save&&SND.save();SND.init();SND.blip('woni');soundPanel(back)};
+  $('vOff').onclick=()=>{SND.voice=false;SND.save&&SND.save();soundPanel(back)};
   $('vol').oninput=e=>SND.setVol(+e.target.value);
   $('mBase').onclick=()=>{SND.custom=false;$('bgmAudio').pause();idbSet('bgm',null);customName='';soundPanel(back)};
   $('mMine').onclick=()=>{if($('bgmAudio').src){SND.custom=true;SND.playCustom();soundPanel(back)}else $('musicFile').click()};
@@ -1067,7 +1068,7 @@ function showFinal(){
   else end=['아직 알아 갈 게 많은 사이','1위의 기쁨은 함께했지만, 멤버 한 명 한 명과 더 가까워질 수 있어요.'];
   const B=[];
   if(S.flags.yaho)B.push(['🌊','거제 바닷바람의 향','"거제! 야호~"가 울려 퍼지던 방파제']);
-  if(S.flags.reverse)B.push(['🍊','역주행의 향','2년 만에 다시 피어난 Love Attack']);
+  if(S.flags.reverse)B.push(['🍊','역주행의 향','2년 만에 다시 피어난 LOVE ATTACK']);
   if(S.flags.letterOk)B.push(['💌','팬레터의 향','손글씨 편지지의 은은한 종이 향']);
   if(S.trust.minami>=50)B.push(['🌙','새벽 연습실의 향','킬링 파트를 반복하던 밤의 공기']);
   B.push(['🏆','첫 1위의 향','꽃다발과 트로피, 그리고 눈물']);
@@ -1080,7 +1081,7 @@ function showFinal(){
    <p class="fine">스케줄마다 나오는 상황이 매번 달라요. 다른 선택으로 다시 해 보세요.</p>`;
   $('again').onclick=()=>{S=fresh();title()};$('panel').hidden=false;
 }
-const CHAPTERS=[['prologue','1장 · 연습생 시절'],['debut','2장 · 데뷔 (UhUh)'],['loveattack','3장 · Love Attack'],['anwon','4장 · 안원잘부'],['pretty','5장 · Pretty Girl, 첫 1위']];
+const CHAPTERS=[['prologue','1장 · 연습생 시절'],['debut','2장 · 데뷔 (UhUh)'],['loveattack','3장 · LOVE ATTACK'],['anwon','4장 · 안원잘부'],['pretty','5장 · Pretty Girl, 첫 1위']];
 function startAt(sc,i){S=fresh();S.started=true;MEM.forEach(m=>S.trust[m]=30+i*7);S.skill=40+i*5;S.fans=[300,3000,8000,15000,60000][i];if(i>=3)S.clues=['photo','diary','sheet'];if(i>=4){S.flags.reverse=true;S.clues.push('chart')}$('panel').hidden=true;load(sc)}
 function trustRows(){return `<div class="trust">${MEM.map(m=>`<div class="trow"><span>${CH[m].name}</span><div class="track"><div class="fill" style="width:${S.trust[m]}%;background:${CH[m].color}"></div></div><span class="num">${S.trust[m]}</span></div>`).join('')}</div>`}
 $('trustBtn').onclick=()=>{
@@ -1131,3 +1132,4 @@ start();
 <script src="js/calendar.js"></script>
 <script src="js/cards.js"></script>
 <script src="js/quality.js"></script>
+<script src="js/sound.js"></script>

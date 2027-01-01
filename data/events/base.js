@@ -54,7 +54,7 @@ RG_SEASONS([
     { "no": 35, "title": "PULSE", "sub": "2026.11.03 · With", "era": "pulse", "events": ["s7_pulse"], "release": "PULSE · With", "memory": "pulse" } ] },
   { "no": 8, "title": "NOTES", "chapters": [
     { "no": 36, "title": "첫 단독 콘서트 발표", "sub": "2026.11.11 발표 · 공연 2027.02 예정", "era": "pulse", "events": ["s8_announce"] },
-    { "no": 37, "title": "세트리스트 회의", "sub": "🔮 가상 미래", "era": "pulse", "events": ["s8_setlist"], "free": 2 },
+    { "no": 37, "title": "세트리스트 회의", "sub": "✏️ 게임 창작", "era": "pulse", "events": ["s8_setlist"], "free": 2 },
     { "no": 38, "title": "리허설", "sub": "🔮 가상 미래", "era": "pulse", "events": ["s8_rehearsal"], "picks": [{ "label": "콘서트 준비", "options": ["practice", "rest", "meal", "live"] }] },
     { "no": 39, "title": "콘서트 당일", "sub": "🔮 가상 미래", "era": "pulse", "events": ["s8_concert"] },
     { "no": 40, "title": "SCENT OF MEMORIES", "sub": "🔮 가상 미래 · 엔딩", "era": "pulse", "events": ["s8_epilogue"] } ] }

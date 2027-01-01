@@ -40,7 +40,7 @@ RG_PATCH({
   "s7_busy":          { "gameDate": "2026-09-09", "slot": "pm", "category": "ad", "actualEventDate": "2026-09-09", "dateNote": "9월 9일 명예시민 의결, 증서는 10월 24일" },
   "s7_pulse":         { "gameDate": "2026-11-03", "slot": "pm",  "category": "album", "publishDate": "2026-11-03" },
   "s8_announce":      { "gameDate": "2026-11-11", "slot": "pm", "category": "concert", "publishDate": "2026-11-11" },
-  "s8_setlist":       { "gameDate": "2026-12-15", "slot": "pm",  "category": "concert", "dateNote": "가상 미래" },
+  "s8_setlist":       { "gameDate": "2026-12-15", "slot": "pm",  "category": "concert", "dateNote": "게임용 가상 일정" },
   "s8_rehearsal":     { "gameDate": "2027-02-15", "slot": "pm",  "category": "concert", "dateNote": "가상 미래" },
   "s8_concert":       { "gameDate": "2027-02-19", "slot": "eve", "category": "concert", "dateNote": "공연일은 발표된 예정일, 내용은 가상 미래" },
   "s8_epilogue":      { "gameDate": "2027-02-21", "slot": "night", "category": "concert", "dateNote": "가상 미래" }

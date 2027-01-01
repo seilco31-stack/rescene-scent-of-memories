@@ -51,8 +51,8 @@ window.RG = {
   /* 활동(에라) 타임라인. 날짜는 Wikipedia 기준 */
   ERAS: [
     { id: 'trainee',    title: '연습생',          date: '2022~2024.02', tag: 'fan',      scent: null },
-    { id: 'uhuh',       title: 'Re:Scene · UhUh', date: '2024.03.26 (선공개 Yoyo 2024.02.29)', tag: 'official', scent: ['플로럴', 'fan'] },
-    { id: 'loveattack', title: 'SCENEDROME · Love Attack', date: '2024.08.27', tag: 'official', scent: ['앰버그리스', 'fan'] },
+    { id: 'uhuh',       title: 'Re:Scene · UhUh', date: '2024.03.26 (선공개 YoYo 2024.02.29)', tag: 'official', scent: ['플로럴', 'fan'] },
+    { id: 'loveattack', title: 'SCENEDROME · LOVE ATTACK', date: '2024.08.27', tag: 'official', scent: ['앰버그리스', 'fan'] },
     { id: 'glowup',     title: 'Glow Up',         date: '2025.02.05', tag: 'official', scent: ['비누', 'fan'] },
     { id: 'dejavu',     title: 'Dearest · Deja Vu', date: '2025.07.02', tag: 'official', scent: ['비에 젖은 풀잎', 'fan'] },
     { id: 'lipbomb',    title: 'lip bomb · Heart Drop', date: '2025.11.25 (선공개 2025.11.06)', tag: 'official', scent: ['베리', 'fan'] },
