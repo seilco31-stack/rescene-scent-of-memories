@@ -25,6 +25,24 @@ function applyPref(){
   $id('game').style.setProperty('--tz', (SIZE[PREF.size] || SIZE.m)[1]);
   window.RG_TYPE = (SPEED[PREF.speed] || SPEED.n)[1];
 }
+/* 전체화면 (v17.11): 지원하는 브라우저에서만 단추가 보임. 설정은 저장하지 않음(브라우저가 매번 직접 누르기를 요구함) */
+const FS = {
+  root: document.documentElement,
+  can: () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(FS.root.requestFullscreen || FS.root.webkitRequestFullscreen),
+  on: () => !!(document.fullscreenElement || document.webkitFullscreenElement),
+  set(v){
+    try {
+      if (v && !FS.on()){ const r = FS.root.requestFullscreen ? FS.root.requestFullscreen({ navigationUI: 'hide' }) : FS.root.webkitRequestFullscreen(); if (r && r.catch) r.catch(() => toast('전체화면으로 바꾸지 못했어요')); }
+      else if (!v && FS.on()){ const r = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if (r && r.catch) r.catch(() => {}); }
+    } catch(_){ toast('전체화면으로 바꾸지 못했어요'); }
+  },
+  sync(){ const b = $id('fsBtn'); if (!b) return; b.hidden = !FS.can(); b.setAttribute('aria-pressed', FS.on()); b.setAttribute('aria-label', FS.on() ? '전체화면 끝내기' : '전체화면으로 보기'); document.body.classList.toggle('fs-on', FS.on());
+    const f = $id('fsBtn2'); if (f) f.textContent = FS.on() ? '전체화면 끝내기' : '전체화면으로 보기';
+    if (!$id('menu').hidden && document.querySelector('[data-qfs]')) X.openMenu('settings'); }
+};
+['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, FS.sync));
+$id('fsBtn').onclick = () => FS.set(!FS.on()); FS.sync();
+window.RG_FS = FS;
 X.TABFN.settings = () => {
   const row = (key, label, map) => `<div class="mcard"><b>${label}</b><div class="seg">${Object.keys(map).map(k => `<button data-pref="${key}" data-val="${k}" class="btn44 ${PREF[key] === k ? 'on' : ''}">${map[k][0]}</button>`).join('')}</div></div>`;
   return `${row('size', '글자 크기', SIZE)}${row('speed', '글자가 나오는 속도', SPEED)}${row('auto', '자동 진행 속도', AUTO)}
@@ -32,6 +50,8 @@ X.TABFN.settings = () => {
       <div class="seg"><button data-pref="hint" data-val="1" class="btn44 ${PREF.hint ? 'on' : ''}">보기</button><button data-pref="hint" data-val="" class="btn44 ${PREF.hint ? '' : 'on'}">숨기기</button></div></div>
     <div class="mcard"><b>새 그림 찾기</b><span class="fine">art 폴더에 새 그림을 넣어 시험할 때만 켜요. 켜면 화면이 새로고침되고 조금 느려져요.</span>
       <div class="seg"><button data-qprobe="1" class="btn44 ${read('rescene-probe', 0) === 1 ? 'on' : ''}">켜기</button><button data-qprobe="0" class="btn44 ${read('rescene-probe', 0) === 1 ? '' : 'on'}">끄기</button></div></div>
+    <div class="mcard"><b>전체화면</b><span class="fine">${FS.can() ? '주소창과 위아래 줄을 숨기고 화면 가득 보여 줘요. 다시 누르거나 뒤로 가기를 하면 돌아와요.' : '이 화면에서는 전체화면 단추를 쓸 수 없어요. 브라우저 메뉴의 "홈 화면에 추가"로 넣어 두면 주소창 없이 화면 가득 열려요.'}</span>
+      ${FS.can() ? `<div class="seg"><button data-qfs="1" class="btn44 ${FS.on() ? 'on' : ''}">켜기</button><button data-qfs="0" class="btn44 ${FS.on() ? '' : 'on'}">끄기</button></div>` : ''}</div>
     <button class="go ghost" data-qsnd="1">🔊 소리·음악 설정</button>`;
 };
 
@@ -298,7 +318,8 @@ title = function(){
 };
 
 document.addEventListener('click', e => {
-  const t = e.target.closest && e.target.closest('[data-pref],[data-qsnd],[data-qprobe]'); if (!t) return;
+  const t = e.target.closest && e.target.closest('[data-pref],[data-qsnd],[data-qprobe],[data-qfs]'); if (!t) return;
+  if (t.dataset.qfs){ FS.set(t.dataset.qfs === '1'); return; }
   if (t.dataset.qprobe){ write('rescene-probe', +t.dataset.qprobe); location.reload(); return; }
   if (t.dataset.qsnd){ $id('menu').hidden = true; SND.init(); const open = !$id('panel').hidden; soundPanel(open && S && S.cal && !(S.queue || []).length ? C.openDay : S && S.started ? null : title); return; }
   const k = t.dataset.pref; PREF[k] = k === 'hint' ? !!t.dataset.val : t.dataset.val; write('rescene-prefs', PREF); applyPref(); X.openMenu('settings');

@@ -20,6 +20,7 @@ window.RG_EVENT_FILES = [
   'x-2026-cu.js',
   'x-2026-11-awards.js',
   'x-2026-12-yearend.js',
+  'x-driving-lessons.js',
   'timeline.js',
   'free-activities.js',
   'free-lines.js',

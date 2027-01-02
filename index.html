@@ -2,6 +2,11 @@
 <title>리센느 스토리</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8c5cd6">
+<link rel="apple-touch-icon" href="art/icon_192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: one game screen — scene stage with SD characters, a dialogue box docked at the bottom, a small HUD on top. Deliberately single-theme (a lit stage). */
@@ -25,6 +30,7 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 .cg{position:absolute;inset:0;z-index:3;background:#000;animation:cgin .6s ease}.cg[hidden]{display:none}.cg img{width:100%;height:100%;object-fit:cover;display:block}@keyframes cgin{from{opacity:0}to{opacity:1}}
 .hud{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;z-index:5;pointer-events:none}
 .hud .grp{display:flex;flex-wrap:wrap;gap:6px}
+#fsBtn{min-width:34px;min-height:28px;justify-content:center;cursor:pointer;color:inherit}#fsBtn[aria-pressed="true"]{background:#8c5cd6;color:#fff}
 .pill{background:rgba(255,250,243,.9);border-radius:999px;padding:4px 10px;font-size:13px;display:flex;gap:5px;align-items:center;pointer-events:auto;border:0}
 .pill b{font-family:var(--mono);font-weight:500}
 .pill.day{font-family:var(--display);font-size:15px;background:var(--accent);color:var(--paper)}
@@ -125,7 +131,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div class="bg" id="bg"></div>
   <div class="hud">
     <div class="grp"><span class="pill day" id="day">프롤로그</span><span class="pill"><span>팬</span><b id="fans">12,000</b></span><span class="pill"><span>컨디션</span><b id="cond">80</b></span></div>
-    <div class="grp"><button class="pill" id="sndBtn" aria-label="소리 설정">🔊 소리</button><button class="pill" id="trustBtn" aria-label="멤버 신뢰도 보기">신뢰도 보기</button></div>
+    <div class="grp"><button class="pill" id="fsBtn" aria-label="전체화면으로 보기" aria-pressed="false" hidden><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="pill" id="sndBtn" aria-label="소리 설정">🔊 소리</button><button class="pill" id="trustBtn" aria-label="멤버 신뢰도 보기">신뢰도 보기</button></div>
   </div>
   <div class="stage" id="stage"></div>
   <div class="cg" id="cg" hidden></div>
@@ -1102,13 +1108,14 @@ function title(){
    <button class="go" id="startBtn">처음부터 시작하기</button>
    <div class="label">장 골라서 하기</div>
    <div class="seg">${CHAPTERS.slice(1).map(([k,n],i)=>`<button data-ch="${k}" data-i="${i+1}">${n}</button>`).join('')}</div>
-   <div class="row"><button class="mini" id="artBtn">그림 바꾸기</button><button class="mini" id="sndBtn2">🔊 소리·음악 설정</button></div>
+   <div class="row"><button class="mini" id="artBtn">그림 바꾸기</button><button class="mini" id="sndBtn2">🔊 소리·음악 설정</button><button class="mini" id="fsBtn2" hidden>⛶ 전체화면</button></div>
    <p class="fine">실제 그룹을 소재로 한 비영리 팬 창작물이에요. 공개된 활동을 바탕으로 했지만 대사와 세부 사건은 게임용 창작이며, 광고 브랜드명은 가상입니다.</p>`;
   $('panel').hidden=false;
   $('artBtn').onclick=artPanel;
   $('startBtn').onclick=()=>{SND.init();S=fresh();S.started=true;$('panel').hidden=true;load('prologue')};
   $('sheet').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{SND.init();startAt(b.dataset.ch,+b.dataset.i)});
   $('sndBtn2').onclick=()=>{SND.init();soundPanel(title)};
+  if(window.RG_FS&&RG_FS.can()){const f=$('fsBtn2');f.hidden=false;f.textContent=RG_FS.on()?'전체화면 끝내기':'전체화면으로 보기';f.onclick=()=>{RG_FS.set(!RG_FS.on())}}
 }
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 function artPanel(){
