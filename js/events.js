@@ -8,7 +8,8 @@
 'use strict';
 const D = window.RG || {};
 const EV = {}; const SEASONS = []; const NPC = {};
-window.RG_ADD = function(list){ (Array.isArray(list) ? list : [list]).forEach(e => { if (e && e.id) EV[e.id] = e; }); };
+const SCENE_ART = new Set(window.RG_SCENE_ART || []);   // v17.12: 이야기 id 와 같은 이름의 장면 그림
+window.RG_ADD = function(list){ (Array.isArray(list) ? list : [list]).forEach(e => { if (!e || !e.id) return; if (!e.cg && SCENE_ART.has(e.id)) e.cg = e.id; EV[e.id] = e; }); };
 window.RG_SEASONS = function(list){ SEASONS.splice(0, SEASONS.length, ...list); };
 window.RG_NPCS = function(map){ Object.assign(NPC, map); Object.keys(map).forEach(id => { if (!CH[id]) CH[id] = { name: map[id].name, color: map[id].color || '#6b6478' }; }); };
 

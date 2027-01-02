@@ -47,7 +47,9 @@ const SHIPPED = new Set([
   'osaka','trotbus','sleepover','themepark','carwash','dawn','livefirst','meradio',
   /* v17.11 광고 이야기 장면 그림 (ChatGPT로 그림) */
   'ad_pizza','ad_witch','ad_dragon','ad_rabbit','ad_cider','ad_folktale','ad_soccer','ad_yahotee',
-  'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
+  'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena',
+  /* v17.12 나머지 이야기 장면 그림: 목록은 data/scene-art.js */
+  ...(window.RG_SCENE_ART || [])].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
 let redrawT = null;
 /* v17.2: 목록(SHIPPED)에 없는 그림을 매번 찾느라 한 판에 700번 넘게 헛요청하던 것을 멈춤.

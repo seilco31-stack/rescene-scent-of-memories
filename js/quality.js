@@ -349,6 +349,8 @@ css.textContent = `
 /* 장면 그림: 대사 상자에 얼굴이 가리지 않게 위로 올리고, 남는 곳은 흐린 같은 그림으로 채움 */
 .cg{overflow:hidden}.cg img{position:absolute;inset:0;height:calc(100% - 96px);object-position:50% 60%}
 .cg img[src*="ad_pizza"]{object-position:50% 0}
+/* v17.12: 네 칸씩 그린 장면 그림은 얼굴이 위쪽에 있어서 위를 살림 */
+.cg img[src*="cg_x"],.cg img[src*="cg_s1_"],.cg img[src*="cg_s2_"],.cg img[src*="cg_s3_"],.cg img[src*="cg_s4_"],.cg img[src*="cg_s5_"],.cg img[src*="cg_s6_"],.cg img[src*="cg_s7_"],.cg img[src*="cg_s8_"],.cg img[src*="cg_ad_"]{object-position:50% 12%}
 .cg img.cgb{height:100%;object-fit:cover;filter:blur(22px) brightness(.62);transform:scale(1.15)}
 @media (max-aspect-ratio:1/1){.cg img:not(.cgb){height:100%;object-fit:contain;object-position:50% 36%}}
 #pcPop{top:auto;bottom:calc(50% - 30px)}

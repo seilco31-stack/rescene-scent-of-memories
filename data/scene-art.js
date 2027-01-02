@@ -1,0 +1,25 @@
+/* v17.12 장면 그림 목록: 이야기 id 와 같은 이름의 그림(art/cg_<id>.webp)이 있는 이야기들.
+   새 그림을 넣으면 여기에 id 만 추가하면 이야기 끝의 "오늘의 한 장"에 자동으로 나와요. */
+window.RG_SCENE_ART = [
+  'ad_clean','ad_future','ad_guidebook','ad_uniform1','ad_vinegar','ad_uniform2','ad_tablet','ad_keyring',
+  'ad_character','ad_hair','ad_allscene','ad_talk','ad_cap','ad_capsule','ad_tiles','ad_study',
+  'ad_pizza2','ad_litmet','ad_fold','ad_bank','ad_collagen','ad_pink','ad_woniday','ad_body',
+  'x26_cu_may','x26_cu_zena','x26_cu_photocard','x26_cu_100k','s4_bear','s6_dialect','xa_japanese','xa_gyaru_live',
+  'xa_2036','xa_million','xa_osaka_park','xa_diary','xa_gifts','xa_lastpage','s4_driving2','s7_graduation',
+  'xd_opencar','xd_rain','xd_eulwangni','xd_ev','xd_selfdrive','xd_narrow','xd_soccer','xd_inspect',
+  's3_mafia','x26_minami_farewell','s3_radio','s4_ten','s6_ambassador','s6_silla','s6_mazerunner','x26_mama',
+  'x25_poppop','x25_tpe_arrive','x26_kcon','x25_fest_plan','x26_cu_meeting','x26_cu_woni','x26_cu_liv','x26_cu_minami',
+  'xa_satoori','xa_geoje2','xa_silence','xa_reporter','xa_four','xa_factory','xa_raid','xa_prophecy',
+  's4_driving1','xd_first_road','xd_jayuro','xd_geoje_full','xd_villain','xd_manager','xd_parking','xd_necktie',
+  's5_redray','s5_longdrive','s2_selfvariety','s8_announce','s8_setlist','s8_rehearsal','x25_tpe_soldout','x26_1000days',
+  'x25_kcon_news','x25_kcon_pack','x25_kcon_arrive','x25_fest_first','x25_fest_tired','x25_fest_gyeongju','xl_250117','x26_qlip',
+  'x26_cu_yearend','s7_busy','s1_monthly','xl_250118','xl_250119','xl_250122','xl_250123','xl_250126',
+  'xl_250127','xl_250204','xl_250205','xl_250208','xl_250218','xl_250224','xl_250226','xl_250304',
+  'xl_250305','xl_250308','xl_250312','xl_250312b','xl_250313','xl_250317','xl_250321','xl_250323',
+  'xl_250326','xl_250327','xl_250330','xl_250404','xl_250407','xl_250413','xl_250417','xl_250420',
+  'xl_250421','xl_250429','xl_250503','xl_250504','xl_250513','xl_250516','xl_250521','xl_250522',
+  'xl_250523a','xl_250523b','xl_250525','xl_250530','xl_250605','xl_250613','xl_250621','xl_250819',
+  'xl_250902','xl_250910','xl_250911','xl_250913','xl_250915','xl_250926','xl_250928','xl_251011',
+  'xl_251021','xl_251022','xl_251025','xl_260422','xl_260427','xl_260508','xl_260514','xl_260517',
+  'xl_260517b','xl_260520',
+];
