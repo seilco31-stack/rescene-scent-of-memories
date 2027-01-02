@@ -89,7 +89,7 @@ say = function(name, text, color, narr){
   _say(name, text, color, narr); waited = 0;
   if (text) addLog({ n: name || '', t: text, col: color });
 };
-const blocked = () => ['panel', 'choices', 'menu', 'hbGame', 'pcView', 'qLog'].some(k => $id(k) && !$id(k).hidden);
+const blocked = () => ['panel', 'choices', 'menu', 'hbGame', 'adGame', 'pcView', 'qLog'].some(k => $id(k) && !$id(k).hidden);
 setInterval(() => {
   if (!auto && !skip) return;
   if (typeof S === 'undefined' || !S || !S.started) return setMode(false, false);

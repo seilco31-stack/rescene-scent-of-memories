@@ -18,12 +18,12 @@ const BG_ART = ['airport_departure', 'bakery_lab', 'car', 'convenience_store', '
 /* ---------- 저장 ---------- */
 let first = false;
 const ST = (() => { let v = null; try { v = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(_){} if (!v || typeof v !== 'object'){ v = {}; first = true; }
-  return Object.assign({ v: 1, seen: [], sp: {}, titles: [], end: [] }, v); })();
+  return Object.assign({ v: 1, seen: [], sp: {}, titles: [], end: [], rp: [] }, v); })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(_){} };
 
 /* ---------- 카드 목록 ---------- */
 const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
-const SETS_X = { live: ['live', '라이브 노트', '#c65b7c', '라이브 개근상'], anwon: ['anwon2', '안원잘부 모음', '#e08a5b', '안원잘부 단골'], driving: ['drive', '운전연수 일지', '#d9634f', '조수석 단골'], cu: ['cu', '편의점 이야기', '#5a9e8f', '진열대의 단골'], fest2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], kcon2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'],
+const SETS_X = { ads: ['ads', '광고 촬영장', '#d9735b', '촬영장 터줏대감'], live: ['live', '라이브 노트', '#c65b7c', '라이브 개근상'], anwon: ['anwon2', '안원잘부 모음', '#e08a5b', '안원잘부 단골'], driving: ['drive', '운전연수 일지', '#d9634f', '조수석 단골'], cu: ['cu', '편의점 이야기', '#5a9e8f', '진열대의 단골'], fest2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], kcon2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'],
   taipei2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], us2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], kcon2026: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'],
   winter2026: ['winter', '2026 겨울', '#7d6bd6', '천 번째 겨울'], awards2026: ['awards', '2026 무대와 상', '#c2873f', '트로피 장식장 지기'] };
 const SEASON_COL = ['#c98aa8', '#e08a6b', '#d9a441', '#6bb58a', '#4fa3b8', '#6b86d6', '#9b6bd6', '#d66b9b'];
@@ -62,7 +62,7 @@ function catalogue(){
   CAT = { sets: ordered, byId, total: Object.keys(byId).length };
   return CAT;
 }
-const has = id => { const c = catalogue().byId[id]; if (!c) return false; return c.sp ? !!ST.sp[id] : (X.META.ev && X.META.ev.includes(id)) || ST.end.includes(id); };
+const has = id => { const c = catalogue().byId[id]; if (!c) return false; return c.sp ? !!ST.sp[id] : (X.META.ev && X.META.ev.includes(id)) || ST.end.includes(id) || ST.rp.includes(id); };
 const owned = () => Object.keys(catalogue().byId).filter(has);
 const isNew = id => has(id) && !ST.seen.includes(id);
 const setDone = s => s.cards.length > 0 && s.cards.every(c => has(c.id));
@@ -180,6 +180,8 @@ function grantSp(id){
   const fresh = !ST.sp[id]; if (fresh){ ST.sp[id] = Date.now(); save(); }
   const t = checkTitles(); if (fresh) announce(c, t.length ? '칭호 「' + t[0] + '」' : ''); return fresh;
 }
+/* 골라 보기로 끝까지 본 이야기도 카드를 받음 (v17.11) */
+function watched(id){ if (!catalogue().byId[id] || has(id)) return; ST.rp.push(id); save(); const t = checkTitles(); announce(catalogue().byId[id], t.length ? '칭호 「' + t[0] + '」' : ''); }
 /* 이벤트 완료 → 카드 */
 const _evDone = E.H.evDone;
 E.H.evDone = n => {
@@ -246,5 +248,5 @@ E.H.hoppang = () => {
   });
 };
 
-window.RG_CARDS = { catalogue, has, owned, openHoppang, ST };
+window.RG_CARDS = { catalogue, has, owned, openHoppang, watched, ST };
 })();

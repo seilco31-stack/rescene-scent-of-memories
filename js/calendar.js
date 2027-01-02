@@ -306,7 +306,7 @@ RGX.TABFN.calendar = () => {
     cells += `<div class="cday ${ds === cur ? 'today' : ''} ${ds < cur ? 'past' : ''}"><b>${d}</b>${es.map(e => `<i class="dot ${S && S.evDone && S.evDone.includes(e.id) ? 'done' : ''}" title="${esc(e.title)}"></i>`).join('')}${bd ? '🎂' : ''}</div>`;
   }
   const list = evs.map(e => { const seen = ds => S && S.evDone && S.evDone.includes(e.id); const fut = !S || !S.cal || e.gameDate > cur;
-    return `<li><b>${e.gameDate.slice(5)} ${SLOT_NM[e.slot || 'pm']}</b> · ${fut && e.dateType !== 'real' ? '???' : esc(e.title)} <span class="fine">${CAT_NM[e.category] || ''} ${seen() ? '· 완료' : fut ? '· 예정' : ''}</span>${e.sideLive || e.category === 'anwon' || e.category === 'driving' ? `<button class="mini" data-show="${e.id}">▶ 보기</button>` : ''}</li>`; }).join('');
+    return `<li><b>${e.gameDate.slice(5)} ${SLOT_NM[e.slot || 'pm']}</b> · ${fut && e.dateType !== 'real' ? '???' : esc(e.title)} <span class="fine">${CAT_NM[e.category] || ''} ${seen() ? '· 완료' : fut ? '· 예정' : ''}</span>${e.sideLive || e.category === 'anwon' || e.category === 'driving' || e.category === 'ad' ? `<button class="mini" data-show="${e.id}">▶ 보기</button>` : ''}</li>`; }).join('');
   return `<div class="row" style="align-items:center"><button class="mini btn44" data-mv="-1">◀</button><b style="flex:1;text-align:center">${ym.replace('-', '년 ')}월</b><button class="mini btn44" data-mv="1">▶</button></div>
     <div class="cgrid">${WD.map(w => `<div class="fine" style="text-align:center">${w}</div>`).join('')}${cells}</div>
     <ul class="clist">${list || '<li class="fine">이 달에는 역사 일정이 없어요. 자율 활동으로 자유롭게 보내요.</li>'}</ul>

@@ -89,7 +89,9 @@ function evNodes(ev){
     const at = body.findIndex(n => n.ext === 'ending');
     body.splice(at < 0 ? body.length : at, 0, { cg: ev.cg, t: `📸 오늘의 한 장 · ${ev.title}` }, { cg: false });
   }
-  return [head, { ext: 'evIntro', id: ev.id }, ...body];
+  // v17.11: 광고 이야기는 끝에서 기념품을 받음(js/ads.js). 엔딩이 없는 이야기에만 붙음
+  const ad = window.RG_ADS && RG_ADS.info(ev.id);
+  return [head, { ext: 'evIntro', id: ev.id }, ...(ad ? [{ ext: 'adStart' }, ...body, { ext: 'adGet', id: ev.id }] : body)];
 }
 function rewards(ev){
   const R = ev.rewards || {}, got = [];

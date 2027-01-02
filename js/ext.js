@@ -276,7 +276,7 @@ menuEl.className = 'menu'; menuEl.id = 'menu'; menuEl.hidden = true;
 menuEl.innerHTML = `<div class="msheet" role="dialog" aria-label="메뉴"><div class="mtabs" id="mtabs"></div><div class="msub" id="msub"></div><div class="mbody" id="mbody"></div><button class="go mclose" id="mclose">닫기</button></div>`;
 $('game').appendChild(menuEl);
 const TABS = [['member','멤버 도감'],['chem','케미'],['shows','골라 보기'],['memory','향기·추억'],['ach','업적'],['ends','결말'],['settings','읽기 설정'],['save','저장']];
-const GROUPS = [['달력', ['calendar']], ['멤버', ['member','chem']], ['추억', ['cards','memory','ends','ach','replay']], ['이야기', ['shows','story']], ['저장·설정', ['save','settings','update']]];
+const GROUPS = [['달력', ['calendar']], ['멤버', ['member','chem']], ['추억', ['cards','adcol','memory','ends','ach','replay']], ['이야기', ['shows','story']], ['저장·설정', ['save','settings','update']]];
 let curTab = 'member';
 const TABFN = {};
 function openMenu(tab){ curTab = tab || curTab; renderMenu(); menuEl.hidden = false; SND.sfx && SND.sfx('page'); }

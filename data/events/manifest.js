@@ -26,6 +26,7 @@ window.RG_EVENT_FILES = [
   'x-live-2025a.js',
   'x-live-2025b.js',
   'x-live-2025c.js', 'x-live-2025d.js', 'x-live-2026a.js', 'x-live-2026b.js', 'x-live-2026c.js',
+  'x-ads.js',
   'timeline.js',
   'free-activities.js',
   'free-lines.js',
