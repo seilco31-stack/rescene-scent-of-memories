@@ -348,6 +348,7 @@ css.textContent = `
 .qfold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted);font-size:14px}.qfold .seg{margin-top:4px}
 /* 장면 그림: 대사 상자에 얼굴이 가리지 않게 위로 올리고, 남는 곳은 흐린 같은 그림으로 채움 */
 .cg{overflow:hidden}.cg img{position:absolute;inset:0;height:calc(100% - 96px);object-position:50% 60%}
+.cg img[src*="ad_pizza"]{object-position:50% 0}
 .cg img.cgb{height:100%;object-fit:cover;filter:blur(22px) brightness(.62);transform:scale(1.15)}
 @media (max-aspect-ratio:1/1){.cg img:not(.cgb){height:100%;object-fit:contain;object-position:50% 36%}}
 #pcPop{top:auto;bottom:calc(50% - 30px)}

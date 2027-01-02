@@ -45,6 +45,8 @@ const SHIPPED = new Set([
   'withwin','mma','gayo','mama','lastnight','aaa','soldout','mbcent',
   /* v17.11 안원잘부·운전연수·라이브 장면 그림 (ChatGPT로 그림) */
   'osaka','trotbus','sleepover','themepark','carwash','dawn','livefirst','meradio',
+  /* v17.11 광고 이야기 장면 그림 (ChatGPT로 그림) */
+  'ad_pizza','ad_witch','ad_dragon','ad_rabbit','ad_cider','ad_folktale','ad_soccer','ad_yahotee',
   'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
 let redrawT = null;
