@@ -24,6 +24,7 @@ window.RG_EVENT_FILES = [
   'x-driving-lessons-2.js',
   'x-anwon-2.js',
   'x-live-2025a.js',
+  'x-live-2025b.js',
   'timeline.js',
   'free-activities.js',
   'free-lines.js',
