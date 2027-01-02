@@ -115,7 +115,7 @@ function openDay(){
     <h2>${pretty(date)} · ${SLOT_IC[slot]} ${SLOT_NM[slot]}</h2>
     <div class="cal-today">${today}</div>${news}${main}
     <div class="statline fine">팬 ${S.fans.toLocaleString('ko-KR')} · 컨디션 ${S.cond} · 실력 ${S.skill} · 팀워크 ${S.team}</div>
-    <div class="row"><button class="mini btn44" id="calShop">💼 매니저 지원</button><button class="mini btn44" id="calMonth">📅 달력</button><button class="mini btn44" id="calReplay">🎞 다시보기</button><button class="mini btn44" id="calMenu">📖 메뉴</button></div>`;
+    <div class="row"><button class="mini btn44" id="calShop">💼 매니저 지원</button><button class="mini btn44" id="calMonth">📅 달력</button><button class="mini btn44" id="calShows">📺 방송 골라 보기</button><button class="mini btn44" id="calReplay">🎞 다시보기</button><button class="mini btn44" id="calMenu">📖 메뉴</button></div>`;
   $('panel').hidden = false;
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
   on('calGo', () => runEvent(ev[0]));
@@ -125,6 +125,7 @@ function openDay(){
   on('calFF', fastForward);
   on('calShop', () => window.RG_QUALITY && RG_QUALITY.openShop());
   on('calMonth', () => RGX.openMenu('calendar'));
+  on('calShows', () => RGX.openMenu('shows'));
   on('calReplay', () => RGX.openMenu('replay'));
   on('calMenu', () => RGX.openMenu('member'));
 }
@@ -272,10 +273,10 @@ E.H.calMemo = n => { META.memo = META.memo || []; if (!META.memo.includes(n.id))
 
 /* ---------- 다시보기 (날짜·능력치·재화 변화 없음) ---------- */
 let replaySnap = null;
-function replay(id){
-  const e = E.EV[id]; if (!e) return;
-  replaySnap = JSON.stringify(S);
-  S.replay = true; S.wearDate = e.gameDate || ''; S.queue = [...E.evNodes(e), { ext: 'replayEnd' }];
+function replay(id, side){ // side: 달력 이벤트가 아닌 외전 { nodes, date }
+  const e = side ? { gameDate: side.date } : E.EV[id]; if (!e) return;
+  if (!(S.rp && replaySnap)) replaySnap = JSON.stringify(S); // 다시보기 도중에 다른 편을 골라도 원래 게임으로 돌아가게
+  S.rp = 1; S.replay = true; S.wearDate = e.gameDate || ''; S.queue = [...(side ? side.nodes : E.evNodes(e)), { ext: 'replayEnd' }];
   document.getElementById('menu').hidden = true; $('panel').hidden = true; step();
 }
 function extra(id){
@@ -305,7 +306,7 @@ RGX.TABFN.calendar = () => {
     cells += `<div class="cday ${ds === cur ? 'today' : ''} ${ds < cur ? 'past' : ''}"><b>${d}</b>${es.map(e => `<i class="dot ${S && S.evDone && S.evDone.includes(e.id) ? 'done' : ''}" title="${esc(e.title)}"></i>`).join('')}${bd ? '🎂' : ''}</div>`;
   }
   const list = evs.map(e => { const seen = ds => S && S.evDone && S.evDone.includes(e.id); const fut = !S || !S.cal || e.gameDate > cur;
-    return `<li><b>${e.gameDate.slice(5)} ${SLOT_NM[e.slot || 'pm']}</b> · ${fut && e.dateType !== 'real' ? '???' : esc(e.title)} <span class="fine">${CAT_NM[e.category] || ''} ${seen() ? '· 완료' : fut ? '· 예정' : ''}</span></li>`; }).join('');
+    return `<li><b>${e.gameDate.slice(5)} ${SLOT_NM[e.slot || 'pm']}</b> · ${fut && e.dateType !== 'real' ? '???' : esc(e.title)} <span class="fine">${CAT_NM[e.category] || ''} ${seen() ? '· 완료' : fut ? '· 예정' : ''}</span>${e.sideLive || e.category === 'anwon' || e.category === 'driving' ? `<button class="mini" data-show="${e.id}">▶ 보기</button>` : ''}</li>`; }).join('');
   return `<div class="row" style="align-items:center"><button class="mini btn44" data-mv="-1">◀</button><b style="flex:1;text-align:center">${ym.replace('-', '년 ')}월</b><button class="mini btn44" data-mv="1">▶</button></div>
     <div class="cgrid">${WD.map(w => `<div class="fine" style="text-align:center">${w}</div>`).join('')}${cells}</div>
     <ul class="clist">${list || '<li class="fine">이 달에는 역사 일정이 없어요. 자율 활동으로 자유롭게 보내요.</li>'}</ul>

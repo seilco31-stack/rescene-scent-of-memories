@@ -1,0 +1,84 @@
+/* RESCENE · 방송 이야기 골라 보기 (v17.11)
+   - 안원잘부, 운전연수, 공식 라이브를 날짜순 목록에서 바로 골라 봄. 달력 날짜까지 진행하지 않아도 됨.
+   - 재생은 다시보기와 같은 방식이라 날짜, 수치, 저장이 바뀌지 않음.
+   - 새 저장 키 'rescene-shows' (고른 탭, 연도, 본 편 표시). 게임 저장과 별개. */
+(function(){
+'use strict';
+const E = window.RG_ENGINE, X = window.RGX, C = window.RG_CAL;
+if (!E || !X || !C) return;
+const KEY = 'rescene-shows', $id = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let ST = { kind: 'anwon', year: {}, seen: [] };
+try { ST = Object.assign(ST, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(_){}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(_){} };
+const KIND = { anwon: ['🎬', '안원잘부'], driving: ['🚗', '운전연수'], live: ['📺', '공식 라이브'] };
+const MAIN_LIVE = ['s3_mafia'];
+const isShow = e => e.sideLive || MAIN_LIVE.includes(e.id) ? 'live' : e.category === 'anwon' || e.category === 'driving' ? e.category : null;
+function items(kind){
+  const list = Object.values(E.EV).filter(e => isShow(e) === kind && C.isDate(e.gameDate)).map(e => ({ id: e.id, date: e.gameDate, title: e.title, cast: e.cast || [], bg: e.bg, cg: e.cg }));
+  if (kind === 'anwon') X.episodes().forEach(ep => list.push({ id: 'ep:' + ep.id, date: ep.date, title: ep.title, cast: ep.cast, bg: ep.bg, short: true }));
+  return list.sort((a, b) => a.date.localeCompare(b.date) || (a.short ? 1 : 0) - (b.short ? 1 : 0));
+}
+const seen = i => ST.seen.includes(i.id) || X.META.ev.includes(i.id) || (i.short && X.META.ep.includes(i.id.slice(3)));
+const pic = i => [i.cg && `art/cg_${i.cg}.webp`, i.bg && `art/bg_${i.bg}.webp`].find(s => s && X.OK.get(s) === true);
+const who = c => c.length >= 5 ? '다섯 명 모두' : c.map(m => (CH[m] || {}).name || m).join(' · ');
+function card(i){
+  const p = pic(i);
+  return `<button class="sh-item" data-show="${i.id}">${p ? `<img src="${p}" alt="" loading="lazy">` : '<i class="sh-no"></i>'}<span><b>${esc(i.title)}</b><small>${i.date.replace(/-/g, '.')} · ${who(i.cast)}${i.short ? ' · 짧은 외전' : ''}${seen(i) ? ' · ✔ 봤어요' : ''}</small></span><em>▶ 보기</em></button>`;
+}
+let last = null;
+X.TABFN.shows = () => {
+  const k = KIND[ST.kind] ? ST.kind : 'anwon', all = items(k), years = [...new Set(all.map(i => i.date.slice(0, 4)))];
+  const y = years.includes(ST.year[k]) ? ST.year[k] : years[0], list = all.filter(i => i.date.startsWith(y));
+  const at = all.findIndex(i => i.id === last), next = at >= 0 ? all[at + 1] : all.find(i => !seen(i));
+  let month = '';
+  return `<div class="sh-kinds">${Object.keys(KIND).map(n => `<button data-kind="${n}" class="${n === k ? 'on' : ''}"><span>${KIND[n][0]}</span><b>${KIND[n][1]}</b><small>${items(n).length}편</small></button>`).join('')}</div>
+    ${next ? `<button class="go" data-show="${next.id}">▶ ${at >= 0 ? '다음 편' : all.some(seen) ? '이어서' : '첫 편부터'} · ${esc(next.title)}</button>` : ''}
+    <p class="fine">누르면 바로 이야기가 시작돼요. 실제 방송 날짜순이고, 진행 중인 게임의 날짜와 수치는 바뀌지 않아요. 장면과 대사는 게임 창작이에요.</p>
+    ${years.length > 1 ? `<div class="row wrap">${years.map(v => `<button class="mini btn44 ${v === y ? 'on' : ''}" data-showyear="${v}" aria-pressed="${v === y}">${v}년 · ${all.filter(i => i.date.startsWith(v)).length}편</button>`).join('')}</div>` : ''}
+    <div class="sh-list">${list.map(i => { const m = i.date.slice(5, 7), h = m !== month ? `<h3>${y}년 ${+m}월</h3>` : ''; month = m; return h + card(i); }).join('')}</div>`;
+};
+function play(id){
+  const kind = Object.keys(KIND).find(k => items(k).some(i => i.id === id)), it = kind && items(kind).find(i => i.id === id); if (!it) return;
+  ST.kind = kind; ST.year[kind] = it.date.slice(0, 4); keep(); last = id; window.SND && SND.init && SND.init();
+  if (!S) S = fresh();
+  if (it.short) C.replay(null, { nodes: X.epNodes(id.slice(3)), date: it.date }); else C.replay(id);
+  playing = id;
+}
+let playing = null;
+const _end = E.H.replayEnd;
+E.H.replayEnd = n => {
+  const id = playing; playing = null; _end(n);
+  if (!id) return;
+  if (!ST.seen.includes(id)){ ST.seen.push(id); keep(); }
+  X.openMenu('shows'); $id('mbody').scrollTop = 0;
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-show],[data-kind],[data-showyear]'); if (!t) return;
+  if (t.dataset.show) play(t.dataset.show);
+  else { if (t.dataset.kind){ ST.kind = t.dataset.kind; last = null; } else ST.year[ST.kind] = t.dataset.showyear; keep(); X.openMenu('shows'); $id('mbody').scrollTop = 0; }
+});
+const _title = title;
+title = function(){
+  _title(); playing = null;
+  const row = $id('artBtn') && $id('artBtn').parentNode; if (!row || $id('showsBtn')) return;
+  [...row.querySelectorAll('button')].filter(b => b.textContent.includes('안원잘부 외전')).forEach(b => b.remove());
+  const b = document.createElement('button'); b.className = 'go'; b.id = 'showsBtn'; b.style.cssText = 'background:#c65b7c';
+  b.textContent = '📺 안원잘부 · 운전연수 · 라이브 골라 보기'; b.onclick = () => X.openMenu('shows');
+  const s = $id('startBtn'); s.parentNode.insertBefore(b, s);
+};
+window.RG_SHOWS = { items, play };
+const css = document.createElement('style');
+css.textContent = `.sh-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sh-kinds button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;display:grid;gap:2px;justify-items:center;color:inherit}
+.sh-kinds button.on{border-color:var(--accent);background:#f3ebff;color:var(--accent)}
+.sh-kinds b{font-family:var(--display);font-weight:400;font-size:16px;word-break:keep-all}.sh-kinds small{font-size:12px;color:var(--muted)}
+.sh-list{display:grid;gap:8px}.sh-list h3{margin-top:8px}
+.sh-item{display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:8px;color:inherit}
+.sh-item img,.sh-no{width:84px;height:54px;object-fit:cover;border-radius:9px;background:#efe8fb;display:block}
+.sh-item b{display:block;font-family:var(--display);font-weight:400;font-size:16px;word-break:keep-all}.sh-item small{font-size:12.5px;color:var(--muted);word-break:keep-all}
+.sh-item em{font-style:normal;font-size:13px;color:var(--accent);white-space:nowrap}
+.clist .mini[data-show]{margin-left:6px}`;
+document.head.appendChild(css);
+if ($id('startBtn') && !$id('panel').hidden && !(S && S.started)) title();
+})();

@@ -275,8 +275,8 @@ const menuEl = document.createElement('div');
 menuEl.className = 'menu'; menuEl.id = 'menu'; menuEl.hidden = true;
 menuEl.innerHTML = `<div class="msheet" role="dialog" aria-label="메뉴"><div class="mtabs" id="mtabs"></div><div class="msub" id="msub"></div><div class="mbody" id="mbody"></div><button class="go mclose" id="mclose">닫기</button></div>`;
 $('game').appendChild(menuEl);
-const TABS = [['member','멤버 도감'],['chem','케미'],['anwon','안원잘부'],['memory','향기·추억'],['ach','업적'],['ends','결말'],['settings','읽기 설정'],['save','저장']];
-const GROUPS = [['달력', ['calendar']], ['멤버', ['member','chem']], ['추억', ['cards','memory','ends','ach','replay']], ['이야기', ['story','anwon']], ['저장·설정', ['save','settings','update']]];
+const TABS = [['member','멤버 도감'],['chem','케미'],['shows','골라 보기'],['memory','향기·추억'],['ach','업적'],['ends','결말'],['settings','읽기 설정'],['save','저장']];
+const GROUPS = [['달력', ['calendar']], ['멤버', ['member','chem']], ['추억', ['cards','memory','ends','ach','replay']], ['이야기', ['shows','story']], ['저장·설정', ['save','settings','update']]];
 let curTab = 'member';
 const TABFN = {};
 function openMenu(tab){ curTab = tab || curTab; renderMenu(); menuEl.hidden = false; SND.sfx && SND.sfx('page'); }
@@ -383,7 +383,7 @@ title = function(){
     c.onclick = () => { SND.init(); restore(auto); };
   }
   const row = $('artBtn').parentNode;
-  const side = document.createElement('button'); side.className = 'mini btn44'; side.textContent = '🎬 안원잘부 외전'; side.onclick = () => openMenu('anwon');
+  const side = document.createElement('button'); side.className = 'mini btn44'; side.textContent = '🎬 안원잘부 외전'; side.onclick = () => openMenu('shows');
   const book = document.createElement('button'); book.className = 'mini btn44'; book.textContent = '📖 도감·추억·업적'; book.onclick = () => openMenu('member');
   row.prepend(book); row.prepend(side);
   $('startBtn').onclick = () => { SND.init(); S = fresh(); S.started = true; $('panel').hidden = true; load('prologue'); };
@@ -805,7 +805,7 @@ showFinal = function(){
 /* 시작: 타이틀 다시 그리기 */
 checkAch();
 if (!S || !S.started) title();
-window.RGX = { PROBE, wearFor, META, openMenu, spriteList, OK, TABS, TABFN };
+window.RGX = { PROBE, wearFor, META, openMenu, spriteList, OK, TABS, TABFN, episodes: () => D.EPISODES || [], epNodes: id => epNodes(D.EPISODES.find(e => e.id === id), true) };
 })();
 
 /* v17: 3-2~3-5장 앨범 장면의 공통 서술(녹음·촬영·마지막 날)이 네 앨범에서 똑같이 반복되지 않도록 앨범마다 다른 문장 (게임 창작) */
