@@ -40,7 +40,7 @@ RG_ADD([
       {"s": "zena", "e": "smile", "t": "언니야는 가만히 있어도 된다."}
     ],
     "rewards": {"items": ["물음표 모양 단추 (게임 기념품)"], "fans": 300}},
-  {"id": "xl_250118", "gameDate": "2025-01-18", "slot": "eve", "category": "live", "series": "live", "date": "2025-01-18", "dateType": "real", "publishDate": "2025-01-18", "filmingDate": null, "title": "제나의 멤버 찾기", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=apoPobosOjE", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 1월 18일 라이브 방송. 제나가 멤버들을 찾아다니며 시작한 라이브에 전원이 모이고, 7시간을 넘겨 가장 긴 라이브가 됨(자막이 없는 영상이라 라이브 목록의 설명으로 확인, 세부 장면은 창작). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "dorm", "outfit": "casual", "bgm": "warm", "sideLive": true,
+  {"id": "xl_250118", "gameDate": "2025-01-18", "slot": "night", "category": "live", "series": "live", "date": "2025-01-18", "dateType": "real", "publishDate": "2025-01-18", "filmingDate": null, "title": "제나의 멤버 찾기", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=apoPobosOjE", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 1월 18일 라이브 방송. 제나가 멤버들을 찾아다니며 시작한 라이브에 전원이 모이고, 7시간을 넘겨 가장 긴 라이브가 됨(자막이 없는 영상이라 라이브 목록의 설명으로 확인, 세부 장면은 창작). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "dorm", "outfit": "casual", "bgm": "warm", "sideLive": true,
     "script": [
       {"day": "라이브 · 어디 있노", "bg": "dorm", "on": ["zena"], "t": "제나가 휴대폰을 들고 살금살금 복도로 나섰다."},
       {"s": "zena", "e": "normal", "t": "지금부터 멤버들을 찾으러 갑니다. 소리 내면 들켜요."},
@@ -67,7 +67,7 @@ RG_ADD([
       {"s": "woni", "e": "smile", "t": "맞아요. 그건 우리 다 같이 하는 거예요."}
     ],
     "rewards": {"items": ["300이라고 적힌 초 (게임 기념품)"], "fans": 300}},
-  {"id": "xl_250122", "gameDate": "2025-01-22", "slot": "night", "category": "live", "series": "live", "date": "2025-01-22", "dateType": "real", "publishDate": "2025-01-22", "filmingDate": null, "title": "메라디오 3, 손톱만 한 피자", "cast": ["may", "liv"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=YJ8QR4BwAzE", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 1월 22일 라이브 방송. 메이의 라디오 세 번째 시간. 작은 모형 피자를 만들다 재료가 떨어져 나감. 리브가 찾아옴(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "studio", "outfit": "casual", "bgm": "fun", "sideLive": true,
+  {"id": "xl_250122", "gameDate": "2025-01-22", "slot": "eve", "category": "live", "series": "live", "date": "2025-01-22", "dateType": "real", "publishDate": "2025-01-22", "filmingDate": null, "title": "메라디오 3, 손톱만 한 피자", "cast": ["may", "liv"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=YJ8QR4BwAzE", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 1월 22일 라이브 방송. 메이의 라디오 세 번째 시간. 작은 모형 피자를 만들다 재료가 떨어져 나감. 리브가 찾아옴(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "studio", "outfit": "casual", "bgm": "fun", "sideLive": true,
     "script": [
       {"day": "라이브 · 메라디오 3", "bg": "studio", "on": ["may"], "t": "메이가 머리를 높이 묶고 상자를 꺼냈다. 안에는 손톱만 한 피자 재료가 들어 있다."},
       {"s": "may", "e": "normal", "t": "오늘의 주제는 피자입니다. 손님, 위에 주황색 소스를 올려 주세요. 없네요. 투명한 걸로 하겠습니다."},
@@ -157,9 +157,9 @@ RG_ADD([
       {"s": "woni", "e": "smile", "t": "메라디오, 오래오래 하자."}
     ],
     "rewards": {"items": ["'비밀 손님' 쪽지 (게임 기념품)"]}},
-  {"id": "xl_250218", "gameDate": "2025-02-18", "slot": "am", "category": "live", "series": "live", "date": "2025-02-18", "dateType": "real", "publishDate": "2025-02-18", "filmingDate": null, "title": "메라디오 5, 새벽 세 시", "cast": ["may"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=R3PwWttEdIw", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 2월 18일 라이브 방송. 메이의 라디오 다섯 번째 시간. 너무 늦은 시간이라 사과부터 함. 흘러내리는 안경, 오랜만에 뛴 이야기, 팬을 만난 날의 행복(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "studio", "outfit": "casual", "bgm": "night", "sideLive": true,
+  {"id": "xl_250218", "gameDate": "2025-02-18", "slot": "am", "category": "live", "series": "live", "date": "2025-02-18", "dateType": "real", "publishDate": "2025-02-18", "filmingDate": null, "title": "메라디오 5, 너무 늦은 밤", "cast": ["may"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=R3PwWttEdIw", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 2월 18일 라이브 방송. 메이의 라디오 다섯 번째 시간. 너무 늦은 시간이라 사과부터 함. 흘러내리는 안경, 오랜만에 뛴 이야기, 팬을 만난 날의 행복(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "studio", "outfit": "casual", "bgm": "night", "sideLive": true,
     "script": [
-      {"day": "라이브 · 메라디오 5", "bg": "studio", "on": ["may"], "t": "새벽 세 시가 넘었다. 메이가 화면을 켜자마자 고개를 숙였다."},
+      {"day": "라이브 · 메라디오 5", "bg": "studio", "on": ["may"], "t": "새벽 한 시 반. 메이가 화면을 켜자마자 고개를 숙였다."},
       {"s": "may", "e": "normal", "t": "먼저 사과부터 할게요. 너무 늦었죠. 그리고 제목에 6이라고 썼는데 5예요. 저도 졸려요."},
       {"s": "may", "e": "think", "t": "며칠 전에 안경을 쓰고 무대를 하기로 했는데요. 안경이 저보다 컸어요. 고개를 숙이면 안경이 먼저 인사했어요."},
       {"t": "댓글 · '오늘 기분은 어때요?'"},
@@ -168,7 +168,7 @@ RG_ADD([
       {"s": "may", "e": "smile", "t": "늦었으니까 꿈에서 이어서 할게요. 6탄 말고, 5탄 뒤편이요."}
     ],
     "rewards": {"items": ["숫자를 고쳐 쓴 제목 쪽지 (게임 기념품)"]}},
-  {"id": "xl_250224", "gameDate": "2025-02-24", "slot": "eve", "category": "live", "series": "live", "date": "2025-02-24", "dateType": "real", "publishDate": "2025-02-24", "filmingDate": null, "title": "담요 하나, 언니 둘", "cast": ["woni", "liv"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=Bm4z4Y3hpMc", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 2월 24일 라이브 방송. 원이와 리브가 날씨가 좋다며 켠 라이브. 점심 추천, 취향 이야기, 예쁜 표정을 짓다 서로를 보고 웃음, 미나미가 삐지면 무섭다는 이야기(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "dorm", "outfit": "casual", "bgm": "bright", "sideLive": true,
+  {"id": "xl_250224", "gameDate": "2025-02-24", "slot": "pm", "category": "live", "series": "live", "date": "2025-02-24", "dateType": "real", "publishDate": "2025-02-24", "filmingDate": null, "title": "담요 하나, 언니 둘", "cast": ["woni", "liv"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=Bm4z4Y3hpMc", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 2월 24일 라이브 방송. 원이와 리브가 날씨가 좋다며 켠 라이브. 점심 추천, 취향 이야기, 예쁜 표정을 짓다 서로를 보고 웃음, 미나미가 삐지면 무섭다는 이야기(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "dorm", "outfit": "casual", "bgm": "bright", "sideLive": true,
     "script": [
       {"day": "라이브 · 언니 둘", "bg": "dorm", "on": ["woni", "liv"], "t": "햇빛이 좋은 오후. 원이와 리브가 담요 하나를 나눠 덮고 앉았다."},
       {"s": "liv", "e": "smile", "t": "여러분, 날씨가 너무 좋아서 안 켤 수가 없었어요! 점심 드셨어요? 저 추천해 드릴게요! 닭볶음탕!"},
@@ -220,7 +220,7 @@ RG_ADD([
       {"s": "zena", "e": "sad", "t": "지금 팔 떨리는 거 보이나."}
     ],
     "rewards": {"items": ["카페 진동 벨 모양 지우개 (게임 기념품)"]}},
-  {"id": "xl_250308", "gameDate": "2025-03-08", "slot": "night", "category": "live", "series": "live", "date": "2025-03-08", "dateType": "real", "publishDate": "2025-03-08", "filmingDate": null, "title": "새벽 세 시의 음악 친구", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=Na2m2B5i2RA", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 8일 라이브 방송. 잠옷 차림으로 팬들과 음악을 들음. 팬에게 한 농담이 미안해 계속 사과한 이야기, 음료를 엎지른 일, 눈치 게임(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "dorm", "outfit": "casual", "bgm": "warm", "sideLive": true,
+  {"id": "xl_250308", "gameDate": "2025-03-08", "slot": "night", "category": "live", "series": "live", "date": "2025-03-08", "dateType": "real", "publishDate": "2025-03-08", "filmingDate": null, "title": "자기 전의 음악 친구", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=Na2m2B5i2RA", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 8일 라이브 방송. 잠옷 차림으로 팬들과 음악을 들음. 팬에게 한 농담이 미안해 계속 사과한 이야기, 음료를 엎지른 일, 눈치 게임(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "dorm", "outfit": "casual", "bgm": "warm", "sideLive": true,
     "script": [
       {"day": "라이브 · 같이 음악 듣기", "bg": "dorm", "on": ["woni", "liv", "minami", "may", "zena"], "t": "자기 직전의 숙소. 앞머리를 다 넘긴 잠옷 차림으로 한 명, 두 명 모여들었다."},
       {"s": "liv", "e": "smile", "t": "여러분, 저희만 즐길 수 없어서 켰어요! 이 노래 들어 보세요. 첫 소절부터 좋아요!"},
@@ -231,10 +231,10 @@ RG_ADD([
       {"s": "may", "e": "normal", "t": "꽃에 물 준 걸로 하죠. 사이다지만요."},
       {"t": "다음 순서는"},
       {"c": [{"t": "\"눈치 게임을 하자.\"", "fx": {"team": 2, "trust": {"woni": 1, "liv": 1, "minami": 1, "may": 1, "zena": 1}}, "then": [{"s": "liv", "e": "think", "t": "일!"}, {"s": "liv", "e": "surprise", "t": "아니 나 아직 안 했어. 방금 건 연습이야!"}, {"s": "zena", "e": "smile", "t": "언니야, 시작하자마자 졌다."}]}, {"t": "\"불 끄고 조용한 노래 한 곡 듣자.\"", "fx": {"cond": 5, "trust": {"woni": 1, "liv": 1, "minami": 1, "may": 1, "zena": 1}}, "then": [{"t": "노래가 끝났을 때 댓글도 잠깐 멈췄다."}, {"s": "woni", "e": "normal", "t": "다들 눈 감고 있었죠? 나도."}]}]},
-      {"s": "may", "e": "normal", "t": "새벽 세 시예요. 내일의 우리가 지금 우리를 미워할 시간이에요."}
+      {"s": "may", "e": "normal", "t": "벌써 한참 늦은 시간이에요. 내일의 우리가 지금 우리를 미워할 시간이에요."}
     ],
     "rewards": {"items": ["사이다 마신 화분의 이름표 (게임 기념품)"]}},
-  {"id": "xl_250312", "gameDate": "2025-03-12", "slot": "eve", "category": "live", "series": "live", "date": "2025-03-12", "dateType": "real", "publishDate": "2025-03-12", "filmingDate": null, "title": "얼굴이 안 보이는 방송", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=PAy10qC36Wo", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 12일 라이브 방송. 음악 방송에서 LOVE ATTACK 특별 무대를 하고 돌아오는 차 안. 어두워서 서로 얼굴이 안 보임(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "car", "outfit": "casual", "bgm": "fun", "sideLive": true,
+  {"id": "xl_250312", "gameDate": "2025-03-12", "slot": "night", "category": "live", "series": "live", "date": "2025-03-12", "dateType": "real", "publishDate": "2025-03-12", "filmingDate": null, "title": "얼굴이 안 보이는 방송", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=PAy10qC36Wo", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 12일 라이브 방송. 음악 방송에서 LOVE ATTACK 특별 무대를 하고 돌아오는 차 안. 어두워서 서로 얼굴이 안 보임(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "car", "outfit": "casual", "bgm": "fun", "sideLive": true,
     "script": [
       {"day": "라이브 · 이동 중", "bg": "car", "on": ["zena"], "t": "돌아오는 차 안. 화면에는 까만 네모와 목소리뿐이다."},
       {"s": "zena", "e": "normal", "t": "안녕하세요. 리센느 제나입니다. 여기 있어요. 여기요."},
@@ -300,7 +300,7 @@ RG_ADD([
       {"s": "minami", "e": "normal", "t": "불 끄고 들을까요? 리마인도 같이."}
     ],
     "rewards": {"items": ["점수가 안 나온 노래방 종이 (게임 기념품)"], "fans": 300}},
-  {"id": "xl_250323", "gameDate": "2025-03-23", "slot": "night", "category": "live", "series": "live", "date": "2025-03-23", "dateType": "real", "publishDate": "2025-03-23", "filmingDate": null, "title": "메라디오 6, 봄밤의 손님들", "cast": ["may", "zena", "liv"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=zuaw_7yM6cs", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 23일 라이브 방송. 메이의 라디오 여섯 번째 시간. 즉석 사진 자랑, 큰 빵 이야기, 혼자 방송을 무서워하던 제나, 리브의 방문(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "studio", "outfit": "casual", "bgm": "warm", "sideLive": true,
+  {"id": "xl_250323", "gameDate": "2025-03-23", "slot": "eve", "category": "live", "series": "live", "date": "2025-03-23", "dateType": "real", "publishDate": "2025-03-23", "filmingDate": null, "title": "메라디오 6, 봄밤의 손님들", "cast": ["may", "zena", "liv"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=zuaw_7yM6cs", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 23일 라이브 방송. 메이의 라디오 여섯 번째 시간. 즉석 사진 자랑, 큰 빵 이야기, 혼자 방송을 무서워하던 제나, 리브의 방문(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "studio", "outfit": "casual", "bgm": "warm", "sideLive": true,
     "script": [
       {"day": "라이브 · 메라디오 6", "bg": "studio", "on": ["may"], "t": "메이가 즉석 사진 한 장을 화면에 바짝 붙였다. 너무 가까워서 하얗게만 보인다."},
       {"s": "may", "e": "normal", "t": "저희 노래 듣다가 켰어요. 이 사진 자랑하고 싶었는데… 안 보이네요. 말로 설명할게요. 제가 있어요."},
@@ -314,7 +314,7 @@ RG_ADD([
       {"s": "may", "e": "normal", "t": "손님이 들어오셨으니 방송 시간을 한 시간 늘리겠습니다."}
     ],
     "rewards": {"items": ["하얗게 나온 즉석 사진 (게임 기념품)"]}},
-  {"id": "xl_250326", "gameDate": "2025-03-26", "slot": "night", "category": "live", "series": "live", "date": "2025-03-26", "dateType": "real", "publishDate": "2025-03-26", "filmingDate": null, "title": "첫 번째 생일 풍선", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=knM9M-eoypw", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 26일 라이브 방송. 데뷔 1주년 기념. 풍선 앞에서 지난 무대를 돌아보고, 서로에게 선물을 주고, 리더부터 소감을 말함(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "ytstudio", "outfit": "casual", "bgm": "warm", "sideLive": true,
+  {"id": "xl_250326", "gameDate": "2025-03-26", "slot": "eve", "category": "live", "series": "live", "date": "2025-03-26", "dateType": "real", "publishDate": "2025-03-26", "filmingDate": null, "title": "첫 번째 생일 풍선", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=knM9M-eoypw", "label": "공식 라이브 (유튜브)"}, {"url": "https://namu.wiki/w/RESCENE/%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%B0%A9%EC%86%A1", "label": "라이브 목록 (나무위키)"}], "summary": "리센느 공식 채널 2025년 3월 26일 라이브 방송. 데뷔 1주년 기념. 풍선 앞에서 지난 무대를 돌아보고, 서로에게 선물을 주고, 리더부터 소감을 말함(영상 자막의 일부로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "ytstudio", "outfit": "casual", "bgm": "warm", "sideLive": true,
     "script": [
       {"day": "라이브 · 데뷔 1주년", "bg": "ytstudio", "on": ["woni", "liv", "minami", "may", "zena"], "t": "커다란 풍선 앞에 다섯 명이 섰다. 오늘은 리센느의 첫 번째 생일이다."},
       {"s": "woni", "e": "smile", "t": "둘, 셋! 안녕하세요, 리센느입니다! 벌써 일 년이에요!"},

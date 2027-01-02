@@ -159,11 +159,14 @@ function runEvent(e){
   if (c && !S.cal.chShown.includes(c.i)){ S.cal.chShown.push(c.i); q.push({ chapter: `시즌 ${c.ch.season} · ${c.ch.no}. ${c.ch.title}`, sub: c.ch.sub || '' }); S.chap = c.i; }
   q.push({ ext: 'ev', id: e.id });
   const last = c && c.ch.events[c.ch.events.length - 1] === e.id;
-  if (last) q.push({ ext: 'chapEnd', i: c.i }); else q.push({ ext: 'calNext' });
+  if (last) q.push({ ext: 'chapEnd', i: c.i }); else q.push({ ext: 'evNext' });
   log(e.title);
   S.queue = q; $('panel').hidden = true; step();
 }
 E.H.calNext = () => advance();
+/* 같은 시간대에 일정이 더 있거나 그날 밤이 생일이면 시간을 넘기지 않음(두 번째 일정과 생일이 빠지던 문제) */
+function afterEvent(){ if (pendingAt(S.cal.date, curSlot()).length || birthdayToday()){ $('panel').hidden = true; openDay(); } else advance(); }
+E.H.evNext = afterEvent;
 
 /* ---------- 생일 ---------- */
 function bdayOn(date){ const md = date.slice(5); const m = Object.keys(BDAY).find(k => BDAY[k] === md && JOIN[k] <= date); return m && !S.cal.bdDone.includes(date.slice(0, 4) + m) ? m : null; }
@@ -446,7 +449,7 @@ step = function(){
   if (S && S.cal && (!S.queue || !S.queue.length) && $('panel').hidden && !S.replay){ openDay(); return; }
   return _step();
 };
-window.RG_CAL = { eraAt, openDay, advance, afterChapter: () => advance(), newCal, replay, timeline, LINES, ACTS, VERSION, applyPackage, isDate, JOIN, DEBUT };
+window.RG_CAL = { eraAt, openDay, advance, afterChapter: afterEvent, newCal, replay, timeline, LINES, ACTS, VERSION, applyPackage, isDate, JOIN, DEBUT };
 
 /* ---------- 시작: 패치·업데이트 적용 ---------- */
 E.whenReady(() => {
