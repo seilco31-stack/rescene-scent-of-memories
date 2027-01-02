@@ -53,7 +53,7 @@ RG_ADD([
     "cast": ["woni", "liv", "minami", "may", "zena"],
     "source": { "status": "crossChecked", "urls": [{ "url": "https://www.stardailynews.co.kr/news/articleView.html?idxno=602768", "label": "스타데일리뉴스 2026-11-21 · 베스트 오브 넥스트" }, { "url": "https://kr.acrofan.com/detail.php?number=462420", "label": "아크로팬 · MAMA 수상" }],
       "summary": "2026년 11월 20일 일본 교세라 돔 오사카에서 열린 2026 MAMA AWARDS에서 '베스트 오브 넥스트'를 받고 'With'와 'LOVE ATTACK'을 부름(기사). 대기실과 숙소 장면은 게임 창작." },
-    "bg": "backstage", "outfit": "stage", "bgm": "tense",
+    "bg": "backstage", "outfit": "stage", "cg": "mama", "bgm": "tense",
     "script": [
       { "t": "오사카. 돔 무대 뒤 긴 복도를 다섯 명이 나란히 걸었다." },
       { "s": "minami", "e": "sad", "t": "일본에서 이 무대 텔레비전으로 보던 때가 있었어요. 오늘은 제가 복도를 걷고 있네요." },
@@ -74,7 +74,7 @@ RG_ADD([
     "cast": ["woni", "liv", "minami", "may", "zena"],
     "source": { "status": "secondarySource", "urls": [{ "url": "https://www.pmknews.kr/news/articleView.html?idxno=3678", "label": "포토뮤직코리아 2026-12-06 · AAA 아이코닉 아티스트" }],
       "summary": "2026년 12월 5일 대만 가오슝 내셔널 스타디움에서 열린 AAA 2026에서 'AAA 아이코닉 아티스트'를 받음(기사). 거리와 숙소 장면은 게임 창작." },
-    "bg": "overseas_city", "outfit": "casual", "bgm": "trip",
+    "bg": "overseas_city", "outfit": "casual", "cg": "aaa", "bgm": "trip",
     "script": [
       { "t": "12월인데 저녁 바람이 따뜻하다. 가오슝의 거리를 다섯 명이 천천히 걸었다." },
       { "ifFlag": "taipei2025", "yes": [{ "s": "zena", "e": "smile", "t": "작년에는 타이베이, 올해는 가오슝. 대만은 올 때마다 마음이 편하다." }], "no": [{ "s": "zena", "e": "smile", "t": "겨울에 반팔이라니. 대만 겨울은 우리 고향 봄이네." }] },
@@ -94,7 +94,7 @@ RG_ADD([
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["ceo"],
     "source": { "status": "secondarySource", "urls": [{ "url": "https://enews.imbc.com/News/RetrieveNewsInfo/528047", "label": "iMBC 연예 2026-12-14 · 콘서트 전석 매진, 추가 공연" }],
       "summary": "첫 단독 콘서트 3회차 전석이 5분 만에 매진되고 대전·광주·부산 추가 공연이 정해졌다는 기사(2026년 12월 14일). 추가 공연 날짜는 아직 공개되지 않아 적지 않음. 사무실 장면은 게임 창작." },
-    "bg": "office", "outfit": "casual", "bgm": "bright",
+    "bg": "office", "outfit": "casual", "cg": "soldout", "bgm": "bright",
     "script": [
       { "s": "ceo", "e": "smile", "t": "좌석표 봤어요? 사흘 치가 5분 만에 다 나갔어요." },
       { "s": "may", "e": "surprise", "t": "5분이면… 라면 하나 끓이는 시간이에요." },
@@ -135,7 +135,7 @@ RG_ADD([
     "cast": ["woni", "liv", "minami", "may", "zena"], "npcs": ["seonmin", "youngwoo"],
     "source": { "status": "crossChecked", "urls": [{ "url": "https://www.starnewskorea.com/star/2026/12/30/2026123007021910241", "label": "스타뉴스 2026-12-30 · 2관왕" }, { "url": "https://enews.imbc.com/News/RetrieveNewsInfo/529891", "label": "iMBC 연예 · 여자 신인상" }],
       "summary": "2026년 12월 29일 MBC 방송연예대상에서 리센느가 여자 신인상을, 원이가 이선민·유영우와 함께 베스트 커플상(운전연수 삼촌들과의 호흡)을 받음. 미나미는 진행을 맡음(기사). 대기실 장면과 모든 대사는 게임 창작이며 실제 소감이 아님." },
-    "bg": "backstage", "outfit": "casual", "bgm": "fun",
+    "bg": "backstage", "outfit": "casual", "cg": "mbcent", "bgm": "fun",
     "script": [
       { "t": "연말 시상식 대기실. 미나미는 진행 대본을 품에 안고 벽을 보며 중얼거리고 있다." },
       { "on": ["minami", "liv", "may"], "s": "minami", "e": "think", "t": "'다음 수상자는'에서 숨 쉬고, 웃고, 카메라 보고…" },
@@ -159,7 +159,7 @@ RG_ADD([
     "cast": ["woni", "liv", "minami", "may", "zena"],
     "source": { "status": "secondarySource", "urls": [{ "url": "https://www.bntnews.co.kr/article/view/bnt202701010063", "label": "bnt뉴스 2027-01-01 · MBC 가요대제전" }],
       "summary": "2026년 12월 31일 MBC 가요대제전에서 데뷔곡 'UhUh'와 '백화요란(Inside Out)' 무대, 멤버별 커버 무대를 함(기사). 무대 뒤 장면과 새해 인사는 게임 창작." },
-    "bg": "backstage", "outfit": "stage", "bgm": "memory",
+    "bg": "backstage", "outfit": "stage", "cg": "lastnight", "bgm": "memory",
     "script": [
       { "t": "올해의 마지막 밤. 오늘의 첫 곡은 데뷔곡 UhUh다." },
       { "s": "zena", "e": "sad", "t": "이 노래로 처음 무대 섰을 때, 나 마이크를 두 손으로 꽉 잡고 있었다." },

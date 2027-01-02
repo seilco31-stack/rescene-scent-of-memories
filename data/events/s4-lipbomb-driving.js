@@ -84,12 +84,12 @@ RG_ADD([
     "rewards": { "items": ["안원잘부 구독 버튼"] }, "next": ["s4_bear"]
   },
   {
-    "id": "s4_bear", "date": "2026-02-10", "dateType": "real", "title": "원이의 팁 - 곰 대처법",
+    "id": "s4_bear", "date": "2026-02-10", "dateType": "real", "title": "곰을 만났을 때 대처법",
     "cast": ["woni"], "npcs": ["ceo"],
     "source": {"status": "fan", "urls": [{"url": "https://namu.wiki/w/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%EC%9B%90%EC%9D%B4%EC%9E%85%EB%8B%88%EB%8B%A4%EC%9E%98%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4", "label": "안원잘부 회차 목록 (나무위키)"}, {"url": "https://bangsongnote.com/info/rescene-woni-youtube-guide/", "label": "회차 정리: 대표가 곰 탈을 쓰고 곰 대처법 시연"}], "summary": "2026년 2월 10일 공개 회차. 원이가 차분한 안내 방송처럼 곰 대처법을 설명하는 구성(영상 자막으로 확인). 소속사 대표가 곰 역할이라는 것은 회차 정리 글 기준이며, 게임에서는 가상의 '꾸대표'로 바꿈. 실제 안전 지침이 필요하면 국립공원공단 안내를 볼 것. 대사는 모두 게임 창작이며 실제 발언이 아님." },
     "bg": "ytstudio", "outfit": "casual", "bgm": "bright",
     "script": [
-      { "on": ["woni"], "t": "[안원잘부] 오늘의 아이템: 원이의 팁 - 곰 대처법." },
+      { "on": ["woni"], "t": "[안원잘부] 오늘의 주제: 곰을 만났을 때 대처법." },
       { "s": "woni", "e": "normal", "t": "안녕하세요. 살다 보면 곰을 만날 수 있죠. 침착하게 따라 해 주시면 됩니다." },
       { "on": ["woni", "ceo"], "t": "그때 화면 뒤쪽에서 곰 한 마리가 아무 관심 없는 척 천천히 걸어 들어왔다. 꾸대표다." },
       { "s": "ceo", "e": "surprise", "t": "(곰 탈 속에서) …이거 생각보다 덥네요. 앞도 안 보여요." },

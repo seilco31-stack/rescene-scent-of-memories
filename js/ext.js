@@ -40,7 +40,7 @@ const SHIPPED = new Set([
   /* v17.7 장면 그림 8장 (ChatGPT로 그림) */
   'yoyo','dejavu','project326','anwon_start','runaway','reverse','prettygirl','epilogue',
   /* v17.11 새 이야기 장면 그림 (ChatGPT로 그림) */
-  'withwin','mma','gayo',
+  'withwin','mma','gayo','mama','lastnight','aaa','soldout','mbcent',
   'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
 let redrawT = null;
@@ -320,7 +320,7 @@ function tabAnwon(){
     return `<div class="mcard"><b style="font-family:var(--display);font-weight:400;font-size:17px">${ep.title}</b>
       <span class="fine">${epDay(ep.date)} 공개 · 출연 ${ep.cast.map(nmx).join(' · ')} ${got ? '· ✔ 촬영 완료' : ''}</span>
       ${onTitle ? `<button class="mini btn44" data-ep="${ep.id}">외전으로 보기</button>` : ''}</div>`; }).join('')}</div>
-  <details><summary class="fine">외전 장면이 없는 다른 회차 (공개 순서, 일부)</summary><p class="fine">${(D.EPISODES_OTHER||[]).map(([d, t]) => `${epDay(d)} ${t}`).join('<br>')}</p></details>`;
+  <details><summary class="fine">달력 이야기로 나오는 다른 회차 (공개 순서)</summary><p class="fine">${(D.EPISODES_OTHER||[]).map(([d, t]) => `${epDay(d)} ${t}`).join('<br>')}</p></details>`;
 }
 function tabMemory(){
   return `<p>앨범 활동을 마치면 그 시기의 향기와 추억이 열려요. 향기 콘셉트는 조사 자료 기준이에요${tagChip('fan')}.</p>

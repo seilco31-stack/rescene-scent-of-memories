@@ -23,7 +23,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catc
 
 /* ---------- 카드 목록 ---------- */
 const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
-const SETS_X = { driving: ['drive', '운전연수 일지', '#d9634f', '조수석 단골'], cu: ['cu', '편의점 이야기', '#5a9e8f', '진열대의 단골'], fest2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], kcon2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'],
+const SETS_X = { anwon: ['anwon2', '안원잘부 모음', '#e08a5b', '안원잘부 단골'], driving: ['drive', '운전연수 일지', '#d9634f', '조수석 단골'], cu: ['cu', '편의점 이야기', '#5a9e8f', '진열대의 단골'], fest2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], kcon2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'],
   taipei2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], us2025: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'], kcon2026: ['road', '축제와 해외', '#4f86c6', '어디서든 리센느'],
   winter2026: ['winter', '2026 겨울', '#7d6bd6', '천 번째 겨울'], awards2026: ['awards', '2026 무대와 상', '#c2873f', '트로피 장식장 지기'] };
 const SEASON_COL = ['#c98aa8', '#e08a6b', '#d9a441', '#6bb58a', '#4fa3b8', '#6b86d6', '#9b6bd6', '#d66b9b'];
