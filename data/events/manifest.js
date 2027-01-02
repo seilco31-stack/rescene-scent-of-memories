@@ -22,7 +22,7 @@ window.RG_EVENT_FILES = [
   'x-2026-12-yearend.js',
   'x-driving-lessons.js',
   'x-driving-lessons-2.js',
-  'x-anwon-2.js',
+  'x-anwon-2.js', 'x-anwon-3.js',
   'x-live-2025a.js',
   'x-live-2025b.js',
   'x-live-2025c.js', 'x-live-2025d.js', 'x-live-2026a.js', 'x-live-2026b.js', 'x-live-2026c.js',
