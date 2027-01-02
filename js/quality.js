@@ -17,7 +17,9 @@ const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'nul
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(_){ return false; } };
 
 /* ---------- 1. 설정 ---------- */
-const PREF = Object.assign({ size: 'm', speed: 'n', auto: 'n', hint: true }, read('rescene-prefs', {}));
+const PREF = Object.assign({ size: 'm', speed: 'n', auto: 'n', hint: true, live: 'all' }, read('rescene-prefs', {}));
+window.RG_PREF = PREF;
+const LIVE = { all: ['이야기 중에 보기'], later: ['다시보기로 모으기'] };
 const SIZE = { s: ['작게', .92], m: ['보통', 1], l: ['크게', 1.16], xl: ['아주 크게', 1.32] };
 const SPEED = { s: ['천천히', 1], n: ['보통', 2], f: ['빠르게', 5], i: ['한 번에', 999] };
 const AUTO = { s: ['여유 있게', 1.5], n: ['보통', 1], f: ['빠르게', .6] };
@@ -50,6 +52,8 @@ X.TABFN.settings = () => {
       <div class="seg"><button data-pref="hint" data-val="1" class="btn44 ${PREF.hint ? 'on' : ''}">보기</button><button data-pref="hint" data-val="" class="btn44 ${PREF.hint ? '' : 'on'}">숨기기</button></div></div>
     <div class="mcard"><b>새 그림 찾기</b><span class="fine">art 폴더에 새 그림을 넣어 시험할 때만 켜요. 켜면 화면이 새로고침되고 조금 느려져요.</span>
       <div class="seg"><button data-qprobe="1" class="btn44 ${read('rescene-probe', 0) === 1 ? 'on' : ''}">켜기</button><button data-qprobe="0" class="btn44 ${read('rescene-probe', 0) === 1 ? '' : 'on'}">끄기</button></div></div>
+    <div class="mcard"><b>공식 라이브 방송</b><span class="fine">라이브 방송 이야기가 많아서 고를 수 있어요. 모으기를 고르면 본편은 그대로 흘러가고, 지나간 라이브는 메뉴의 다시보기에서 볼 수 있어요.</span>
+      <div class="seg">${Object.keys(LIVE).map(k => `<button data-pref="live" data-val="${k}" class="btn44 ${PREF.live === k ? 'on' : ''}">${LIVE[k][0]}</button>`).join('')}</div></div>
     <div class="mcard"><b>전체화면</b><span class="fine">${FS.can() ? '주소창과 위아래 줄을 숨기고 화면 가득 보여 줘요. 다시 누르거나 뒤로 가기를 하면 돌아와요.' : '이 화면에서는 전체화면 단추를 쓸 수 없어요. 브라우저 메뉴의 "홈 화면에 추가"로 넣어 두면 주소창 없이 화면 가득 열려요.'}</span>
       ${FS.can() ? `<div class="seg"><button data-qfs="1" class="btn44 ${FS.on() ? 'on' : ''}">켜기</button><button data-qfs="0" class="btn44 ${FS.on() ? '' : 'on'}">끄기</button></div>` : ''}</div>
     <button class="go ghost" data-qsnd="1">🔊 소리·음악 설정</button>`;

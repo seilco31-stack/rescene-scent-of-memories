@@ -71,13 +71,15 @@ function carryMoved(){
   const now = key(S.cal.date, curSlot());
   S.cal.late = Object.keys(MOVED).filter(id => E.EV[id] && key(...MOVED[id]) >= now && key(E.EV[id].gameDate, E.EV[id].slot) < now && !S.evDone.includes(id) && !S.cal.skipped.includes(id));
 }
+/* 공식 라이브를 '다시보기로 모으기'로 고르면 본편에서 건너뜀(완료로 적지 않아 다시보기의 추가 체험에 남음) */
+const aside = e => !!(e.sideLive && window.RG_PREF && RG_PREF.live === 'later');
 function pendingAt(date, slot){
   const late = date === S.cal.date && slot === curSlot() ? timeline().filter(e => (S.cal.late || []).includes(e.id)) : [];
-  return late.concat(eventsAt(date, slot)).filter(e => !S.evDone.includes(e.id) && !S.cal.skipped.includes(e.id));
+  return late.concat(eventsAt(date, slot)).filter(e => !aside(e) && !S.evDone.includes(e.id) && !S.cal.skipped.includes(e.id));
 }
 function nextEvent(){
   const now = key(S.cal.date, curSlot());
-  return timeline().find(e => key(e.gameDate, e.slot) >= now && !S.evDone.includes(e.id) && !S.cal.skipped.includes(e.id));
+  return timeline().find(e => !aside(e) && key(e.gameDate, e.slot) >= now && !S.evDone.includes(e.id) && !S.cal.skipped.includes(e.id));
 }
 
 /* ---------- 하루 화면 (홈) ---------- */
