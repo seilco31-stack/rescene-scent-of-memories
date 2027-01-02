@@ -13,7 +13,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const MEMS = ['woni', 'liv', 'minami', 'may', 'zena'];
 const EXPR = ['smile', 'normal', 'surprise', 'sad'];
 const BG_ART = ['airport_departure', 'bakery_lab', 'car', 'convenience_store', 'festival_backstage', 'festival_stage', 'hotel_night', 'karaoke', 'meeting_room', 'overseas_city', 'park', 'restaurant',
-  'dorm', 'office', 'practice', 'backstage', 'cafe', 'concert', 'stage', 'studio', 'recording', 'ytstudio', 'geoje', 'geoje_town', 'gyeongju', 'night', 'practice_night'];
+  'dorm', 'office', 'practice', 'backstage', 'cafe', 'concert', 'stage', 'studio', 'recording', 'ytstudio', 'geoje', 'geoje_town', 'gyeongju', 'night', 'practice_night', 'car_rain', 'osaka', 'themepark', 'workshop'];
 
 /* ---------- 저장 ---------- */
 let first = false;
@@ -78,7 +78,7 @@ function wear(c){
   if (k && window.RGX && RGX.OK.get(`art/${c.member}_${k}_${c.expr}.webp`) === true) return k + '_';
   if (o === 'festival' || ['stage','concert','festival_stage'].includes(c.bg)) return st;
   if (['practice','practice_night'].includes(c.bg) && o !== 'casual') return 'practice_';
-  if (['12','01','02'].includes(mon) && (!c.bg || ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'].includes(c.bg)) && (!o || o === 'casual' || o === 'airport')) return 'winter_';
+  if (['12','01','02'].includes(mon) && (!c.bg || ['park','car_rain','themepark','night','geoje','geoje_town','gyeongju','car','airport_departure','overseas_city','convenience_store'].includes(c.bg)) && (!o || o === 'casual' || o === 'airport')) return 'winter_';
   return '';
 }
 function face(c, big){

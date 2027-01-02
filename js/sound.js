@@ -31,7 +31,7 @@ async function buffer(name, file){
 
 /* ---------- 어떤 음악을 틀까 ---------- */
 const BY_BG = { office: 'warm', dorm: 'warm', cafe: 'warm', restaurant: 'warm', bakery_lab: 'warm', recording: 'warm', hotel_day: 'warm', practice: 'bright', practice_night: 'night', karaoke: 'fun', studio: 'bright', park: 'bright', meeting_room: 'bright', convenience_store: 'bright',
-  ytstudio: 'fun', car: 'trip', geoje: 'trip', geoje_town: 'trip', gyeongju: 'trip', overseas_city: 'trip', airport_departure: 'trip', airport_arrival: 'trip', night: 'night', hotel_night: 'night',
+  ytstudio: 'fun', car: 'trip', car_rain: 'trip', osaka: 'trip', themepark: 'fun', workshop: 'bright', geoje: 'trip', geoje_town: 'trip', gyeongju: 'trip', overseas_city: 'trip', airport_departure: 'trip', airport_arrival: 'trip', night: 'night', hotel_night: 'night',
   backstage: 'tense', festival_backstage: 'tense', stage: 'stage', concert: 'stage', festival_stage: 'stage' };
 const BY_EV = { s2_selfvariety: 'fun', s3_mafia: 'fun', s4_driving1: 'fun', s4_bear: 'fun', s5_gyaru: 'fun', s6_dialect: 'fun', s6_litmet: 'fun', x26_cu_meeting: 'fun', x26_cu_yearend: 'fun',
   s4_driving2: 'trip', s5_longdrive: 'trip', s5_geoje: 'trip', s6_mazerunner: 'trip', s6_silla: 'trip', x25_kcon_depart: 'trip', x25_tpe_arrive: 'trip',

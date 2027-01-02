@@ -33,7 +33,7 @@ RG_ADD([
       {"s": "woni", "e": "smile", "t": "그건… 면허가 없어도 되니까 괜찮아요!"}
     ],
     "rewards": {"items": ["충전 영수증 (게임 기념품)"]}},
-  {"id": "xd_carwash", "gameDate": "2025-11-14", "slot": "eve", "category": "driving", "series": "driving", "date": "2025-11-14", "dateType": "real", "publishDate": "2025-11-14", "filmingDate": null, "title": "여덟 달 묵은 먼지", "cast": ["woni"], "npcs": ["seonmin", "youngwoo"], "source": {"status": "fan", "urls": [{"url": "https://namu.wiki/w/%EC%9B%90%EC%9D%B4", "label": "나의 연수 아저씨 회차 목록 (나무위키)"}], "summary": "'나의 연수 아저씨'(스튜디오ㅋㅇㅋ) 2025년 11월 14일 공개 회차. 첫 야간 운전으로 세차장에 가서 삼촌의 오래된 차를 직접 씻음. 붕어빵 가게에 한눈을 팔고, 좁은 골목에서 택시와 마주침(영상 자막으로 확인). 차와 가게 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "night", "outfit": "casual", "bgm": "fun",
+  {"id": "xd_carwash", "cg": "carwash", "gameDate": "2025-11-14", "slot": "eve", "category": "driving", "series": "driving", "date": "2025-11-14", "dateType": "real", "publishDate": "2025-11-14", "filmingDate": null, "title": "여덟 달 묵은 먼지", "cast": ["woni"], "npcs": ["seonmin", "youngwoo"], "source": {"status": "fan", "urls": [{"url": "https://namu.wiki/w/%EC%9B%90%EC%9D%B4", "label": "나의 연수 아저씨 회차 목록 (나무위키)"}], "summary": "'나의 연수 아저씨'(스튜디오ㅋㅇㅋ) 2025년 11월 14일 공개 회차. 첫 야간 운전으로 세차장에 가서 삼촌의 오래된 차를 직접 씻음. 붕어빵 가게에 한눈을 팔고, 좁은 골목에서 택시와 마주침(영상 자막으로 확인). 차와 가게 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "night", "outfit": "casual", "bgm": "fun",
     "script": [
       {"day": "운전 연수 · 첫 밤 운전", "bg": "car", "on": ["woni", "seonmin", "youngwoo"], "t": "해가 진 뒤의 첫 운전. 오늘의 차는 삼촌이 오래 탄, 그리고 오래 안 씻은 차다."},
       {"s": "woni", "e": "think", "t": "엄마가 이 차는 브레이크 꾹 밟아야 된대요. 꾹…! 됐다, 섰어요."},
@@ -100,7 +100,7 @@ RG_ADD([
       {"s": "woni", "e": "smile", "t": "됐어요?! 다시 해 보라고 하지 마세요. 저 이거 사진 찍을 거예요!"}
     ],
     "rewards": {"items": ["눈 묻은 주차 연습 고깔 (게임 기념품)"]}},
-  {"id": "xd_dawn", "gameDate": "2026-02-27", "slot": "night", "category": "driving", "series": "driving", "date": "2026-02-27", "dateType": "real", "publishDate": "2026-02-27", "filmingDate": null, "title": "새벽 드라이브", "cast": ["woni"], "npcs": ["seonmin", "youngwoo"], "source": {"status": "fan", "urls": [{"url": "https://namu.wiki/w/%EC%9B%90%EC%9D%B4", "label": "나의 연수 아저씨 회차 목록 (나무위키)"}], "summary": "'나의 연수 아저씨'(스튜디오ㅋㅇㅋ) 2026년 2월 27일 공개 회차. 새벽에 눈 온 뒤의 산길을 오르고, 강가에서 간식을 먹고, 늦은 밤 자동 세차장에서 창문 열기 내기를 함. 학생들이 삼촌은 알아보고 원이는 몰라봄(영상 자막으로 확인). 차와 가게 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "night", "outfit": "casual", "bgm": "night",
+  {"id": "xd_dawn", "cg": "dawn", "gameDate": "2026-02-27", "slot": "night", "category": "driving", "series": "driving", "date": "2026-02-27", "dateType": "real", "publishDate": "2026-02-27", "filmingDate": null, "title": "새벽 드라이브", "cast": ["woni"], "npcs": ["seonmin", "youngwoo"], "source": {"status": "fan", "urls": [{"url": "https://namu.wiki/w/%EC%9B%90%EC%9D%B4", "label": "나의 연수 아저씨 회차 목록 (나무위키)"}], "summary": "'나의 연수 아저씨'(스튜디오ㅋㅇㅋ) 2026년 2월 27일 공개 회차. 새벽에 눈 온 뒤의 산길을 오르고, 강가에서 간식을 먹고, 늦은 밤 자동 세차장에서 창문 열기 내기를 함. 학생들이 삼촌은 알아보고 원이는 몰라봄(영상 자막으로 확인). 차와 가게 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "night", "outfit": "casual", "bgm": "night",
     "script": [
       {"day": "새벽의 산길", "bg": "car", "on": ["woni", "seonmin", "youngwoo"], "t": "눈이 녹다 만 산길. 가로등은 띄엄띄엄하고 길은 리본처럼 꼬여 있다."},
       {"s": "woni", "e": "think", "t": "길이 왜 자꾸 돌아요? 지금 세 바퀴째 도는 것 같아요."},

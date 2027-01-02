@@ -35,12 +35,16 @@ const SHIPPED = new Set([
   /* v17 배경 12장 (patch_P1_001~003, 1920×1080 → WebP) */
   ...['airport_departure','bakery_lab','car','convenience_store','festival_backstage','festival_stage','hotel_night','karaoke','meeting_room','overseas_city','park','restaurant',
   /* v17.2 배경 15곳 · 주요 장면 그림 22장 (자체 제작) */
-  'dorm','office','practice','backstage','cafe','concert','stage','studio','recording','ytstudio','geoje','geoje_town','gyeongju','night','practice_night'].map(k => `art/bg_${k}.webp`),
+  'dorm','office','practice','backstage','cafe','concert','stage','studio','recording','ytstudio','geoje','geoje_town','gyeongju','night','practice_night',
+  /* v17.11 추가 배경 (ChatGPT로 그림) */
+  'car_rain','osaka','themepark','workshop'].map(k => `art/bg_${k}.webp`),
   ...['first_meet','debut_team','debut','loveattack','firstwin','party','geoje','litmet','gyaru_live','gyaru_class','departure','overseas_stage','return_home','festival_singalong','cu_model','cu_release','concert','pulse',
   /* v17.7 장면 그림 8장 (ChatGPT로 그림) */
   'yoyo','dejavu','project326','anwon_start','runaway','reverse','prettygirl','epilogue',
   /* v17.11 새 이야기 장면 그림 (ChatGPT로 그림) */
   'withwin','mma','gayo','mama','lastnight','aaa','soldout','mbcent',
+  /* v17.11 안원잘부·운전연수·라이브 장면 그림 (ChatGPT로 그림) */
+  'osaka','trotbus','sleepover','themepark','carwash','dawn','livefirst','meradio',
   'birthday_woni','birthday_liv','birthday_minami','birthday_may','birthday_zena'].map(k => `art/cg_${k}.webp`)]);
 const OK = new Map(); SHIPPED.forEach(u => OK.set(u, true));
 let redrawT = null;
@@ -89,7 +93,7 @@ function outfitKeys(){
 /* 무대 의상은 활동 시기에 맞춤: Deja Vu = 네이비 체크, PULSE 이후 = 순백 깃털, 나머지 = 프릴 */
 const STAGE_ERA = { dejavu: 'stage_dejavu', pulse: 'stage_pulse' };
 function stageEra(){ const d = S.wearDate || (S.cal && S.cal.date); return d && window.RG_CAL ? RG_CAL.eraAt(d) : S.era; }
-const OUTDOOR = ['park','night','geoje','geoje_town','gyeongju','car','airport_departure','convenience_store'];   // 해외 도시(대만)는 겨울에도 따뜻해서 뺌(v17.11)
+const OUTDOOR = ['park','car_rain','themepark','night','geoje','geoje_town','gyeongju','car','airport_departure','convenience_store'];   // 해외 도시(대만)는 겨울에도 따뜻해서 뺌(v17.11)
 function wearFor(o){
   if (!S) return null;
   if (o === 'stage' && ['office','dorm','night','meeting_room'].includes(S.bg)) return null;   // 앞 장면의 무대 의상이 회의실·숙소까지 이어지지 않게

@@ -107,7 +107,7 @@ RG_ADD([
     "cast": ["woni"], "npcs": ["seonmin", "youngwoo"],
     "source": { "status": "fan", "urls": [{ "url": "https://namu.wiki/w/%EC%9B%90%EC%9D%B4", "label": "나의 연수 아저씨 회차 목록 (나무위키)" }],
       "summary": "2026년 6월 5일 공개 회차. 비 오는 출근 시간에 원이가 택시 기사처럼 손님을 태우는 설정으로 운전하고, 와이퍼 쓰는 법을 익히고, 기사식당에서 밥을 먹음(영상 자막으로 확인). 대사는 모두 게임 창작이며 실제 발언이 아님." },
-    "bg": "car", "outfit": "casual", "bgm": "warm",
+    "bg": "car_rain", "outfit": "casual", "bgm": "warm",
     "script": [
       { "day": "운전 연수 · 비 오는 아침", "on": ["woni", "seonmin", "youngwoo"], "t": "앞 유리에 빗방울이 쉬지 않고 떨어진다. 비 오는 날 운전은 오늘이 처음이다." },
       { "s": "woni", "e": "think", "t": "앞이 물속 같아요. 이 막대기를 내리면… 어, 깜빡이가 켜졌네." },

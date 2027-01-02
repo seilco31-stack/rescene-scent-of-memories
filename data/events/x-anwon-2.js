@@ -87,9 +87,9 @@ RG_ADD([
       {"t": "그날 가장 긴 말이었다."}
     ],
     "rewards": {"items": ["접힌 질문지 한 장 (게임 기념품)"]}},
-  {"id": "xa_themepark", "gameDate": "2026-08-14", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-08-14", "dateType": "real", "publishDate": "2026-08-14", "filmingDate": null, "title": "비명 지르는 막내들", "cast": ["may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=hqSzEdrSpno", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 8월 14일 공개 회차. 원이 없이 메이와 제나가 경주의 놀이공원에 감. 롤러코스터, 인형뽑기, 옛 동네 체험, 귀신의 집(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "park", "outfit": "casual", "bgm": "fun",
+  {"id": "xa_themepark", "cg": "themepark", "gameDate": "2026-08-14", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-08-14", "dateType": "real", "publishDate": "2026-08-14", "filmingDate": null, "title": "비명 지르는 막내들", "cast": ["may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=hqSzEdrSpno", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 8월 14일 공개 회차. 원이 없이 메이와 제나가 경주의 놀이공원에 감. 롤러코스터, 인형뽑기, 옛 동네 체험, 귀신의 집(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "themepark", "outfit": "casual", "bgm": "fun",
     "script": [
-      {"day": "안원잘부 · 막내 둘이서", "bg": "park", "on": ["may", "zena"], "t": "오늘은 원이가 없다. 동갑 둘이 놀이공원 정문 앞에 섰다. 머리띠는 이미 썼다."},
+      {"day": "안원잘부 · 막내 둘이서", "bg": "themepark", "on": ["may", "zena"], "t": "오늘은 원이가 없다. 동갑 둘이 놀이공원 정문 앞에 섰다. 머리띠는 이미 썼다."},
       {"s": "may", "e": "normal", "t": "원이 언니 없어도 할 수 있어. 준비도 했고."},
       {"s": "zena", "e": "think", "t": "무슨 준비?"},
       {"s": "may", "e": "normal", "t": "롤러코스터 맨 앞자리 영상을 세 번 봤어. 어디서 떨어지는지 외웠어."},
@@ -103,7 +103,7 @@ RG_ADD([
       {"t": "3초 뒤, 두 사람의 비명이 똑같은 높이로 겹쳤다."},
       {"s": "zena", "e": "sad", "t": "사람이 하는 거라매!"},
       {"s": "may", "e": "surprise", "t": "사람이 너무 열심히 하잖아!"},
-      {"bg": "park", "on": ["may", "zena"], "t": "출구에서 팬이 수첩을 내밀었다. 두 사람의 사인은 둘 다 조금씩 떨려 있었다."}
+      {"bg": "themepark", "on": ["may", "zena"], "t": "출구에서 팬이 수첩을 내밀었다. 두 사람의 사인은 둘 다 조금씩 떨려 있었다."}
     ],
     "rewards": {"items": ["떨리는 글씨의 사인 두 개 (게임 기념품)"]}},
   {"id": "xa_reporter", "gameDate": "2026-08-21", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-08-21", "dateType": "real", "publishDate": "2026-08-21", "filmingDate": null, "title": "좋아하는 사람이 걸은 길", "cast": ["liv", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=6y_g78FQ3io", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 8월 21일 공개 회차. 리브가 기자가 되어, 좋아하는 배우처럼 꾸민 제나를 데리고 그 배우가 걸었다는 교정과 미용실을 돎. 마지막에 그 배우를 직접 만나 제나가 얼어붙음(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "park", "outfit": "casual", "bgm": "bright",
@@ -158,7 +158,7 @@ RG_ADD([
       {"s": "woni", "e": "smile", "t": "…라면이 너무 맛있어서."}
     ],
     "rewards": {"items": ["국물이 튄 질문 카드 (게임 기념품)"], "fans": 1000}},
-  {"id": "xa_trot", "gameDate": "2026-09-18", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-09-18", "dateType": "real", "publishDate": "2026-09-18", "filmingDate": null, "title": "추석맞이 노래 버스", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=JYUilbw34Z0", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 9월 18일 공개 회차. 추석 특집으로 제나가 흥겨운 옛 노래를 이어 부르고, 멤버들이 뒤에서 함께함. 떡을 나눠 먹고 마지막에는 잔잔한 노래를 부름(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "ytstudio", "outfit": "casual", "bgm": "fun",
+  {"id": "xa_trot", "cg": "trotbus", "gameDate": "2026-09-18", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-09-18", "dateType": "real", "publishDate": "2026-09-18", "filmingDate": null, "title": "추석맞이 노래 버스", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=JYUilbw34Z0", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 9월 18일 공개 회차. 추석 특집으로 제나가 흥겨운 옛 노래를 이어 부르고, 멤버들이 뒤에서 함께함. 떡을 나눠 먹고 마지막에는 잔잔한 노래를 부름(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "ytstudio", "outfit": "casual", "bgm": "fun",
     "script": [
       {"day": "안원잘부 · 추석 특집", "bg": "ytstudio", "on": ["woni", "liv", "minami", "may", "zena"], "t": "의자 다섯 개를 두 줄로 놓자 관광버스가 됐다. 맨 앞에 마이크를 든 제나가 섰다."},
       {"s": "zena", "e": "smile", "t": "안녕하신교! 오늘 버스는 제가 몹니다. 안전띠 매 주이소."},
@@ -173,7 +173,7 @@ RG_ADD([
       {"s": "woni", "e": "smile", "t": "제나야. 니 아까보다 지금이 더 공주다."}
     ],
     "rewards": {"items": ["추석 버스 승차권 (게임 기념품)"], "fans": 700}},
-  {"id": "xa_osaka", "gameDate": "2026-10-04", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-10-04", "dateType": "real", "publishDate": "2026-10-04", "filmingDate": null, "title": "미나미를 위한 오사카", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=8tmaJYDMp5w", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 10월 4일 공개 회차. 일본 일정마다 통역을 맡느라 쉰 적이 없던 미나미를 위한 오사카 여행. 일본식 아침, 떡 만들기, 시간 안에 서로 꾸밀 물건 사기, 갑자기 내린 비(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "overseas_city", "outfit": "casual", "bgm": "trip",
+  {"id": "xa_osaka", "cg": "osaka", "gameDate": "2026-10-04", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-10-04", "dateType": "real", "publishDate": "2026-10-04", "filmingDate": null, "title": "미나미를 위한 오사카", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=8tmaJYDMp5w", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 10월 4일 공개 회차. 일본 일정마다 통역을 맡느라 쉰 적이 없던 미나미를 위한 오사카 여행. 일본식 아침, 떡 만들기, 시간 안에 서로 꾸밀 물건 사기, 갑자기 내린 비(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "overseas_city", "outfit": "casual", "bgm": "trip",
     "script": [
       {"day": "안원잘부 · 오사카 첫날", "bg": "overseas_city", "on": ["woni", "liv", "minami", "may", "zena"], "t": "원이가 직접 짠 여행표를 펼쳤다. 맨 위에 '미나미는 오늘 일 안 함'이라고 적혀 있다."},
       {"s": "minami", "e": "sad", "t": "데뷔하고 일본에서 그냥 논 적이 한 번도 없었어요. 늘 통역하느라…"},
@@ -186,15 +186,15 @@ RG_ADD([
       {"s": "liv", "e": "surprise", "t": "잠깐, 지금 쳤어? 내가 뒤집고 있는데 쳤어?"},
       {"t": "떡메를 누구에게 맡길까"},
       {"c": [{"t": "\"박자는 메이에게.\"", "fx": {"skill": 3, "trust": {"may": 4}}, "then": [{"s": "may", "e": "normal", "t": "하나, 둘. 하나, 둘."}, {"t": "메이의 목소리에 맞춰 떡이 반들반들해졌다."}, {"s": "liv", "e": "smile", "t": "메이야, 너 평생 이 옆에서 숫자 세 줘라."}]}, {"t": "\"오늘의 주인공 미나미에게.\"", "fx": {"team": 2, "trust": {"minami": 4}}, "then": [{"s": "minami", "e": "smile", "t": "갑니다! 에잇!"}, {"s": "minami", "e": "smile", "t": "언니, 저 지금 진짜 노는 거 맞죠?"}, {"s": "woni", "e": "smile", "t": "맞다. 제일 열심히 놀고 있다."}]}]},
-      {"day": "시간 안에 쇼핑", "bg": "overseas_city", "on": ["woni", "liv", "minami", "may", "zena"], "t": "약속 시간까지 이십 분. 다섯 명이 흩어져 서로를 꾸밀 물건을 샀다. 그때 비가 쏟아졌다."},
+      {"day": "시간 안에 쇼핑", "bg": "osaka", "on": ["woni", "liv", "minami", "may", "zena"], "t": "약속 시간까지 이십 분. 다섯 명이 흩어져 서로를 꾸밀 물건을 샀다. 그때 비가 쏟아졌다."},
       {"s": "zena", "e": "surprise", "t": "우산이냐 타코야키냐, 하나만 들 수 있다!"},
       {"t": "모두가 모였을 때, 우산은 하나였고 타코야키는 다섯 상자였다."},
       {"s": "minami", "e": "smile", "t": "최고의 쇼핑이에요."}
     ],
     "rewards": {"items": ["'미나미는 오늘 일 안 함' 여행표 (게임 기념품)"]}},
-  {"id": "xa_osaka_park", "gameDate": "2026-10-12", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-10-12", "dateType": "real", "publishDate": "2026-10-12", "filmingDate": null, "title": "비 오는 놀이공원", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=8e0FfuwOI9M", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 10월 12일 공개 회차. 비가 쏟아지는 오사카의 놀이공원. 팝콘, 놀이기구, 알아보는 사람이 많아 잠깐 쉬어 간 일, 꾸미기, 무서운 분장을 한 사람들이 나오는 체험(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "park", "outfit": "casual", "bgm": "fun",
+  {"id": "xa_osaka_park", "gameDate": "2026-10-12", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-10-12", "dateType": "real", "publishDate": "2026-10-12", "filmingDate": null, "title": "비 오는 놀이공원", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=8e0FfuwOI9M", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 10월 12일 공개 회차. 비가 쏟아지는 오사카의 놀이공원. 팝콘, 놀이기구, 알아보는 사람이 많아 잠깐 쉬어 간 일, 꾸미기, 무서운 분장을 한 사람들이 나오는 체험(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "themepark", "outfit": "casual", "bgm": "fun",
     "script": [
-      {"day": "안원잘부 · 오사카 둘째 날", "bg": "park", "on": ["woni", "liv", "minami", "may", "zena"], "t": "놀이공원 정문. 하늘에서는 물동이를 엎은 듯 비가 내린다."},
+      {"day": "안원잘부 · 오사카 둘째 날", "bg": "themepark", "on": ["woni", "liv", "minami", "may", "zena"], "t": "놀이공원 정문. 하늘에서는 물동이를 엎은 듯 비가 내린다."},
       {"s": "woni", "e": "sad", "t": "날씨 요정은 오늘 쉬는 날인가 보다."},
       {"s": "minami", "e": "smile", "t": "괜찮아요! 비 오면 줄이 짧아요."},
       {"t": "팝콘을 들고 걷는데 여기저기서 이름이 들렸다. 사람이 너무 모여 직원이 다섯 명을 잠깐 안쪽으로 데려갔다."},
@@ -242,18 +242,18 @@ RG_ADD([
       {"t": "소금빵 가게 앞 줄은 길었다. 네 명은 다섯 개를 샀다."}
     ],
     "rewards": {"items": ["다섯 번째 소금빵 봉투 (게임 기념품)"]}},
-  {"id": "xa_factory", "gameDate": "2026-11-01", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-11-01", "dateType": "real", "publishDate": "2026-11-01", "filmingDate": null, "title": "정씨의 정체", "cast": ["may", "woni"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=Ky4R8o5cTKQ", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 11월 1일 공개 회차. 메이가 다이어리 만드는 공장과 컵 공방을 견학함. 가는 곳마다 원이를 꼭 닮은 직원이 있고, 본인은 아니라고 함(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "studio", "outfit": "casual", "bgm": "fun",
+  {"id": "xa_factory", "gameDate": "2026-11-01", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-11-01", "dateType": "real", "publishDate": "2026-11-01", "filmingDate": null, "title": "정씨의 정체", "cast": ["may", "woni"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=Ky4R8o5cTKQ", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 11월 1일 공개 회차. 메이가 다이어리 만드는 공장과 컵 공방을 견학함. 가는 곳마다 원이를 꼭 닮은 직원이 있고, 본인은 아니라고 함(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "workshop", "outfit": "casual", "bgm": "fun",
     "script": [
-      {"day": "안원잘부 · 원이를 찾아서", "bg": "studio", "on": ["may"], "t": "메이가 다이어리 공장을 찾았다. 감독하러 왔다는데, 눈은 자꾸 다른 것을 찾고 있다."},
+      {"day": "안원잘부 · 원이를 찾아서", "bg": "workshop", "on": ["may"], "t": "메이가 다이어리 공장을 찾았다. 감독하러 왔다는데, 눈은 자꾸 다른 것을 찾고 있다."},
       {"s": "may", "e": "normal", "t": "원이 언니가 요즘 바빠서 잘 안 보여요. 그래서 오늘은 제가 왔습니다."},
-      {"bg": "studio", "on": ["may", "woni"], "t": "종이 더미 뒤에서 작업모를 쓴 직원이 고개를 내밀었다."},
+      {"bg": "workshop", "on": ["may", "woni"], "t": "종이 더미 뒤에서 작업모를 쓴 직원이 고개를 내밀었다."},
       {"s": "may", "e": "surprise", "t": "원이 언니? 여기서 뭐 해요?"},
       {"s": "woni", "e": "normal", "t": "원이가 누굽니까. 나는 여기서 칠 년 일한 정씨올시다."},
       {"s": "may", "e": "think", "t": "…언니잖아요."},
       {"s": "woni", "e": "normal", "t": "닮았다는 말은 많이 듣는다. 종이나 봐라. 좋은 종이다, 이거."},
       {"t": "정씨를 어떻게 할까"},
       {"c": [{"t": "\"모르는 척 견학을 계속하자.\"", "fx": {"fans": 500, "trust": {"woni": 2, "may": 2}}, "then": [{"s": "may", "e": "normal", "t": "그럼 정씨, 이 기계는 어떻게 쓰는 거예요?"}, {"s": "woni", "e": "think", "t": "…그건 후배들이 하는 기라 나는 잘 모른다."}, {"s": "may", "e": "smile", "t": "칠 년 일했다면서요."}]}, {"t": "\"원이 언니 소식을 물어보자.\"", "fx": {"trust": {"may": 4}}, "then": [{"s": "may", "e": "normal", "t": "혹시 원이 언니 보면 전해 주세요. 다이어리 잘 만들어지고 있다고. 밥 잘 챙겨 먹으라고요."}, {"s": "woni", "e": "sad", "t": "…전해 줄게. 틀림없이 전해 줄게."}]}]},
-      {"day": "컵 공방", "bg": "studio", "on": ["may", "woni"], "t": "다음은 손 모양을 딴 컵을 만드는 공방. 앞치마를 두른 선생님이 돌아섰다."},
+      {"day": "컵 공방", "bg": "workshop", "on": ["may", "woni"], "t": "다음은 손 모양을 딴 컵을 만드는 공방. 앞치마를 두른 선생님이 돌아섰다."},
       {"s": "may", "e": "surprise", "t": "또 언니!"},
       {"s": "woni", "e": "smile", "t": "처음 뵙겠습니다. 자, 여기에 손을 찍으세요."},
       {"t": "물레 위의 흙이 점점 넓어지더니 컵이 접시가 됐다."},
@@ -277,7 +277,7 @@ RG_ADD([
       {"s": "zena", "e": "normal", "t": "오늘 무대, 밥값 할게요."}
     ],
     "rewards": {"items": ["빈 반찬 통 다섯 개 (게임 기념품)"]}},
-  {"id": "xa_sleepover", "gameDate": "2026-12-01", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-12-01", "dateType": "real", "publishDate": "2026-12-01", "filmingDate": null, "title": "잠이 콘텐츠", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=o6ozXTTCowU", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 12월 1일 공개 회차. 쉴 틈 없는 일정 사이, 좋은 숙소에서 쉬는 것이 전부인 촬영. 어려운 차림표, 떡볶이, 말 걸면 안 되는 날, 등 돌리고 방 고르기(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "hotel_night", "outfit": "pajama", "bgm": "warm",
+  {"id": "xa_sleepover", "cg": "sleepover", "gameDate": "2026-12-01", "slot": "pm", "category": "anwon", "series": "anwon", "date": "2026-12-01", "dateType": "real", "publishDate": "2026-12-01", "filmingDate": null, "title": "잠이 콘텐츠", "cast": ["woni", "liv", "minami", "may", "zena"], "source": {"status": "fan", "urls": [{"url": "https://www.youtube.com/watch?v=o6ozXTTCowU", "label": "공개 영상 (유튜브)"}], "summary": "유튜브 '안녕하세요원이입니다잘부탁드립니다' 2026년 12월 1일 공개 회차. 쉴 틈 없는 일정 사이, 좋은 숙소에서 쉬는 것이 전부인 촬영. 어려운 차림표, 떡볶이, 말 걸면 안 되는 날, 등 돌리고 방 고르기(영상 자막으로 확인). 가게, 상품, 출연한 다른 사람의 이름은 뺐고, 대사는 모두 게임 창작이며 실제 발언이 아님."}, "bg": "hotel_night", "outfit": "pajama", "bgm": "warm",
     "script": [
       {"day": "안원잘부 · 아무것도 안 하는 날", "bg": "hotel_night", "on": ["woni", "liv", "minami", "may", "zena"], "t": "문을 열자 풍선과 커다란 창이 나타났다. 오늘 할 일은 단 하나, 쉬는 것이라고 한다."},
       {"s": "liv", "e": "surprise", "t": "자는 게 촬영이라고? 나 그거 평생 준비했어!"},
